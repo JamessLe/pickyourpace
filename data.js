@@ -1,6 +1,6 @@
-/* data.js – xuất từ admin.html lúc 00:23:25 28/11/2026 */
+/* data.js – xuất từ admin.html lúc 00:30:07 28/11/2026 */
 const PYP_DEFAULT_DATA = {
-  "updatedAt": "2026-11-28T07:23:13.706Z",
+  "updatedAt": "2026-11-28T07:29:58.197Z",
   "skills": [
     "Public Speaking",
     "Giải Case",
