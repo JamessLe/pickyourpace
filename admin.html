@@ -193,7 +193,9 @@
         { k: 'scheduleTime', label: 'Giờ diễn ra (VD: 18:00 - 20:00 (Hội trường B))', type: 'text', req: true },
         { k: 'date', label: 'Ngày diễn ra', type: 'date', req: true },
         { k: 'deadline', label: 'Deadline đăng ký', type: 'date', req: true, to: dmyToISO, from: isoToDmy },
-        { k: 'clubUrl', label: 'Link fanpage chính thức của CLB', type: 'text', wide: true },
+        { k: 'clubCode', label: 'CLB tổ chức (chọn để hiện link fanpage chính thức của CLB)', type: 'select', wide: true,
+          options: () => ['', ...data.clubs.map(c => c.code)],
+          text: v => { const c = data.clubs.find(x => x.code === v); return c ? c.code + ' — ' + c.name : '(Không chọn)'; } },
         { k: 'fanpageUrl', label: 'Link bài đăng gốc trên Fanpage', type: 'text', wide: true },
         { k: 'timeline', label: 'Timeline (mỗi dòng một mốc)', type: 'lines', wide: true },
         { k: 'mainContent', label: 'Nội dung chính', type: 'area', rows: 8, wide: true }
@@ -202,6 +204,7 @@
         { k: 'code', label: 'Mã CLB (VD: BEC)', type: 'text', req: true },
         { k: 'name', label: 'Tên CLB', type: 'text', req: true },
         { k: 'category', label: 'Nhóm (VD: Học thuật • Kinh doanh)', type: 'text' },
+        { k: 'fanpageUrl', label: 'Link fanpage chính thức của CLB', type: 'text', wide: true },
         { k: 'desc', label: 'Giới thiệu chức năng', type: 'area', wide: true },
         { k: 'departments', label: 'Cơ cấu ban', type: 'text', wide: true },
         { k: 'signatureEvents', label: 'Sự kiện nổi bật', type: 'text', wide: true }
