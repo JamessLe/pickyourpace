@@ -1,6 +1,6 @@
-/* data.js – xuất từ admin.html lúc 00:30:07 28/11/2026 */
+/* data.js – xuất từ admin.html lúc 00:31:33 28/11/2026 */
 const PYP_DEFAULT_DATA = {
-  "updatedAt": "2026-11-28T07:29:58.197Z",
+  "updatedAt": "2026-11-28T07:31:10.259Z",
   "skills": [
     "Public Speaking",
     "Giải Case",
@@ -23,30 +23,6 @@ const PYP_DEFAULT_DATA = {
     "Thể thao & Sức khỏe"
   ],
   "events": [
-    {
-      "id": "ev7",
-      "title": "Giải cầu lông nội bộ FTU HCMC",
-      "org": "Đội Cầu lông FTU HCMC",
-      "type": "Cuộc thi",
-      "domain": "Thể thao & Sức khỏe",
-      "goalTag": "network",
-      "skills": [
-        "Thể thao & Thể lực"
-      ],
-      "targetAudience": "Sinh viên, cựu sinh viên, công nhân viên chức Phân hiệu Trường ĐH Ngoại thương tại TP.HCM",
-      "benefits": "Thi đấu giao lưu, rèn luyện sức khỏe và kết nối cộng đồng cầu lông FTU HCMC.",
-      "hoursPerWeek": 0,
-      "workloadLabel": "Trung bình — 1 buổi thi đấu (4h)",
-      "deadline": "06/12/2026",
-      "date": "2026-12-13",
-      "scheduleTime": "Sẽ cập nhật sau (BTC chưa thông báo giờ)",
-      "fanpageUrl": "https://www.facebook.com/share/19X29zeZNc/?mibextid=wwXIfr",
-      "timeline": [],
-      "bookletPages": [
-        "TRANG 1/1 — THÔNG TIN GIẢI: FBT’26 là giải cầu lông nội bộ do CLB Cầu lông FTU HCMC tổ chức dành cho sinh viên Phân hiệu. Hạn đăng ký, lịch thi đấu và thể thức đang là số tạm tính, vui lòng đối chiếu bài đăng gốc trên Fanpage trước khi đăng ký."
-      ],
-      "mainContent": "- Địa điểm thi đấu: Sân cầu lông và pickleball Tô Ngọc Vân (260/6 Tô Ngọc Vân, Hiệp Bình)\n- Hình thức: Đơn nam/nữ & Đôi nữ/nam nữ\n- Lệ phí: \n+ Đơn: 120,000VNĐ\n+ Đôi: 240,000VNĐ"
-    },
     {
       "id": "ev8",
       "title": "Cuộc thi tranh biện THE COUNTERA 2026",
