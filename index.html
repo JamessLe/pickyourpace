@@ -1063,6 +1063,7 @@
                   <i data-lucide="badge-check" class="w-3.5 h-3.5 shrink-0"></i>
                   <span>${ev.org}</span>
                 </p>
+                ${clubLink(ev, 'inline-flex items-center gap-1 mt-1.5 text-[11px] font-bold text-slate-500 hover:text-ftu-red')}
               </div>
 
               <!-- 1-Minute Standardized Summary -->
@@ -1079,6 +1080,7 @@
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 space-y-3">
               <div class="flex items-center justify-between text-[11px]">
                 <span class="font-bold text-red-700">Hạn: ${ev.deadline}</span>
+                ${statusBadge(ev)}
               </div>
 
               <div class="grid grid-cols-2 gap-2">
@@ -1146,6 +1148,32 @@
       lucide.createIcons();
     }
 
+    // Chỉ nhận link bắt đầu bằng http:// hoặc https:// (chặn link lạ/ trống)
+    function safeUrl(u) {
+      const s = String(u || '').trim();
+      return /^https?:\/\//i.test(s) ? s.replace(/"/g, '%22') : '';
+    }
+
+    // Còn hạn đăng ký không? Hạn tính hết ngày deadline (23:59:59). Không có/ sai định dạng deadline thì coi như đang mở.
+    function isRegistrationOpen(ev) {
+      const m = String(ev.deadline || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (!m) return true;
+      return new Date() <= new Date(+m[3], +m[2] - 1, +m[1], 23, 59, 59);
+    }
+
+    // Ô trạng thái: xanh "Đang mở đơn" / đỏ "Đã đóng đơn"
+    function statusBadge(ev) {
+      return isRegistrationOpen(ev)
+        ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-[11px] whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>Đang mở đơn</span>'
+        : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-600 text-white font-bold text-[11px] whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>Đã đóng đơn</span>';
+    }
+
+    // Link "Fanpage chính thức" của CLB (chỉ hiện khi có nhập)
+    function clubLink(ev, cls) {
+      const u = safeUrl(ev.clubUrl);
+      return u ? `<a href="${u}" target="_blank" rel="noopener" class="${cls}"><i data-lucide="external-link" class="w-3 h-3"></i><span>Fanpage chính thức của CLB</span></a>` : '';
+    }
+
     // Lấy giờ bắt đầu: "18:00 - 20:00 (Hội trường B)" → "18:00". Nếu không bắt đầu bằng giờ (VD "Sẽ cập nhật sau") thì giữ nguyên cả câu.
     function shortTime(t) {
       const s = String(t || '').trim();
@@ -1161,13 +1189,17 @@
         <div>
           <h3 class="text-xl font-extrabold text-slate-900 leading-snug">${ev.title}</h3>
           <p class="text-sm font-semibold text-ftu-red mt-1">${ev.org}</p>
+          ${clubLink(ev, 'inline-flex items-center gap-1 mt-1.5 text-xs font-bold text-slate-500 hover:text-ftu-red')}
         </div>
 
         <!-- Key Metadata Grid -->
         <div class="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
           <div>
             <span class="text-slate-400 block">Deadline đăng ký</span>
-            <strong class="text-red-700 text-sm">${ev.deadline}</strong>
+            <div class="flex flex-wrap items-center gap-2">
+              <strong class="text-red-700 text-sm">${ev.deadline}</strong>
+              ${statusBadge(ev)}
+            </div>
           </div>
           <div>
             <span class="text-slate-400 block">Khung giờ dự kiến</span>
@@ -1227,10 +1259,10 @@
 
         <!-- Action Footer -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
-          <a href="${ev.fanpageUrl}" target="_blank" class="text-xs font-bold text-slate-600 hover:text-ftu-red flex items-center gap-1.5">
+          ${safeUrl(ev.fanpageUrl) ? `<a href="${safeUrl(ev.fanpageUrl)}" target="_blank" rel="noopener" class="text-xs font-bold text-slate-600 hover:text-ftu-red flex items-center gap-1.5">
             <i data-lucide="external-link" class="w-4 h-4"></i>
             <span>Xem bài đăng gốc trên Fanpage CLB</span>
-          </a>
+          </a>` : '<span></span>'}
           <div class="flex items-center gap-2">
             <button onclick="toggleWishlist('${ev.id}'); renderEventModalContent();" class="px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-xs text-slate-800 hover:border-ftu-red">
               ${isSaved ? '✓ Đã nằm trong Giỏ hàng' : '+ Lưu vào Giỏ hàng'}
