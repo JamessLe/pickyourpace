@@ -1146,6 +1146,13 @@
       lucide.createIcons();
     }
 
+    // Lấy giờ bắt đầu: "18:00 - 20:00 (Hội trường B)" → "18:00". Nếu không bắt đầu bằng giờ (VD "Sẽ cập nhật sau") thì giữ nguyên cả câu.
+    function shortTime(t) {
+      const s = String(t || '').trim();
+      const m = s.match(/^\d{1,2}[:h]\d{2}/);
+      return m ? m[0] : s;
+    }
+
     function renderEventModalContent() {
       const ev = currentModalEvent;
       const isSaved = wishlistIds.includes(ev.id);
@@ -1164,7 +1171,7 @@
           </div>
           <div>
             <span class="text-slate-400 block">Khung giờ dự kiến</span>
-            <strong class="text-slate-800 text-sm">${ev.scheduleDay} • ${ev.scheduleTime.split(' ')[0]}</strong>
+            <strong class="text-slate-800 text-sm">${ev.scheduleDay} • ${shortTime(ev.scheduleTime)}</strong>
           </div>
         </div>
 
@@ -1517,7 +1524,7 @@
             <tbody class="divide-y divide-slate-200">
               <tr>
                 <td class="p-3 font-bold text-slate-700 bg-slate-50">Thời gian & Deadline</td>
-                ${selectedEvents.map(ev => `<td class="p-3 text-slate-700">Hạn: <strong>${ev.deadline}</strong><br><span class="text-[11px] text-slate-500">${ev.scheduleDay} (${ev.scheduleTime.split(' ')[0]})</span></td>`).join('')}
+                ${selectedEvents.map(ev => `<td class="p-3 text-slate-700">Hạn: <strong>${ev.deadline}</strong><br><span class="text-[11px] text-slate-500">${ev.scheduleDay} (${shortTime(ev.scheduleTime)})</span></td>`).join('')}
               </tr>
               <tr>
                 <td class="p-3 font-bold text-slate-700 bg-slate-50">Kỹ năng rèn luyện</td>
@@ -1682,7 +1689,7 @@
         id: 'conf-' + Date.now(),
         title: ev.title,
         date: ev.date,
-        time: ev.scheduleTime.split(' ')[0],
+        time: shortTime(ev.scheduleTime),
         hours: ev.hoursPerWeek,
         type: 'activity'
       });
@@ -1786,7 +1793,7 @@
               ${dayActs.map(act => `
                 <div class="p-2 rounded-lg bg-slate-800 text-white text-[11px] space-y-1 relative group">
                   <div class="flex justify-between items-center text-[10px] text-slate-300">
-                    <span>${act.time} (${act.hours}h)</span>
+                    <span>${act.time}${act.hours ? ` (${act.hours}h)` : ''}</span>
                     <button onclick="removeConfirmedActivity('${act.id}')" class="text-red-300 hover:text-white font-bold" title="Hủy lịch">×</button>
                   </div>
                   <p class="font-bold leading-snug">${act.title}</p>
@@ -1856,7 +1863,7 @@
         const at = fromISO(a.date);
         at.setHours(h || 0, mi || 0);
         if (at >= now && at <= horizon) {
-          items.push({ at, tag: 'SẮP DIỄN RA', tone: 'slate', title: a.title, text: `${dayLabel(a.date)} lúc ${String(a.time).slice(0, 5)} • Chuẩn bị trước để không bị trễ nhé.` });
+          items.push({ at, tag: 'SẮP DIỄN RA', tone: 'slate', title: a.title, text: `${dayLabel(a.date)}${/^\d/.test(String(a.time)) ? ' lúc ' + String(a.time).slice(0, 5) : ''} • Chuẩn bị trước để không bị trễ nhé.` });
         }
       });
       userProfile.exams.forEach(ex => {
