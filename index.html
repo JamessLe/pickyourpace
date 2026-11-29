@@ -78,7 +78,7 @@
           <span class="font-extrabold text-xl tracking-tight text-slate-900 whitespace-nowrap">Pick your pace</span>
           <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-ftu-light text-ftu-red border border-red-200 whitespace-nowrap">FTU HCMC</span>
         </div>
-        <p class="text-center text-sm text-slate-500">Đăng nhập để lưu hồ sơ, giỏ hoạt động và lịch trình riêng cho tài khoản của bạn.</p>
+        <p class="text-center text-sm text-slate-500">Đăng nhập để lưu hồ sơ, những hoạt động bạn quan tâm và lịch trình riêng cho tài khoản của bạn.</p>
         <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl text-sm font-semibold">
           <button type="button" id="auth-tab-login" onclick="setAuthMode('login')">Đăng nhập</button>
           <button type="button" id="auth-tab-register" onclick="setAuthMode('register')">Đăng ký</button>
@@ -173,7 +173,7 @@
       </button>
       <button onclick="switchTab('cart')" id="m-nav-cart" class="m-nav-btn relative flex flex-col items-center py-1 px-2 text-slate-500 font-medium text-[11px]">
         <i data-lucide="shopping-bag" class="w-4 h-4 mb-0.5"></i>
-        <span>Giỏ hàng (<span id="m-cart-badge">2</span>)</span>
+        <span>Hoạt động quan tâm (<span id="m-cart-badge">2</span>)</span>
       </button>
       <button onclick="switchTab('schedule')" id="m-nav-schedule" class="m-nav-btn flex flex-col items-center py-1 px-2 text-slate-500 font-medium text-[11px]">
         <i data-lucide="calendar-clock" class="w-4 h-4 mb-0.5"></i>
@@ -521,7 +521,7 @@
         <div>
           <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
             <i data-lucide="shopping-bag" class="w-6 h-6 text-ftu-red"></i>
-            <span>Giỏ hàng Hoạt động & So sánh Lựa chọn</span>
+            <span>Hoạt động đã lưu & so sánh lựa chọn</span>
           </h2>
           <p class="text-sm text-slate-500 mt-1">Khoan vội điền form đăng ký! Hãy đặt các hoạt động đang phân vân lên bàn cân để chọn ra 1–2 lựa chọn chất lượng nhất.</p>
         </div>
@@ -1090,7 +1090,7 @@
                     : 'bg-white border border-slate-300 text-slate-800 hover:border-ftu-red hover:text-ftu-red'
                 }">
                   <i data-lucide="${isSaved ? 'check' : 'bookmark'}" class="w-3.5 h-3.5"></i>
-                  <span>${isSaved ? 'Đã lưu giỏ' : 'Quan tâm'}</span>
+                  <span>${isSaved ? 'Đã lưu hoạt động' : 'Quan tâm'}</span>
                 </button>
                 <button onclick="openEventModal('${ev.id}')" class="py-2 px-3 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
                   <i data-lucide="eye" class="w-3.5 h-3.5"></i>
@@ -1110,13 +1110,13 @@
       if (idx > -1) {
         wishlistIds.splice(idx, 1);
         compareSelectedIds = compareSelectedIds.filter(id => id !== eventId);
-        showToast('Đã xóa hoạt động khỏi Giỏ hàng.');
+        showToast('Đã xóa hoạt động khỏi Hoạt động quan tâm.');
       } else {
         wishlistIds.push(eventId);
         if (compareSelectedIds.length < 3) {
           compareSelectedIds.push(eventId);
         }
-        showToast('Đã thêm vào Giỏ hàng hoạt động để so sánh!');
+        showToast('Đã thêm vào Hoạt động đã lưu để so sánh!');
       }
       updateBadges();
       renderHubEvents();
@@ -1266,7 +1266,7 @@
           </a>` : '<span></span>'}
           <div class="flex items-center gap-2">
             <button onclick="toggleWishlist('${ev.id}'); renderEventModalContent();" class="px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-xs text-slate-800 hover:border-ftu-red">
-              ${isSaved ? '✓ Đã nằm trong Giỏ hàng' : '+ Lưu vào Giỏ hàng'}
+              ${isSaved ? '✓ Đã nằm trong Hoạt động quan tâm' : '+ Lưu hoạt động'}
             </button>
             <button onclick="closeEventModal(); confirmEventToSchedule('${ev.id}');" class="px-4 py-2.5 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-xs shadow-sm">
               Chốt đăng ký vào Lịch trình
@@ -1500,7 +1500,7 @@
       if (wishlistEvents.length === 0) {
         wishlistEl.innerHTML = `
           <div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
-            <p class="text-xs font-semibold text-slate-600">Giỏ hàng hoạt động đang trống</p>
+            <p class="text-xs font-semibold text-slate-600">Chưa quan tâm hoạt động nào</p>
             <button onclick="switchTab('hub')" class="px-3 py-1.5 rounded-lg bg-ftu-red text-white text-xs font-bold">Quay lại Kênh thông tin để lưu</button>
           </div>
         `;
