@@ -196,7 +196,7 @@
         { k: 'skills', label: 'Kỹ năng rèn luyện', type: 'checks', wide: true, options: () => data.skills },
         { k: 'targetAudience', label: 'Đối tượng hướng tới', type: 'text', wide: true },
         { k: 'benefits', label: 'Quyền lợi / Kỹ năng nhận được', type: 'area', wide: true },
-        { k: 'scheduleTime', label: 'Giờ diễn ra (VD: 18:00 - 20:00 (Hội trường B))', type: 'text', req: true },
+        { k: 'scheduleTime', label: 'Giờ diễn ra (VD: 18:00 - 20:00 (Hội trường B))', type: 'text' },
         { k: 'date', label: 'Ngày diễn ra', type: 'date', req: true },
         { k: 'deadline', label: 'Deadline đăng ký', type: 'date', req: true, to: dmyToISO, from: isoToDmy },
         { k: 'clubCode', label: 'CLB tổ chức (chọn để hiện link fanpage chính thức của CLB)', type: 'select', wide: true,
