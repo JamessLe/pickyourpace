@@ -118,7 +118,7 @@
               <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 whitespace-nowrap">Pick your pace</span>
               <span class="text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-ftu-light text-ftu-red border border-red-200 whitespace-nowrap shrink-0">FTU HCMC</span>
             </div>
-            <p class="text-[11px] text-slate-500 hidden sm:block whitespace-nowrap">Chọn nhịp độ riêng • Nói không với FOMO</p>
+            <p class="text-[11px] text-slate-500 hidden sm:block whitespace-nowrap">Your activities. Your schedule. Your pace</p>
           </div>
         </div>
 
@@ -134,12 +134,12 @@
           </button>
           <button onclick="switchTab('cart')" id="nav-cart" class="nav-btn whitespace-nowrap relative flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
             <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-            <span>Giỏ hoạt động</span>
+            <span>Hoạt động đã lưu</span>
             <span id="cart-badge" class="ml-0.5 px-1.5 py-0.2 text-xs font-bold bg-ftu-red text-white rounded-full">2</span>
           </button>
           <button onclick="switchTab('schedule')" id="nav-schedule" class="nav-btn whitespace-nowrap relative flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
             <i data-lucide="calendar-clock" class="w-4 h-4"></i>
-            <span>Lịch trình & Cảnh báo</span>
+            <span>Lịch trình của tôi</span>
             <span id="schedule-alert-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
           </button>
         </nav>
@@ -200,7 +200,7 @@
             Đừng chạy theo đám đông — Hãy chọn hoạt động đúng với nhịp độ của bạn!
           </h1>
           <p class="text-sm sm:text-base text-red-100 leading-relaxed">
-            Toàn bộ thông tin Workshop, cuộc thi giải Case và CLB tại FTU HCMC được chuẩn hóa trong 1 phút đọc, kèm chỉ số <strong class="text-white">% Phù hợp</strong> dựa trên hồ sơ năng lực của chính bạn.
+            Khám phá các workshop, talkshow, cuộc thi học thuật và CLB tại FTU HCMC chỉ trong 1 phút. Thiết kế dành riêng cho bạn.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
             <button onclick="switchTab('profile')" class="px-4 py-2.5 rounded-xl bg-white text-ftu-red font-bold text-sm hover:bg-red-50 transition-all shadow-sm flex items-center gap-2">
@@ -1090,7 +1090,7 @@
                     : 'bg-white border border-slate-300 text-slate-800 hover:border-ftu-red hover:text-ftu-red'
                 }">
                   <i data-lucide="${isSaved ? 'check' : 'bookmark'}" class="w-3.5 h-3.5"></i>
-                  <span>${isSaved ? 'Đã lưu giỏ' : 'Lưu cân nhắc'}</span>
+                  <span>${isSaved ? 'Đã lưu giỏ' : 'Quan tâm'}</span>
                 </button>
                 <button onclick="openEventModal('${ev.id}')" class="py-2 px-3 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
                   <i data-lucide="eye" class="w-3.5 h-3.5"></i>
