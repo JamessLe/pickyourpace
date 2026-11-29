@@ -1,6 +1,6 @@
 /* data.js – xuất từ admin.html lúc 03:32:23 30/11/2026 */
 const PYP_DEFAULT_DATA = {
-  "updatedAt": "2026-11-29T20:32:17.986Z",
+  "updatedAt": "2026-11-29T20:36:46.000Z",
   "skills": [
     "Public Speaking",
     "Giải Case",
@@ -48,7 +48,7 @@ const PYP_DEFAULT_DATA = {
         "Vòng 2: THE CROSSPOINT: 13/12/2026"
       ],
       "mainContent": "- Booklet thông tin cuộc thi: https://bit.ly/4tagojz\n- Hình thức: Nhóm 3 người / Cá nhân (sẽ được BTC ghép với 2 bạn khác)\n- Lệ phí: \n+ Nhóm: 30.000VNĐ/nhóm\n+ Cá nhân: 12.000VNĐ/người",
-      "clubCode": "",
+      "clubCode": "LLT",
       "goalTags": [
         "network",
         "skills"
@@ -95,7 +95,7 @@ const PYP_DEFAULT_DATA = {
       "scheduleTime": "15h15 - 17h15 (Hội trường B001, FTU HCMC)",
       "date": "2026-12-05",
       "deadline": "03/12/2026",
-      "clubCode": "",
+      "clubCode": "Đoàn TNCS Hồ Chí Minh",
       "fanpageUrl": "https://www.facebook.com/share/p/1EC3h55KzT/",
       "timeline": [],
       "mainContent": "",
@@ -121,7 +121,7 @@ const PYP_DEFAULT_DATA = {
       "scheduleTime": "",
       "date": "2026-11-14",
       "deadline": "29/11/2026",
-      "clubCode": "",
+      "clubCode": "Hội Sinh viên Việt Nam",
       "fanpageUrl": "https://www.facebook.com/share/v/18tY3BCPkK/",
       "timeline": [],
       "mainContent": "- Hình thức quyên góp: Chuyển khoản qua Ngân hàng.\n- Cách thức tham gia hoạt động quyên góp: \n1️⃣ Like fanpage Chiến dịch và react bài viết mở đơn Gây quỹ Online;  \n2️⃣ Bình luận một thông điệp tích cực để gửi đến các anh chiến sĩ) và tag 03 người bạn;\n3️⃣ Điền minh chứng đã tham gia quyên góp vào Form."
