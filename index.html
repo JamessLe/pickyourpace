@@ -838,12 +838,24 @@
 
     const allDomains = PYP_DATA.domains;
 
+    // Danh sách mục tiêu (id phải khớp với GOALS trong admin.html)
     const allGoals = [
       { id: 'case', label: 'Thi giải Case lấy kinh nghiệm thực chiến' },
       { id: 'clb', label: 'Tìm CLB chuyên môn để gắn bó lâu dài' },
       { id: 'drl', label: 'Tích lũy Điểm rèn luyện & Sinh viên 5 tốt' },
-      { id: 'network', label: 'Mở rộng Networking với anh chị & diễn giả' }
+      { id: 'network', label: 'Mở rộng Networking với anh chị & diễn giả' },
+      { id: 'skills', label: 'Phát triển kỹ năng & tư duy' },
+      { id: 'language', label: 'Ngoại ngữ & hội nhập quốc tế' },
+      { id: 'career', label: 'Định hướng nghề nghiệp & tuyển dụng' },
+      { id: 'startup', label: 'Khởi nghiệp & đổi mới sáng tạo' },
+      { id: 'community', label: 'Hoạt động cộng đồng và đời sống' }
     ];
+
+    // Một hoạt động có thể có nhiều mục tiêu (goalTags). Vẫn đọc được dữ liệu cũ chỉ có 1 mục tiêu (goalTag).
+    function eventGoals(ev) {
+      if (Array.isArray(ev.goalTags)) return ev.goalTags;
+      return ev.goalTag ? [ev.goalTag] : [];
+    }
 
     // Khóa & Ngành (ô chọn trong Hồ sơ)
     const COHORTS = ['K60', 'K61', 'K62', 'K63', 'K64', 'K65'];
@@ -921,8 +933,8 @@
         score += 20;
       }
 
-      // Goal match (+12)
-      if (userProfile.goals.includes(event.goalTag)) {
+      // Goal match (+12, chỉ cần trùng ít nhất 1 mục tiêu)
+      if (eventGoals(event).some(g => userProfile.goals.includes(g))) {
         score += 12;
       }
 

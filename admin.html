@@ -169,7 +169,12 @@
   <script>
     // Chọn cố định
     const TYPES = ['Cuộc thi', 'Workshop', 'Talkshow', 'Tuyển CLB'];
-    const GOALS = { case: 'Thi giải Case lấy kinh nghiệm', clb: 'Tìm CLB gắn bó lâu dài', drl: 'Tích lũy điểm rèn luyện', network: 'Mở rộng networking' };
+    // id phải khớp với allGoals trong index.html
+    const GOALS = {
+      case: 'Thi giải Case lấy kinh nghiệm', clb: 'Tìm CLB gắn bó lâu dài', drl: 'Tích lũy điểm rèn luyện', network: 'Mở rộng networking',
+      skills: 'Phát triển kỹ năng & tư duy', language: 'Ngoại ngữ & hội nhập quốc tế', career: 'Định hướng nghề nghiệp & tuyển dụng',
+      startup: 'Khởi nghiệp & đổi mới sáng tạo', community: 'Hoạt động cộng đồng và đời sống'
+    };
 
     let data = PYP_CATALOG.load();
     let editing = null; // { kind, key }
@@ -185,7 +190,8 @@
         { k: 'org', label: 'Đơn vị tổ chức', type: 'text', req: true },
         { k: 'type', label: 'Loại hình', type: 'select', options: () => TYPES },
         { k: 'domain', label: 'Lĩnh vực', type: 'select', options: () => data.domains },
-        { k: 'goalTag', label: 'Mục tiêu phù hợp', type: 'select', options: () => Object.keys(GOALS), text: v => GOALS[v] },
+        { k: 'goalTags', label: 'Mục tiêu phù hợp (chọn được nhiều)', type: 'checks', wide: true, options: () => Object.keys(GOALS), text: v => GOALS[v],
+          legacy: item => item.goalTag ? [item.goalTag] : [] },
         { k: 'hoursPerWeek', label: 'Số giờ mỗi tuần (không bắt buộc)', type: 'number' },
         { k: 'skills', label: 'Kỹ năng rèn luyện', type: 'checks', wide: true, options: () => data.skills },
         { k: 'targetAudience', label: 'Đối tượng hướng tới', type: 'text', wide: true },
@@ -220,7 +226,9 @@
     }
 
     function fieldHTML(f, item) {
-      let v = item ? item[f.k] : (f.type === 'checks' || f.type === 'lines' ? [] : '');
+      let v = item ? item[f.k] : undefined;
+      if (v === undefined && item && f.legacy) v = f.legacy(item);
+      if (v === undefined || v === null) v = (f.type === 'checks' || f.type === 'lines') ? [] : '';
       if (f.to && item) v = f.to(v);
       const id = 'f-' + f.k;
       let ctl;
@@ -233,7 +241,7 @@
       } else if (f.type === 'lines') {
         ctl = `<textarea id="${id}" rows="4" class="INP">${esc(v.join('\n'))}</textarea>`;
       } else if (f.type === 'checks') {
-        ctl = `<div class="flex flex-wrap gap-2">${f.options().map(o => `<label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-medium"><input type="checkbox" data-chk="${f.k}" value="${esc(o)}" ${v.includes(o) ? 'checked' : ''} class="accent-ftu-red">${esc(o)}</label>`).join('')}</div>`;
+        ctl = `<div class="flex flex-wrap gap-2">${f.options().map(o => `<label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-medium"><input type="checkbox" data-chk="${f.k}" value="${esc(o)}" ${v.includes(o) ? 'checked' : ''} class="accent-ftu-red">${esc(f.text ? f.text(o) : o)}</label>`).join('')}</div>`;
       } else {
         ctl = `<input id="${id}" type="${f.type}" value="${esc(f.type === 'number' && !v ? '' : v)}" ${f.type === 'number' ? 'min="1" max="40"' : ''} class="INP">`;
       }
@@ -258,6 +266,7 @@
 
     function collect(kind, base) {
       const out = { ...base };
+      if (kind === 'events') delete out.goalTag; // trường cũ (1 mục tiêu), đã thay bằng goalTags
       KINDS[kind].fields.forEach(f => {
         if (f.type === 'checks') {
           out[f.k] = [...document.querySelectorAll(`[data-chk="${f.k}"]`)].filter(c => c.checked).map(c => c.value);
