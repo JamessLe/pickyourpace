@@ -234,6 +234,8 @@
               <option value="Workshop">Workshop kỹ năng</option>
               <option value="Talkshow">Talkshow định hướng</option>
               <option value="Tuyển CLB">Tuyển thành viên / CTV CLB</option>
+              <option value="Tình nguyện">Hoạt động tình nguyện & dự án cộng đồng</option>
+              <option value="Văn hóa - Thể thao">Sự kiện Văn hóa - Nghệ thuật - Thể thao</option>
             </select>
           </div>
           <!-- mấy cái match -->
@@ -1057,9 +1059,9 @@
               <!-- Top Badges -->
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-1 rounded-lg bg-ftu-light text-ftu-red font-bold text-[11px] border border-red-100">
-                  ${ev.type}
+                  ${typeLabel(ev.type)}
                 </span>
-                <span class="px-2.5 py-1 rounded-lg border font-extrabold text-xs flex items-center gap-1 ${matchColor}">
+                <span class="shrink-0 px-2.5 py-1 rounded-lg border font-extrabold text-xs flex items-center gap-1 ${matchColor}">
                   <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                   ${ev.matchScore}% Phù hợp
                 </span>
@@ -1149,13 +1151,22 @@
       currentBookletPage = 0;
 
       const matchScore = calculateMatchScore(ev);
-      document.getElementById('modal-event-type').innerText = ev.type;
+      document.getElementById('modal-event-type').innerText = typeLabel(ev.type);
       document.getElementById('modal-event-match').innerText = `${matchScore}% Phù hợp hồ sơ`;
 
       renderEventModalContent();
       document.getElementById('event-detail-modal').classList.remove('hidden');
       lucide.createIcons();
     }
+
+    // Tên hiển thị của loại hình (giá trị lưu trong dữ liệu → tên). Phải khớp với TYPE_OPTIONS trong admin.html
+    const TYPE_LABELS = {
+      'Cuộc thi': 'Cuộc thi học thuật / Giải Case',
+      'Tuyển CLB': 'Tuyển thành viên / CTV CLB',
+      'Tình nguyện': 'Hoạt động tình nguyện & dự án cộng đồng',
+      'Văn hóa - Thể thao': 'Sự kiện Văn hóa - Nghệ thuật - Thể thao'
+    };
+    const typeLabel = t => TYPE_LABELS[t] || t;
 
     // Chỉ nhận link bắt đầu bằng http:// hoặc https:// (chặn link lạ/ trống)
     function safeUrl(u) {
@@ -1522,7 +1533,7 @@
                 <label class="flex items-start gap-2.5 cursor-pointer flex-1">
                   <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCompareItem('${ev.id}')" class="mt-1 accent-ftu-red w-4 h-4 rounded cursor-pointer">
                   <div>
-                    <span class="text-[11px] font-bold text-ftu-red">${ev.type} • ${ev.matchScore}% Phù hợp</span>
+                    <span class="text-[11px] font-bold text-ftu-red">${typeLabel(ev.type)} • ${ev.matchScore}% Phù hợp</span>
                     <h4 class="font-bold text-xs sm:text-sm text-slate-900 leading-snug">${ev.title}</h4>
                     <p class="text-[11px] text-slate-500 mt-0.5">${ev.org}</p>
                   </div>
@@ -2032,6 +2043,7 @@
       const fresh = !d || d.v !== DATA_VERSION;
       if (!fresh) {
         Object.assign(userProfile, d.profile || {});
+        userProfile.domains = (userProfile.domains || []).map(x => x === 'Tài chính - Chứng khoán' ? 'Tài chính & Chứng khoán' : x);
         wishlistIds = d.wishlistIds || [];
         compareSelectedIds = d.compareSelectedIds || [];
         confirmedSchedule = d.confirmedSchedule || [];

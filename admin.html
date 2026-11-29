@@ -168,7 +168,15 @@
   <script src="catalog.js"></script>
   <script>
     // Chọn cố định
-    const TYPES = ['Cuộc thi', 'Workshop', 'Talkshow', 'Tuyển CLB'];
+    // Loại hình: giá trị lưu trong dữ liệu → tên hiển thị. Phải khớp với TYPE_LABELS và ô lọc "Loại hình" trong index.html
+    const TYPE_OPTIONS = {
+      'Cuộc thi': 'Cuộc thi học thuật / Giải Case',
+      'Workshop': 'Workshop',
+      'Talkshow': 'Talkshow',
+      'Tuyển CLB': 'Tuyển thành viên / CTV CLB',
+      'Tình nguyện': 'Hoạt động tình nguyện & dự án cộng đồng',
+      'Văn hóa - Thể thao': 'Sự kiện Văn hóa - Nghệ thuật - Thể thao'
+    };
     // id phải khớp với allGoals trong index.html
     const GOALS = {
       case: 'Thi giải Case lấy kinh nghiệm', clb: 'Tìm CLB gắn bó lâu dài', drl: 'Tích lũy điểm rèn luyện', network: 'Mở rộng networking',
@@ -188,7 +196,7 @@
       events: { key: 'id', noun: 'hoạt động', fields: [
         { k: 'title', label: 'Tên hoạt động', type: 'text', wide: true, req: true },
         { k: 'org', label: 'Đơn vị tổ chức', type: 'text', req: true },
-        { k: 'type', label: 'Loại hình', type: 'select', options: () => TYPES },
+        { k: 'type', label: 'Loại hình', type: 'select', options: () => Object.keys(TYPE_OPTIONS), text: v => TYPE_OPTIONS[v] || v },
         { k: 'domain', label: 'Lĩnh vực', type: 'select', options: () => data.domains },
         { k: 'goalTags', label: 'Mục tiêu phù hợp (chọn được nhiều)', type: 'checks', wide: true, options: () => Object.keys(GOALS), text: v => GOALS[v],
           legacy: item => item.goalTag ? [item.goalTag] : [] },
@@ -314,7 +322,7 @@
 
     function render() {
       $('list-events').innerHTML = table(['Hoạt động', 'Loại hình', 'Ngày diễn ra', 'Deadline'],
-        [...data.events].sort((a, b) => String(a.date).localeCompare(String(b.date))).map(e => ({ key: e.id, cells: [`<b>${esc(e.title)}</b><br><span class="text-xs text-slate-500">${esc(e.org)}</span>`, esc(e.type), esc(isoToDmy(e.date)), esc(e.deadline)] })), 'events');
+        [...data.events].sort((a, b) => String(a.date).localeCompare(String(b.date))).map(e => ({ key: e.id, cells: [`<b>${esc(e.title)}</b><br><span class="text-xs text-slate-500">${esc(e.org)}</span>`, esc(TYPE_OPTIONS[e.type] || e.type), esc(isoToDmy(e.date)), esc(e.deadline)] })), 'events');
       $('list-clubs').innerHTML = table(['Mã', 'CLB', 'Nhóm'], data.clubs.map(c => ({ key: c.code, cells: [`<b>${esc(c.code)}</b>`, esc(c.name), esc(c.category)] })), 'clubs');
       const draft = PYP_CATALOG.hasDraft();
       $('status').classList.toggle('hidden', !draft);

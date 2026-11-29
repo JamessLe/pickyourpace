@@ -16,10 +16,11 @@ const PYP_DEFAULT_DATA = {
     'Thể thao & Thể lực'
   ],
   domains: [
-    'Marketing & Truyền thông', 'Tài chính - Chứng khoán',
+    'Marketing & Truyền thông', 'Tài chính & Chứng khoán',
     'Logistics & Chuỗi cung ứng', 'Kinh doanh & Giải Case',
     'Học thuật & NCKH', 'Tình nguyện & Cộng đồng',
-    'Thể thao & Sức khỏe'
+    'Thể thao & Sức khỏe', 'Văn hóa & Nghệ thuật',
+    'Ngoại ngữ & Hội nhập', 'Công nghệ & Đổi mới sáng tạo'
   ],
   events: [
     {
@@ -111,7 +112,7 @@ const PYP_DEFAULT_DATA = {
       org: 'CLB Chứng khoán (FSC - FTU HCMC)',
       clubCode: 'FSC',
       type: 'Cuộc thi',
-      domain: 'Tài chính - Chứng khoán',
+      domain: 'Tài chính & Chứng khoán',
       goalTags: ['case'],
       skills: ['Excel & Phân tích dữ liệu', 'Tài chính doanh nghiệp'],
       targetAudience: 'Sinh viên yêu thích đầu tư tài chính, định giá cổ phiếu',
@@ -138,7 +139,7 @@ const PYP_DEFAULT_DATA = {
       org: 'CLB Kế toán – Kiểm toán (BAC - FTU HCMC)',
       clubCode: 'BAC',
       type: 'Tuyển CLB',
-      domain: 'Tài chính - Chứng khoán',
+      domain: 'Tài chính & Chứng khoán',
       goalTags: ['clb'],
       skills: ['Quản lý dự án', 'Public Speaking', 'Làm việc nhóm'],
       targetAudience: 'Sinh viên K64, K63 năng động muốn rèn kỹ năng tổ chức sự kiện',

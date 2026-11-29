@@ -1,4 +1,6 @@
-/* catalog.js – đọc hoặc ghi danh mục hoạt động & CLB*/
+/* catalog.js – đọc / ghi danh mục hoạt động & CLB
+   Nguồn mặc định: data.js (PYP_DEFAULT_DATA). Bản chỉnh sửa từ admin.html được lưu
+   ở localStorage, khóa: pyp_catalog, và chỉ được dùng khi mới hơn data.js (so updatedAt). */
 const PYP_CATALOG = (() => {
   const KEY = 'pyp_catalog';
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -13,8 +15,11 @@ const PYP_CATALOG = (() => {
   const load = () => {
     const d = read();
     const data = clone(newer(d) ? d : PYP_DEFAULT_DATA);
-    data.skills = data.skills || [];
-    data.domains = data.domains || [];
+    // Kỹ năng & lĩnh vực không sửa trong admin nữa → luôn lấy từ data.js để bản nháp cũ không che mất mục mới
+    data.skills = clone(PYP_DEFAULT_DATA.skills || []);
+    data.domains = clone(PYP_DEFAULT_DATA.domains || []);
+    // Bản nháp cũ còn tên lĩnh vực cũ → đổi sang tên mới
+    data.events.forEach(ev => { if (ev.domain === 'Tài chính - Chứng khoán') ev.domain = 'Tài chính & Chứng khoán'; });
     return data;
   };
   const save = data => {
