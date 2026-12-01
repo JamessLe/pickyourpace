@@ -236,6 +236,7 @@
               <option value="Tuyển CLB">Tuyển thành viên / CTV CLB</option>
               <option value="Tình nguyện">Hoạt động tình nguyện & dự án cộng đồng</option>
               <option value="Văn hóa - Thể thao">Sự kiện Văn hóa - Nghệ thuật - Thể thao</option>
+              <option value="Xét học bổng">Xét học bổng / Khen thưởng</option>
             </select>
           </div>
           <!-- mấy cái match -->
@@ -1164,7 +1165,8 @@
       'Cuộc thi': 'Cuộc thi học thuật / Giải Case',
       'Tuyển CLB': 'Tuyển thành viên / CTV CLB',
       'Tình nguyện': 'Hoạt động tình nguyện & dự án cộng đồng',
-      'Văn hóa - Thể thao': 'Sự kiện Văn hóa - Nghệ thuật - Thể thao'
+      'Văn hóa - Thể thao': 'Sự kiện Văn hóa - Nghệ thuật - Thể thao',
+      'Xét học bổng': 'Xét học bổng / Khen thưởng'
     };
     const typeLabel = t => TYPE_LABELS[t] || t;
 
@@ -1176,6 +1178,9 @@
 
     // Còn hạn đăng ký không? Hạn tính hết ngày deadline (23:59:59). Không có/ sai định dạng deadline thì coi như đang mở.
     function isRegistrationOpen(ev) {
+      // Admin chỉnh tay: 'closed' = đóng đơn, 'open' = mở đơn (bỏ qua deadline). Còn lại: tự động theo deadline.
+      if (ev.regStatus === 'closed') return false;
+      if (ev.regStatus === 'open') return true;
       const m = String(ev.deadline || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
       if (!m) return true;
       return new Date() <= new Date(+m[3], +m[2] - 1, +m[1], 23, 59, 59);

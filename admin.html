@@ -175,8 +175,24 @@
       'Talkshow': 'Talkshow',
       'Tuyển CLB': 'Tuyển thành viên / CTV CLB',
       'Tình nguyện': 'Hoạt động tình nguyện & dự án cộng đồng',
-      'Văn hóa - Thể thao': 'Sự kiện Văn hóa - Nghệ thuật - Thể thao'
+      'Văn hóa - Thể thao': 'Sự kiện Văn hóa - Nghệ thuật - Thể thao',
+      'Xét học bổng': 'Xét học bổng / Khen thưởng'
     };
+
+    // Trạng thái nhận đơn: auto = tự đóng khi hết deadline; closed/open = chỉnh tay (ví dụ đã hết số lượng trước deadline)
+    const REG_OPTIONS = {
+      auto: 'Tự động theo deadline',
+      closed: 'Đóng đơn (hết số lượng / ngừng nhận)',
+      open: 'Mở đơn (bỏ qua deadline)'
+    };
+    // Hoạt động đang mở đơn hay không (giống cách trang chính tính)
+    function regOpen(e) {
+      if (e.regStatus === 'closed') return false;
+      if (e.regStatus === 'open') return true;
+      const m = String(e.deadline || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (!m) return true;
+      return new Date() <= new Date(+m[3], +m[2] - 1, +m[1], 23, 59, 59);
+    }
     // id phải khớp với allGoals trong index.html
     const GOALS = {
       case: 'Thi giải Case lấy kinh nghiệm', clb: 'Tìm CLB gắn bó lâu dài', drl: 'Tích lũy điểm rèn luyện', network: 'Mở rộng networking',
@@ -207,6 +223,7 @@
         { k: 'scheduleTime', label: 'Giờ diễn ra (VD: 18:00 - 20:00 (Hội trường B))', type: 'text' },
         { k: 'date', label: 'Ngày diễn ra', type: 'date', req: true },
         { k: 'deadline', label: 'Deadline đăng ký', type: 'date', req: true, to: dmyToISO, from: isoToDmy },
+        { k: 'regStatus', label: 'Trạng thái nhận đơn', type: 'select', options: () => Object.keys(REG_OPTIONS), text: v => REG_OPTIONS[v] || v },
         { k: 'clubCode', label: 'CLB tổ chức (chọn để hiện link fanpage chính thức của CLB)', type: 'select', wide: true,
           options: () => ['', ...data.clubs.map(c => c.code)],
           text: v => { const c = data.clubs.find(x => x.code === v); return c ? c.code + ' — ' + c.name : '(Không chọn)'; } },
@@ -320,9 +337,29 @@
       return `<table class="w-full text-left text-sm min-w-[560px]"><thead><tr class="bg-slate-50 text-xs text-slate-500 uppercase">${heads.map(h => `<th class="py-3 px-4">${h}</th>`).join('')}<th></th></tr></thead><tbody class="divide-y divide-slate-100">${rows.map(r => `<tr class="hover:bg-slate-50 align-top">${r.cells.map(c => `<td class="py-3 px-4">${c}</td>`).join('')}<td class="py-3 px-4 text-right whitespace-nowrap"><button data-act="edit" data-kind="${kind}" data-key="${esc(r.key)}" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold hover:border-ftu-red hover:text-ftu-red">Sửa</button> <button data-act="del" data-kind="${kind}" data-key="${esc(r.key)}" class="px-3 py-1.5 rounded-lg border border-red-200 bg-ftu-light text-ftu-red text-xs font-bold hover:bg-red-100">Xóa</button></td></tr>`).join('')}</tbody></table>`;
     }
 
+    // Ô "Nhận đơn" trong danh sách: trạng thái hiện tại + nút đóng/mở nhanh
+    function regCell(e) {
+      const open = regOpen(e), manual = e.regStatus === 'open' || e.regStatus === 'closed';
+      const badge = open
+        ? '<span class="inline-block px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold whitespace-nowrap">Đang mở đơn</span>'
+        : '<span class="inline-block px-2 py-0.5 rounded-md bg-red-600 text-white text-[11px] font-bold whitespace-nowrap">Đã đóng đơn</span>';
+      const note = manual ? '<div class="text-[11px] text-slate-500 mt-1">Chỉnh tay</div>' : '<div class="text-[11px] text-slate-400 mt-1">Tự động</div>';
+      const btn = (val, label, cls) => `<button data-act="setreg" data-key="${esc(e.id)}" data-val="${val}" class="mt-1.5 mr-1 px-2.5 py-1 rounded-lg border text-[11px] font-bold ${cls}">${label}</button>`;
+      const toggle = open ? btn('closed', 'Đóng đơn', 'border-red-200 bg-ftu-light text-ftu-red hover:bg-red-100') : btn('open', 'Mở đơn', 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100');
+      const auto = manual ? btn('auto', 'Về tự động', 'border-slate-200 text-slate-600 hover:border-slate-400') : '';
+      return badge + note + '<div>' + toggle + auto + '</div>';
+    }
+
+    function setReg(id, val) {
+      const ev = data.events.find(x => x.id === id);
+      if (!ev || !REG_OPTIONS[val]) return;
+      ev.regStatus = val;
+      persist(val === 'closed' ? 'Đã đóng đơn hoạt động này.' : val === 'open' ? 'Đã mở đơn hoạt động này.' : 'Đã chuyển về tự động theo deadline.');
+    }
+
     function render() {
-      $('list-events').innerHTML = table(['Hoạt động', 'Loại hình', 'Ngày diễn ra', 'Deadline'],
-        [...data.events].sort((a, b) => String(a.date).localeCompare(String(b.date))).map(e => ({ key: e.id, cells: [`<b>${esc(e.title)}</b><br><span class="text-xs text-slate-500">${esc(e.org)}</span>`, esc(TYPE_OPTIONS[e.type] || e.type), esc(isoToDmy(e.date)), esc(e.deadline)] })), 'events');
+      $('list-events').innerHTML = table(['Hoạt động', 'Loại hình', 'Ngày diễn ra', 'Deadline', 'Nhận đơn'],
+        [...data.events].sort((a, b) => String(a.date).localeCompare(String(b.date))).map(e => ({ key: e.id, cells: [`<b>${esc(e.title)}</b><br><span class="text-xs text-slate-500">${esc(e.org)}</span>`, esc(TYPE_OPTIONS[e.type] || e.type), esc(isoToDmy(e.date)), esc(e.deadline), regCell(e)] })), 'events');
       $('list-clubs').innerHTML = table(['Mã', 'CLB', 'Nhóm'], data.clubs.map(c => ({ key: c.code, cells: [`<b>${esc(c.code)}</b>`, esc(c.name), esc(c.category)] })), 'clubs');
       const draft = PYP_CATALOG.hasDraft();
       $('status').classList.toggle('hidden', !draft);
@@ -362,6 +399,7 @@
       if (act === 'new') startEdit(kind);
       else if (act === 'edit') startEdit(kind, key);
       else if (act === 'del') removeItem(kind, key);
+      else if (act === 'setreg') setReg(key, b.dataset.val);
       else if (act === 'save') saveForm();
       else if (act === 'cancel') { $('form-' + editing.kind).innerHTML = ''; editing = null; }
       else if (act === 'login') tryLogin();

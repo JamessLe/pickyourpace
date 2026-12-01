@@ -1,6 +1,6 @@
 /* data.js – xuất từ admin.html lúc 02:07:17 2/12/2026 */
 const PYP_DEFAULT_DATA = {
-  "updatedAt": "2026-12-01T19:07:08.508Z",
+  "updatedAt": "2026-12-01T23:27:38.000Z",
   "skills": [
     "Public Speaking",
     "Giải Case",
@@ -23,7 +23,8 @@ const PYP_DEFAULT_DATA = {
     "Thể thao & Sức khỏe",
     "Văn hóa & Nghệ thuật",
     "Ngoại ngữ & Hội nhập",
-    "Công nghệ & Đổi mới sáng tạo"
+    "Công nghệ & Đổi mới sáng tạo",
+    "Hướng nghiệp & Hỗ trợ sinh viên"
   ],
   "events": [
     {
@@ -132,8 +133,8 @@ const PYP_DEFAULT_DATA = {
       "id": "ev14",
       "title": "Đăng ký xét Học bổng Công ty Cổ phần RSVP",
       "org": "Ban Quản lý đào tạo",
-      "type": "Cuộc thi",
-      "domain": "Học thuật & NCKH",
+      "type": "Xét học bổng",
+      "domain": "Hướng nghiệp & Hỗ trợ sinh viên",
       "goalTags": [
         "career"
       ],
