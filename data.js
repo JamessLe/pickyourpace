@@ -1,6 +1,6 @@
-/* data.js – xuất từ admin.html lúc 16:37:07 1/12/2026 */
+/* data.js – xuất từ admin.html lúc 16:39:22 1/12/2026 */
 const PYP_DEFAULT_DATA = {
-  "updatedAt": "2026-12-01T23:36:52.491Z",
+  "updatedAt": "2026-12-01T23:39:18.481Z",
   "skills": [
     "Public Speaking",
     "Giải Case",
@@ -223,7 +223,7 @@ const PYP_DEFAULT_DATA = {
       "benefits": "Cộng ĐRL HKI năm học 2026-2027; Bổ sung tiêu chí Hội nhập tốt vào hồ sơ bình xét SV5T.",
       "scheduleTime": "18h00 - 20h30 (Phòng học B202)",
       "date": "2026-12-04",
-      "deadline": "02/12/2026",
+      "deadline": "03/12/2026",
       "clubCode": "Hội Sinh viên Việt Nam",
       "fanpageUrl": "https://www.facebook.com/share/p/19nS7gVvjL/?mibextid=wwXIfr",
       "timeline": [],
