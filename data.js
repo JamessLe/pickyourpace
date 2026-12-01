@@ -1,6 +1,6 @@
-/* data.js – xuất từ admin.html lúc 16:34:09 1/12/2026 */
+/* data.js – xuất từ admin.html lúc 16:37:07 1/12/2026 */
 const PYP_DEFAULT_DATA = {
-  "updatedAt": "2026-12-01T23:34:02.375Z",
+  "updatedAt": "2026-12-01T23:36:52.491Z",
   "skills": [
     "Public Speaking",
     "Giải Case",
@@ -228,7 +228,7 @@ const PYP_DEFAULT_DATA = {
       "fanpageUrl": "https://www.facebook.com/share/p/19nS7gVvjL/?mibextid=wwXIfr",
       "timeline": [],
       "mainContent": "Workshop “NẮN NÉT” sẽ là cơ hội để sinh viên được trải nghiệm nặn đất sét thủ công kết hợp lắng nghe và chia sẻ những câu chuyện văn hóa đa dạng từ khắp năm châu. Qua hoạt động này, bạn không chỉ có thể mở rộng góc nhìn về bản sắc văn hóa thế giới, giao lưu kết nối với những người bạn mới mà còn được tự tay sáng tạo và mang về tác phẩm đất sét mang đậm dấu ấn cá nhân.",
-      "regStatus": "auto"
+      "regStatus": "closed"
     }
   ],
   "clubs": [
