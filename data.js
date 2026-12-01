@@ -1,6 +1,6 @@
-/* data.js – xuất từ admin.html lúc 03:32:23 30/11/2026 */
+/* data.js – xuất từ admin.html lúc 02:07:17 2/12/2026 */
 const PYP_DEFAULT_DATA = {
-  "updatedAt": "2026-11-29T20:36:46.000Z",
+  "updatedAt": "2026-12-01T19:07:08.508Z",
   "skills": [
     "Public Speaking",
     "Giải Case",
@@ -98,33 +98,11 @@ const PYP_DEFAULT_DATA = {
       "clubCode": "Đoàn TNCS Hồ Chí Minh",
       "fanpageUrl": "https://www.facebook.com/share/p/1EC3h55KzT/",
       "timeline": [],
-      "mainContent": "",
+      "mainContent": "Tham gia Talkshow, bạn sẽ được trang bị bí quyết giao tiếp tự tin, thuyết phục và kết nối hiệu quả trong học tập cũng như các hoạt động ngoại khóa. Bên cạnh đó, chương trình còn hướng dẫn cách ứng dụng phương pháp tư duy logic Linearthinking để học tiếng Anh khoa học hơn, giúp bạn phát triển năng lực ngoại ngữ, giao lưu kinh nghiệm thực tiễn và tự tin hội nhập quốc tế.",
       "goalTags": [
         "skills",
         "language"
       ]
-    },
-    {
-      "id": "ev12",
-      "title": "Hoạt động Gây quỹ Online cho Chiến dịch Xuân Tình nguyện 2027",
-      "org": "Hội Sinh viên Phân hiệu",
-      "type": "Tình nguyện",
-      "domain": "Tình nguyện & Cộng đồng",
-      "goalTags": [
-        "drl",
-        "community"
-      ],
-      "hoursPerWeek": 0,
-      "skills": [],
-      "targetAudience": "Sinh viên, cựu sinh viên, công nhân viên chức FTU HCMC và cộng đồng những người yêu thích hoạt động thiện nguyện, mong muốn đóng góp cho xã hội, lan tỏa yêu thương trong Chiến dịch Xuân Tình nguyện.",
-      "benefits": "Cộng điểm rèn luyện mục 4.2",
-      "scheduleTime": "",
-      "date": "2026-11-14",
-      "deadline": "29/11/2026",
-      "clubCode": "Hội Sinh viên Việt Nam",
-      "fanpageUrl": "https://www.facebook.com/share/v/18tY3BCPkK/",
-      "timeline": [],
-      "mainContent": "- Hình thức quyên góp: Chuyển khoản qua Ngân hàng.\n- Cách thức tham gia hoạt động quyên góp: \n1️⃣ Like fanpage Chiến dịch và react bài viết mở đơn Gây quỹ Online;  \n2️⃣ Bình luận một thông điệp tích cực để gửi đến các anh chiến sĩ) và tag 03 người bạn;\n3️⃣ Điền minh chứng đã tham gia quyên góp vào Form."
     },
     {
       "id": "ev13",
@@ -149,6 +127,105 @@ const PYP_DEFAULT_DATA = {
       "fanpageUrl": "https://www.facebook.com/share/p/1PFVWifxz1/",
       "timeline": [],
       "mainContent": "- Kinh phí tham gia:\n+ Phí giải đấu: 1.400.000 VNĐ/đội\n+ Phí thẻ phạt: 200.000 VNĐ/đội (trừ theo thẻ và hoàn phần dư cuối giải)\n- Điều lệ giải đấu được đính kèm dưới phần bình luận của bài đăng gốc."
+    },
+    {
+      "id": "ev14",
+      "title": "Đăng ký xét Học bổng Công ty Cổ phần RSVP",
+      "org": "Ban Quản lý đào tạo",
+      "type": "Cuộc thi",
+      "domain": "Học thuật & NCKH",
+      "goalTags": [
+        "career"
+      ],
+      "hoursPerWeek": 0,
+      "skills": [],
+      "targetAudience": "Sinh viên đang học tập tại Phân hiệu.",
+      "benefits": "Số lượng: 04 suất, mỗi suất trị giá: 5.000.000 đồng.",
+      "scheduleTime": "",
+      "date": "2026-10-23",
+      "deadline": "04/12/2026",
+      "clubCode": "",
+      "fanpageUrl": "https://www.facebook.com/share/p/1EVc2rQYxv/?mibextid=wwXIfr",
+      "timeline": [],
+      "mainContent": "- Chi tiết thông tin học bổng và hướng dẫn đăng ký: https://bit.ly/3XhrdEJ\n- Yêu cầu:\n+ Sinh viên các khóa K62, K63, K64: ĐTB HKII 2025–2026 đạt từ 3.2, ĐRL loại Tốt.\n+ Sinh viên khóa K65: Xét điểm tuyển sinh ĐH & hạnh kiểm Tốt lớp 12.\n+ Yêu cầu chung: Chưa nhận học bổng tài trợ ≥ 50% giá trị suất này từ đầu năm học."
+    },
+    {
+      "id": "ev15",
+      "title": "Training qua bộ phim giáo dục nghề nghiệp \"Without Question\"",
+      "org": "ICAEW & FAC",
+      "type": "Workshop",
+      "domain": "Tài chính & Chứng khoán",
+      "goalTags": [
+        "drl",
+        "language",
+        "career"
+      ],
+      "hoursPerWeek": 0,
+      "skills": [
+        "Tài chính doanh nghiệp"
+      ],
+      "targetAudience": "Sinh viên Phân hiệu Trường Đại học Ngoại thương tại TP. Hồ Chí Minh.",
+      "benefits": "Cộng ĐRL mục 1.1. Giao lưu trực tiếp với chuyên gia ICAEW. Hiểu thực tế ngành Kế toán – Kiểm toán – Tài chính chuẩn quốc tế qua việc phân tích tình huống nghề nghiệp thực tế và rèn luyện tư duy Tài chính doanh nghiệp & định hướng sự nghiệp.",
+      "scheduleTime": "18h00 - 20h30 (Hội trường B001)",
+      "date": "2026-12-09",
+      "deadline": "08/12/2026",
+      "clubCode": "FAC",
+      "fanpageUrl": "https://www.facebook.com/share/p/1Fke96HoPU/?mibextid=wwXIfr",
+      "timeline": [],
+      "mainContent": "- Công chiếu độc quyền bộ phim giáo dục nghề nghiệp “Without Question” do ICAEW sản xuất, phản ánh chân thực môi trường làm việc ngành Kế toán, Kiểm toán và Tài chính.\n- Chuyên gia đến từ ICAEW trực tiếp phân tích chuyên sâu và dẫn dắt thảo luận các tình huống thực tế, bài học nghề nghiệp rút ra từ bộ phim."
+    },
+    {
+      "id": "ev16",
+      "title": "Chương trình Gương mặt Đại diện Truyền thông Tuyển sinh 2027 \"THE LUCENT\"",
+      "org": "Đội tư vấn tuyển sinh ROAD to FTU",
+      "type": "Tuyển CLB",
+      "domain": "Marketing & Truyền thông",
+      "goalTags": [
+        "drl"
+      ],
+      "hoursPerWeek": 0,
+      "skills": [
+        "Public Speaking",
+        "Content Marketing",
+        "Làm việc nhóm"
+      ],
+      "targetAudience": "Sinh viên đang học tập tại Phân hiệu, mong muốn tham gia giao lưu cựu học sinh tại trường THPT dịp Tết Nguyên đán 2027, các dịp lễ và ngày hội tư vấn tuyển sinh.",
+      "benefits": "Cộng điểm rèn luyện theo quy định (mục 3.2 trong HKII năm học 2026 – 2027); Đề xuất tặng giấy khen theo quy định của Nhà trường; Tích lũy kỹ năng giao tiếp, tư vấn, thuyết trình và truyền thông.",
+      "scheduleTime": "18h00 - 20h30 (Buổi tập huấn)",
+      "date": "2026-12-16",
+      "deadline": "08/12/2026",
+      "clubCode": "",
+      "fanpageUrl": "https://www.facebook.com/share/1A7mZ3tgJS/?mibextid=wwXIfr",
+      "timeline": [
+        "Vòng 1 (01/12 - 08/12): Điền đơn",
+        "Vòng 2 (16/12): Tập huấn"
+      ],
+      "mainContent": "-  Link booklet: https://tinyurl.com/RTF-BOOKLETGMDDTT2027\n- Yêu cầu: Giao tiếp tốt, nhanh nhẹn, nhiệt tình, chăm chỉ, không ngại thử thách và yêu thích công việc tư vấn. Lưu ý, bắt buộc tham gia buổi tập huấn ngày 16/12.\n- Nội dung công việc:\n+ Chia sẻ kinh nghiệm học tập, ôn thi THPTQG và bí quyết xét tuyển.\n+ Giao lưu, tặng quà và giải đáp thắc mắc cho học sinh THPT tìm hiểu về FTU HCMC.\n+ Truyền tải thông tin chính thống, quảng bá hình ảnh, thành tích và hoạt động của Nhà trường trên Facebook và tại các trường THPT."
+    },
+    {
+      "id": "ev17",
+      "title": "Workshop \"NẮN NÉT\"",
+      "org": "Tuần lễ Hội nhập 2026 thuộc Chuỗi Tuần lễ của Hội Sinh viên Phân hiệu",
+      "type": "Workshop",
+      "domain": "Ngoại ngữ & Hội nhập",
+      "goalTags": [
+        "drl",
+        "language",
+        "community"
+      ],
+      "hoursPerWeek": 0,
+      "skills": [
+        "Làm việc nhóm"
+      ],
+      "targetAudience": "Sinh viên đang học tập tại Phân hiệu",
+      "benefits": "Cộng ĐRL HKI năm học 2026-2027; Bổ sung tiêu chí Hội nhập tốt vào hồ sơ bình xét SV5T.",
+      "scheduleTime": "18h00 - 20h30 (Phòng học B202)",
+      "date": "2026-12-04",
+      "deadline": "03/02/2026",
+      "clubCode": "Hội Sinh viên Việt Nam",
+      "fanpageUrl": "https://www.facebook.com/share/p/19nS7gVvjL/?mibextid=wwXIfr",
+      "timeline": [],
+      "mainContent": "Workshop “NẮN NÉT” sẽ là cơ hội để sinh viên được trải nghiệm nặn đất sét thủ công kết hợp lắng nghe và chia sẻ những câu chuyện văn hóa đa dạng từ khắp năm châu. Qua hoạt động này, bạn không chỉ có thể mở rộng góc nhìn về bản sắc văn hóa thế giới, giao lưu kết nối với những người bạn mới mà còn được tự tay sáng tạo và mang về tác phẩm đất sét mang đậm dấu ấn cá nhân."
     }
   ],
   "clubs": [
