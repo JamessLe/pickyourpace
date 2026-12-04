@@ -53,7 +53,7 @@ const PYP_DB = (() => {
     name = String(name || '').trim();
     email = norm(email);
     if (!name) return { ok: false, error: 'Vui lòng nhập họ và tên.' };
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return { ok: false, error: 'Email chưa đúng định dạng.' };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'Email chưa đúng định dạng.' };
     if (String(password).length < 6) return { ok: false, error: 'Mật khẩu cần ít nhất 6 ký tự.' };
 
     const { data, error } = await client().auth.signUp({
