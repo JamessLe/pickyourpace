@@ -1,4 +1,3 @@
-/* data.js – xuất từ admin.html lúc 16:39:22 1/12/2026 */
 const PYP_DEFAULT_DATA = {
   "updatedAt": "2026-12-01T23:39:18.481Z",
   "skills": [

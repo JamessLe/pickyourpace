@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quản trị nội dung — Pick your pace</title>
-  <!-- siuuuuuuuuuu  -->
+  <!-- siuuuuuuuuu -->
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,6 @@
       background-color: #F8FAFC;
       color: #1E293B;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -58,7 +57,6 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Range slider styling */
     input[type=range] {
       accent-color: #9E1B1E;
     }
@@ -167,8 +165,6 @@
   <script src="data.js"></script>
   <script src="catalog.js"></script>
   <script>
-    // Chọn cố định
-    // Loại hình: giá trị lưu trong dữ liệu → tên hiển thị. Phải khớp với TYPE_LABELS và ô lọc "Loại hình" trong index.html
     const TYPE_OPTIONS = {
       'Cuộc thi': 'Cuộc thi học thuật / Giải Case',
       'Workshop': 'Workshop',
@@ -179,13 +175,11 @@
       'Xét học bổng': 'Xét học bổng / Khen thưởng'
     };
 
-    // Trạng thái nhận đơn: auto = tự đóng khi hết deadline; closed/open = chỉnh tay (ví dụ đã hết số lượng trước deadline)
     const REG_OPTIONS = {
       auto: 'Tự động theo deadline',
       closed: 'Đóng đơn (hết số lượng / ngừng nhận)',
       open: 'Mở đơn (bỏ qua deadline)'
     };
-    // Hoạt động đang mở đơn hay không (giống cách trang chính tính)
     function regOpen(e) {
       if (e.regStatus === 'closed') return false;
       if (e.regStatus === 'open') return true;
@@ -193,7 +187,6 @@
       if (!m) return true;
       return new Date() <= new Date(+m[3], +m[2] - 1, +m[1], 23, 59, 59);
     }
-    // id phải khớp với allGoals trong index.html
     const GOALS = {
       case: 'Thi giải Case lấy kinh nghiệm', clb: 'Tìm CLB gắn bó lâu dài', drl: 'Tích lũy điểm rèn luyện', network: 'Mở rộng networking',
       skills: 'Phát triển kỹ năng & tư duy', language: 'Ngoại ngữ & hội nhập quốc tế', career: 'Định hướng nghề nghiệp & tuyển dụng',
@@ -201,13 +194,13 @@
     };
 
     let data = PYP_CATALOG.load();
-    let editing = null; // { kind, key }
+    let editing = null;
     const $ = id => document.getElementById(id);
     const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const dmyToISO = v => { const m = String(v || '').match(/^(\d\d)\/(\d\d)\/(\d{4})$/); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; };
     const isoToDmy = v => { const m = String(v || '').match(/^(\d{4})-(\d\d)-(\d\d)$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
 
-    // Mấy cái ô nhập tùm lum
+    // siuuuuuuuuu
     const KINDS = {
       events: { key: 'id', noun: 'hoạt động', fields: [
         { k: 'title', label: 'Tên hoạt động', type: 'text', wide: true, req: true },
@@ -291,7 +284,7 @@
 
     function collect(kind, base) {
       const out = { ...base };
-      if (kind === 'events') delete out.goalTag; // trường cũ (1 mục tiêu), đã thay bằng goalTags
+      if (kind === 'events') delete out.goalTag;
       KINDS[kind].fields.forEach(f => {
         if (f.type === 'checks') {
           out[f.k] = [...document.querySelectorAll(`[data-chk="${f.k}"]`)].filter(c => c.checked).map(c => c.value);
@@ -337,7 +330,6 @@
       return `<table class="w-full text-left text-sm min-w-[560px]"><thead><tr class="bg-slate-50 text-xs text-slate-500 uppercase">${heads.map(h => `<th class="py-3 px-4">${h}</th>`).join('')}<th></th></tr></thead><tbody class="divide-y divide-slate-100">${rows.map(r => `<tr class="hover:bg-slate-50 align-top">${r.cells.map(c => `<td class="py-3 px-4">${c}</td>`).join('')}<td class="py-3 px-4 text-right whitespace-nowrap"><button data-act="edit" data-kind="${kind}" data-key="${esc(r.key)}" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold hover:border-ftu-red hover:text-ftu-red">Sửa</button> <button data-act="del" data-kind="${kind}" data-key="${esc(r.key)}" class="px-3 py-1.5 rounded-lg border border-red-200 bg-ftu-light text-ftu-red text-xs font-bold hover:bg-red-100">Xóa</button></td></tr>`).join('')}</tbody></table>`;
     }
 
-    // Ô "Nhận đơn" trong danh sách: trạng thái hiện tại + nút đóng/mở nhanh
     function regCell(e) {
       const open = regOpen(e), manual = e.regStatus === 'open' || e.regStatus === 'closed';
       const badge = open
@@ -416,9 +408,7 @@
     });
     $('import-file').addEventListener('change', e => { if (e.target.files[0]) importData(e.target.files[0]); e.target.value = ''; });
 
-
-    // ===== Mật khẩu vào trang quản trị^^ =====
-    // Mật khẩu mặc định: admin123. Đổi ở trang "mật khẩu", lưu thì local
+    // siuuuuuuuuu
     const AUTH_KEY = 'pyp_admin_auth', SESSION_KEY = 'pyp_admin_ok', DEFAULT_PW = 'admin123';
     const authRead = () => { try { const d = JSON.parse(localStorage.getItem(AUTH_KEY)); return d && d.hash ? d : null; } catch (e) { return null; } };
     const newSalt = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -437,12 +427,12 @@
       return a ? (await hashPw(pw, a.salt)) === a.hash : pw === DEFAULT_PW;
     }
     function unlock() {
-      try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) { /* bỏ qua */ }
+      try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {  }
       $('login').classList.add('hidden');
       $('app').classList.remove('hidden');
     }
     function logout() {
-      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* bỏ qua */ }
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {  }
       location.reload();
     }
     async function tryLogin() {
@@ -470,7 +460,7 @@
       toast('Đã đổi mật khẩu.');
     }
     $('login-pw').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
-    try { if (sessionStorage.getItem(SESSION_KEY) === '1') unlock(); } catch (e) { /* bỏ qua */ }
+    try { if (sessionStorage.getItem(SESSION_KEY) === '1') unlock(); } catch (e) {  }
 
     render();
     showTab('events');

@@ -1,4 +1,4 @@
-/* db.js – ddatabase tài khoản của Pick your pace*/
+/* siuuuuuuuuu */
 const PYP_DB = (() => {
   const KEY = 'pyp_database';
   const empty = () => ({ users: {}, session: null });

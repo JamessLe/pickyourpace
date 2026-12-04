@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pick your pace — FTU HCMC</title>
-  <!-- Siu -->
+  <!-- siuuuuuuuuu -->
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Siu -->
+  <!-- siuuuuuuuuu -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -38,7 +38,6 @@
       background-color: #F8FAFC;
       color: #1E293B;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -60,7 +59,7 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Range slider styling */
+    /* siuuuuuuuuu */
     input[type=range] {
       accent-color: #9E1B1E;
     }
@@ -68,8 +67,6 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Thanh định hướng ở trên đầu -->
-  <!-- đăng nhập/ký -->
   <div id="auth-overlay" class="hidden fixed inset-0 z-[100] overflow-y-auto bg-gradient-to-br from-[#7F1D1D] via-[#9E1B1E] to-[#B91C1C]">
     <div class="min-h-full flex items-center justify-center p-4">
       <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 sm:p-8 space-y-5">
@@ -110,7 +107,6 @@
   <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
-        <!-- Brand Logo -->
         <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer shrink-0" onclick="switchTab('hub')">
           <img src="logo.png" alt="Logo Pick your pace" class="h-10 w-auto shrink-0">
           <div>
@@ -122,7 +118,7 @@
           </div>
         </div>
 
-        <!-- Don't know what to name ts -->
+        <!-- siuuuuuuuuu -->
         <nav class="hidden xl:flex items-center space-x-1 bg-slate-100 p-1 rounded-xl shrink-0">
           <button onclick="switchTab('hub')" id="nav-hub" class="nav-btn whitespace-nowrap flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-ftu-red shadow-sm">
             <i data-lucide="compass" class="w-4 h-4"></i>
@@ -144,7 +140,6 @@
           </button>
         </nav>
 
-        <!-- Trạng thái th -->
         <div class="flex items-center gap-2 min-w-0">
           <div class="hidden md:flex flex-col items-end max-w-[130px]">
             <span class="text-xs font-bold text-slate-800 truncate max-w-full" id="header-user-name">Sinh viên FTU HCMC</span>
@@ -161,7 +156,6 @@
       </div>
     </div>
 
-    <!-- thanh điều hướng tiếp -->
     <div class="flex xl:hidden border-t border-slate-100 bg-white px-2 py-1.5 justify-around">
       <button onclick="switchTab('hub')" id="m-nav-hub" class="m-nav-btn flex flex-col items-center py-1 px-2 text-ftu-red font-bold text-[11px]">
         <i data-lucide="compass" class="w-4 h-4 mb-0.5"></i>
@@ -182,14 +176,10 @@
     </div>
   </header>
 
-  <!-- nội dung chính -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-    <!-- =================================================================== -->
-    <!-- TAB 1: Trang chủ (Thông tin chính đồ này nọ) -->
-    <!-- =================================================================== -->
     <section id="tab-hub" class="tab-content tab-fade space-y-6">
-      <!-- r -->
+      <!-- siuuuuuuuuu -->
       <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-ftu-dark via-ftu-red to-red-700 text-white p-6 sm:p-8 shadow-lg">
         <div class="relative z-10 max-w-3xl space-y-3">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
@@ -213,20 +203,17 @@
             </button>
           </div>
         </div>
-        <!-- ok -->
+        <!-- siuuuuuuuuu -->
         <div class="absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-white/10 pointer-events-none"></div>
         <div class="absolute right-24 -top-12 w-40 h-40 rounded-full bg-white/5 pointer-events-none"></div>
       </div>
 
-      <!-- Chỗ tìm kiếm với lọc -->
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <!-- Tìm kiếm -->
           <div class="md:col-span-5 relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
             <input type="text" id="hub-search" oninput="renderHubEvents()" placeholder="Tìm tên cuộc thi, CLB (BEC, FSC, LSC...), kỹ năng..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-ftu-red focus:ring-2 focus:ring-red-100">
           </div>
-          <!-- Lọc -->
           <div class="md:col-span-3">
             <select id="hub-filter-type" onchange="renderHubEvents()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:border-ftu-red bg-white">
               <option value="ALL">Loại hình: Tất cả hoạt động</option>
@@ -239,7 +226,6 @@
               <option value="Xét học bổng">Xét học bổng / Khen thưởng</option>
             </select>
           </div>
-          <!-- mấy cái match -->
           <div class="md:col-span-2">
             <select id="hub-filter-match" onchange="renderHubEvents()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:border-ftu-red bg-white">
               <option value="0">Độ phù hợp: Tất cả</option>
@@ -247,7 +233,6 @@
               <option value="70">Từ 70% trở lên</option>
             </select>
           </div>
-          <!-- xếp sắp -->
           <div class="md:col-span-2">
             <select id="hub-sort" onchange="renderHubEvents()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:border-ftu-red bg-white">
               <option value="match">Sắp xếp: % Phù hợp nhất</option>
@@ -256,7 +241,7 @@
           </div>
         </div>
 
-        <!-- sị -->
+        <!-- siuuuuuuuuu -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-slate-500 font-medium">Đang cá nhân hóa theo hồ sơ:</span>
@@ -266,15 +251,10 @@
         </div>
       </div>
 
-      <!-- Event -->
       <div id="hub-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Rendered dynamically by JS -->
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 2: Hồ sơ cá nhân          -->
-    <!-- =================================================================== -->
     <section id="tab-profile" class="tab-content tab-fade hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
@@ -291,9 +271,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left Column: Personality Test + Time & Exam Schedule -->
         <div class="lg:col-span-6 space-y-6">
-          <!-- 0. Thông tin cá nhân -->
           <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
             <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
               <span class="w-7 h-7 rounded-lg bg-ftu-light text-ftu-red flex items-center justify-center font-extrabold text-xs">01</span>
@@ -315,7 +293,6 @@
             </div>
           </div>
 
-          <!-- 1. Personality & Workstyle Quiz -->
           <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
@@ -327,7 +304,6 @@
             <p class="text-xs text-slate-500">Chọn phương án đúng nhất với bạn để hệ thống gợi ý vai trò & hoạt động tương thích:</p>
 
             <div class="space-y-3 text-sm" id="quiz-container">
-              <!-- Q1 -->
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <p class="font-semibold text-slate-800">1. Khi chạy dự án/cuộc thi, bạn thích làm việc theo kiểu nào?</p>
                 <div class="grid grid-cols-2 gap-2">
@@ -341,7 +317,6 @@
                   </label>
                 </div>
               </div>
-              <!-- Q2 -->
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <p class="font-semibold text-slate-800">2. Thế mạnh tư duy của bạn nghiêng về hướng nào?</p>
                 <div class="grid grid-cols-2 gap-2">
@@ -355,7 +330,6 @@
                   </label>
                 </div>
               </div>
-              <!-- Q3 -->
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <p class="font-semibold text-slate-800">3. Mức độ chịu áp lực deadline gấp của bạn hiện tại?</p>
                 <div class="grid grid-cols-2 gap-2">
@@ -369,7 +343,6 @@
                   </label>
                 </div>
               </div>
-              <!-- Q4 -->
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <p class="font-semibold text-slate-800">4. Trong một sự kiện, bạn thích đứng ở vị trí nào hơn?</p>
                 <div class="grid grid-cols-2 gap-2">
@@ -383,7 +356,6 @@
                   </label>
                 </div>
               </div>
-              <!-- Q5 -->
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <p class="font-semibold text-slate-800">5. Bạn ưu tiên trải nghiệm theo chiều rộng hay chiều sâu?</p>
                 <div class="grid grid-cols-2 gap-2">
@@ -399,7 +371,6 @@
               </div>
             </div>
 
-            <!-- Result Box -->
             <div class="p-4 rounded-xl bg-ftu-light border border-red-200 flex items-start gap-3">
               <i data-lucide="award" class="w-5 h-5 text-ftu-red shrink-0 mt-0.5"></i>
               <div class="text-xs space-y-1">
@@ -409,14 +380,12 @@
             </div>
           </div>
 
-          <!-- 4. Free Time Budget & Exam Schedule -->
           <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
             <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
               <span class="w-7 h-7 rounded-lg bg-ftu-light text-ftu-red flex items-center justify-center font-extrabold text-xs">03</span>
               <span>Quỹ thời gian rảnh & Lịch thi trên trường</span>
             </h3>
 
-            <!-- Slider -->
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
               <div class="flex justify-between items-center">
                 <label class="text-xs font-bold text-slate-700">Giới hạn thời gian ngoại khóa tối đa / tuần:</label>
@@ -430,7 +399,6 @@
               </div>
             </div>
 
-            <!-- Add Exam Form -->
             <div class="space-y-2">
               <label class="text-xs font-bold text-slate-700 block">Thêm nhanh lịch thi Giữa kỳ / Cuối kỳ (để hệ thống tự cảnh báo trùng):</label>
               <div class="flex flex-col sm:flex-row gap-2">
@@ -440,24 +408,19 @@
                   + Thêm lịch thi
                 </button>
               </div>
-              <!-- Exam List Chips -->
               <div id="profile-exam-list" class="flex flex-wrap gap-2 pt-2">
-                <!-- Rendered by JS -->
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Right Column: Skills (Strengths/Weaknesses) + Interests & Goals -->
         <div class="lg:col-span-6 space-y-6">
-          <!-- 2. Skills Self-Assessment -->
           <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
             <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
               <span class="w-7 h-7 rounded-lg bg-ftu-light text-ftu-red flex items-center justify-center font-extrabold text-xs">04</span>
               <span>Bảng tự đánh giá Kỹ năng & Năng lực</span>
             </h3>
 
-            <!-- Strengths -->
             <div class="space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-emerald-700 flex items-center gap-1.5">
@@ -468,7 +431,6 @@
               <div id="strength-tags" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <!-- Weaknesses / To improve -->
             <div class="space-y-2 pt-3 border-t border-slate-100">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-amber-700 flex items-center gap-1.5">
@@ -480,27 +442,23 @@
             </div>
           </div>
 
-          <!-- 3. Domains & Semester Goals -->
           <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
             <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
               <span class="w-7 h-7 rounded-lg bg-ftu-light text-ftu-red flex items-center justify-center font-extrabold text-xs">05</span>
               <span>Lĩnh vực quan tâm & Mục tiêu học kỳ này</span>
             </h3>
 
-            <!-- Domains -->
             <div class="space-y-2">
               <label class="text-xs font-bold text-slate-700 block">Lĩnh vực chuyên môn yêu thích:</label>
               <div id="domain-tags" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <!-- Goals -->
             <div class="space-y-2 pt-3 border-t border-slate-100">
               <label class="text-xs font-bold text-slate-700 block">Mục tiêu trọng tâm trong học kỳ này:</label>
               <div id="goal-tags" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
             </div>
           </div>
 
-          <!-- Summary Card -->
           <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white space-y-3 shadow-md">
             <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
               <i data-lucide="shield-check" class="w-4 h-4"></i>
@@ -514,11 +472,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 3: TRANG "GIỎ HÀNG HOẠT ĐỘNG" (ACTIVITY CART & COMPARISON)      -->
-    <!-- =================================================================== -->
     <section id="tab-cart" class="tab-content tab-fade hidden space-y-6">
-      <!-- Header -->
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
@@ -535,20 +489,16 @@
         </div>
       </div>
 
-      <!-- Wishlist & Side-by-Side Comparison Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left: Wishlist Items -->
         <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-base text-slate-900">Danh sách đang cân nhắc (<span id="wishlist-count">0</span>)</h3>
             <span class="text-[11px] text-slate-500">Tick 2–3 mục để so sánh</span>
           </div>
           <div id="wishlist-container" class="space-y-3">
-            <!-- Rendered by JS -->
           </div>
         </div>
 
-        <!-- Right: Side-by-Side Comparison Table -->
         <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
@@ -559,17 +509,13 @@
           </div>
 
           <div id="comparison-container" class="overflow-x-auto">
-            <!-- Rendered by JS -->
           </div>
 
-          <!-- Smart Recommendation Box -->
           <div id="comparison-recommendation" class="p-4 rounded-xl bg-ftu-light border border-red-200 space-y-1.5">
-            <!-- Rendered by JS -->
           </div>
         </div>
       </div>
 
-      <!-- Activity History & Training Points (Điểm rèn luyện) -->
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
@@ -603,12 +549,10 @@
               </tr>
             </thead>
             <tbody id="history-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
-              <!-- Rendered by JS -->
             </tbody>
           </table>
         </div>
 
-        <!-- Thêm hoạt động đã tham gia -->
         <div class="pt-4 border-t border-slate-100 space-y-2">
           <p class="text-xs font-bold text-slate-700">Thêm hoạt động đã tham gia vào nhật ký:</p>
           <div class="grid grid-cols-1 sm:grid-cols-6 gap-2">
@@ -623,13 +567,8 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 4: TRANG LỊCH TRÌNH CÁ NHÂN THÔNG MINH (SMART SCHEDULE)         -->
-    <!-- =================================================================== -->
     <section id="tab-schedule" class="tab-content tab-fade hidden space-y-6">
-      <!-- Top Pace Meter & Smart Reminders -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Pace Meter Card -->
         <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
@@ -641,7 +580,6 @@
             </span>
           </div>
 
-          <!-- Progress Bar -->
           <div class="space-y-2">
             <div class="flex justify-between text-xs font-semibold">
               <span class="text-slate-600">Thời gian đã cam kết trong tuần: <strong class="text-slate-900" id="pace-used-hours">5 giờ</strong></span>
@@ -652,7 +590,6 @@
             </div>
           </div>
 
-          <!-- Dynamic Overload Warning Box -->
           <div id="pace-warning-box" class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
             <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
             <div class="text-xs text-amber-900 space-y-1">
@@ -662,19 +599,16 @@
           </div>
         </div>
 
-        <!-- Smart Reminders Card -->
         <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
           <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
             <i data-lucide="bell-ring" class="w-5 h-5 text-ftu-red"></i>
             <span>Nhắc hẹn thông minh (48h tới)</span>
           </h3>
           <div id="smart-reminders-list" class="space-y-2.5">
-            <!-- Rendered by JS -->
           </div>
         </div>
       </div>
 
-      <!-- Weekly Calendar View -->
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -684,7 +618,6 @@
             </h3>
             <p class="text-xs text-slate-500 mt-0.5">Hiển thị đan xen Lịch thi trên trường và Hoạt động ngoại khóa đã chốt.</p>
           </div>
-          <!-- Legend -->
           <div class="flex flex-wrap items-center gap-3 text-xs">
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-600 inline-block"></span> Lịch thi FTU</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-800 inline-block"></span> Hoạt động đã chốt</span>
@@ -692,7 +625,6 @@
           </div>
         </div>
 
-        <!-- Điều hướng tuần -->
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <button id="week-prev" onclick="changeWeek(-1)" aria-label="Tuần trước" class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:border-red-300 hover:text-ftu-red hover:bg-ftu-light transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-slate-600 disabled:hover:border-slate-200"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
@@ -702,13 +634,10 @@
           <span id="week-counter" class="text-xs font-semibold text-slate-500"></span>
         </div>
 
-        <!-- 7-Day Grid -->
         <div id="weekly-calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 pt-2">
-          <!-- Rendered by JS -->
         </div>
       </div>
 
-      <!-- Gap-Based Short Event Suggestions -->
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex items-center justify-between">
           <div>
@@ -720,14 +649,12 @@
           </div>
         </div>
         <div id="gap-suggestions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Rendered by JS -->
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200 py-6 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
       <div class="flex items-center gap-2">
@@ -741,9 +668,6 @@
     </div>
   </footer>
 
-  <!-- =================================================================== -->
-  <!-- MODAL 1: CHI TIẾT HOẠT ĐỘNG & BOOKLET TRỰC TUYẾN                    -->
-  <!-- =================================================================== -->
   <div id="event-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
       <div class="sticky top-0 bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between z-10">
@@ -757,14 +681,10 @@
       </div>
 
       <div class="p-6 space-y-5" id="modal-event-body">
-        <!-- Populated dynamically -->
       </div>
     </div>
   </div>
 
-  <!-- =================================================================== -->
-  <!-- MODAL 2: THƯ VIỆN CLB FTU HCMC (CLUB LIBRARY)                       -->
-  <!-- =================================================================== -->
   <div id="club-library-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
       <div class="sticky top-0 bg-ftu-red text-white px-6 py-4 flex items-center justify-between z-10">
@@ -780,14 +700,10 @@
         </button>
       </div>
       <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4" id="club-library-grid">
-        <!-- Populated dynamically -->
       </div>
     </div>
   </div>
 
-  <!-- =================================================================== -->
-  <!-- MODAL 3: CẢNH BÁO TRÙNG LỊCH / QUÁ TẢI (CONFLICT & OVERLOAD ALERT)  -->
-  <!-- =================================================================== -->
   <div id="conflict-alert-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-red-500">
       <div class="bg-red-600 text-white px-6 py-4 flex items-center gap-3">
@@ -801,7 +717,6 @@
       </div>
       <div class="p-6 space-y-4">
         <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 space-y-1.5" id="conflict-modal-message">
-          <!-- Dynamic message -->
         </div>
         <p class="text-xs text-slate-600 leading-relaxed">
           Việc đăng ký chồng chéo dễ dẫn đến tình trạng bỏ dở giữa chừng hoặc kiệt sức mùa thi. Bạn vẫn muốn chốt thêm hoạt động này chứ?
@@ -818,7 +733,6 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
   <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-semibold border border-slate-700">
       <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
@@ -826,21 +740,15 @@
     </div>
   </div>
 
-  <!-- JAVASCRIPT LOGIC -->
   <script src="data.js"></script>
   <script src="catalog.js"></script>
   <script src="db.js"></script>
   <script>
-    // =========================================================================
-    // 1. DỮ LIỆU MẪU THỰC TẾ FTU HCMC (EVENTS, CLUBS, PROFILE, HISTORY)
-    // =========================================================================
-    // Dữ liệu hoạt động / CLB / kỹ năng / lĩnh vực được nạp từ data.js (+ bản nháp từ admin.html nếu mới hơn)
     const PYP_DATA = PYP_CATALOG.load();
     const allSkills = PYP_DATA.skills;
 
     const allDomains = PYP_DATA.domains;
 
-    // Danh sách mục tiêu (id phải khớp với GOALS trong admin.html)
     const allGoals = [
       { id: 'case', label: 'Thi giải Case lấy kinh nghiệm thực chiến' },
       { id: 'clb', label: 'Tìm CLB chuyên môn để gắn bó lâu dài' },
@@ -853,13 +761,11 @@
       { id: 'community', label: 'Hoạt động cộng đồng và đời sống' }
     ];
 
-    // Một hoạt động có thể có nhiều mục tiêu (goalTags). Vẫn đọc được dữ liệu cũ chỉ có 1 mục tiêu (goalTag).
     function eventGoals(ev) {
       if (Array.isArray(ev.goalTags)) return ev.goalTags;
       return ev.goalTag ? [ev.goalTag] : [];
     }
 
-    // Khóa & Ngành (ô chọn trong Hồ sơ)
     const COHORTS = ['K60', 'K61', 'K62', 'K63', 'K64', 'K65'];
     const MAJORS = [
       { name: 'Kinh tế đối ngoại', short: 'KTĐN' },
@@ -871,7 +777,6 @@
       { name: 'Đào tạo quốc tế', short: 'ĐTQT' }
     ];
 
-    // User State
     let userProfile = {
       fullName: '',
       cohort: '',
@@ -885,7 +790,6 @@
       exams: []
     };
 
-    // ---- Ngày tháng thật cho lịch tuần (điều hướng được trong 1 năm tới) ----
     const DOW = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
     const DAY_MS = 86400000;
     const pad2 = n => String(n).padStart(2, '0');
@@ -901,10 +805,8 @@
     const hoursInWeek = idx => confirmedSchedule.filter(a => weekIndexOf(a.date) === idx).reduce((t, a) => t + a.hours, 0);
     let weekOffset = 0;
 
-    // Events Database (FTU HCMC Realistic Activities)
     const eventsData = PYP_DATA.events;
 
-    // Đổi "Thứ x (dd/mm)" sang ngày thật (2026) để xếp đúng tuần trong lịch
     eventsData.forEach(ev => {
       if (!ev.date && ev.scheduleDay) {
         const m = ev.scheduleDay.match(/\((\d\d)\/(\d\d)\)/);
@@ -913,10 +815,8 @@
       if (ev.date) ev.scheduleDay = dayLabel(ev.date);
     });
 
-    // Club Library Data
     const clubsLibrary = PYP_DATA.clubs;
 
-    // State for Cart (Wishlist), Selected for Comparison, Confirmed Schedule, History
     let wishlistIds = [];
     let compareSelectedIds = [];
 
@@ -924,23 +824,17 @@
 
     let activityHistory = [];
 
-    // =========================================================================
-    // 2. LOGIC TÍNH CHỈ SỐ % PHÙ HỢP (DYNAMIC MATCH ALGORITHM)
-    // =========================================================================
     function calculateMatchScore(event) {
-      let score = 55; // Base score
+      let score = 55;
 
-      // Domain match (+20)
       if (userProfile.domains.includes(event.domain)) {
         score += 20;
       }
 
-      // Goal match (+12, chỉ cần trùng ít nhất 1 mục tiêu)
       if (eventGoals(event).some(g => userProfile.goals.includes(g))) {
         score += 12;
       }
 
-      // Skill match (Weaknesses to improve give higher boost +7 each, Strengths +4 each)
       event.skills.forEach(skill => {
         if (userProfile.weaknesses.includes(skill)) {
           score += 7;
@@ -949,7 +843,6 @@
         }
       });
 
-      // Penalty if workload exceeds user's maxHoursPerWeek
       if (event.hoursPerWeek > userProfile.maxHoursPerWeek) {
         score -= 15;
       }
@@ -957,15 +850,11 @@
       return Math.min(98, Math.max(48, score));
     }
 
-    // =========================================================================
-    // 3. NAVIGATION & TAB SWITCHING
-    // =========================================================================
     function switchTab(tabName) {
-      // Hide all tabs
+      // siuuuuuuuuu
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
 
-      // Update Desktop Nav styling
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.remove('bg-white', 'text-ftu-red', 'shadow-sm');
         btn.classList.add('text-slate-600');
@@ -976,7 +865,6 @@
         activeNav.classList.remove('text-slate-600');
       }
 
-      // Update Mobile Nav styling
       document.querySelectorAll('.m-nav-btn').forEach(btn => {
         btn.classList.remove('text-ftu-red', 'font-bold');
         btn.classList.add('text-slate-500', 'font-medium');
@@ -987,7 +875,6 @@
         activeMNav.classList.remove('text-slate-500', 'font-medium');
       }
 
-      // Re-render specific views
       if (tabName === 'hub') renderHubEvents();
       if (tabName === 'profile') renderProfileUI();
       if (tabName === 'cart') renderCartAndComparison();
@@ -997,23 +884,18 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // =========================================================================
-    // 4. RENDER TRANG CHỦ (INFO HUB)
-    // =========================================================================
     function renderHubEvents() {
       const searchQuery = document.getElementById('hub-search').value.toLowerCase().trim();
       const typeFilter = document.getElementById('hub-filter-type').value;
       const matchFilter = parseInt(document.getElementById('hub-filter-match').value, 10);
       const sortBy = document.getElementById('hub-sort').value;
 
-      // Render active profile tags bar
       const activeTagsEl = document.getElementById('hub-active-tags');
       activeTagsEl.innerHTML = [
         ...userProfile.domains.map(d => `<span class="px-2 py-0.5 rounded-md bg-ftu-light text-ftu-red font-semibold border border-red-200">${d}</span>`),
         `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold">Tối đa ${userProfile.maxHoursPerWeek}h/tuần</span>`
       ].join('');
 
-      // Calculate match & filter
       let filtered = eventsData.map(ev => ({
         ...ev,
         matchScore: calculateMatchScore(ev)
@@ -1026,7 +908,6 @@
         return matchSearch && matchType && matchMin;
       });
 
-      // Sort
       if (sortBy === 'match') {
         filtered.sort((a, b) => b.matchScore - a.matchScore);
       } else if (sortBy === 'deadline') {
@@ -1057,7 +938,6 @@
         return `
           <div class="bg-white rounded-2xl border border-slate-200 hover:border-red-300 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
             <div class="p-5 space-y-3.5">
-              <!-- Top Badges -->
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-1 rounded-lg bg-ftu-light text-ftu-red font-bold text-[11px] border border-red-100">
                   ${typeLabel(ev.type)}
@@ -1068,7 +948,6 @@
                 </span>
               </div>
 
-              <!-- Title & Org -->
               <div>
                 <h3 class="font-bold text-base text-slate-900 leading-snug line-clamp-2">${ev.title}</h3>
                 <p class="text-xs font-semibold text-ftu-red mt-1 flex items-center gap-1">
@@ -1078,7 +957,6 @@
                 ${clubLink(ev, 'inline-flex items-center gap-1 mt-1.5 text-[11px] font-bold text-slate-500 hover:text-ftu-red')}
               </div>
 
-              <!-- 1-Minute Standardized Summary -->
               <div class="space-y-2 pt-2 border-t border-slate-100 text-xs text-slate-600">
                 <p><strong class="text-slate-800">Đối tượng:</strong> ${ev.targetAudience}</p>
                 <p><strong class="text-slate-800">Quyền lợi:</strong> ${ev.benefits}</p>
@@ -1088,7 +966,6 @@
               </div>
             </div>
 
-            <!-- Card Footer -->
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 space-y-3">
               <div class="flex items-center justify-between text-[11px]">
                 <span class="font-bold text-red-700">Hạn: ${ev.deadline}</span>
@@ -1139,9 +1016,6 @@
       document.getElementById('m-cart-badge').innerText = wishlistIds.length;
     }
 
-    // =========================================================================
-    // 5. MODAL CHI TIẾT HOẠT ĐỘNG (TIMELINE + BOOKLET) & THƯ VIỆN CLB
-    // =========================================================================
     let currentBookletPage = 0;
     let currentModalEvent = null;
 
@@ -1160,7 +1034,6 @@
       lucide.createIcons();
     }
 
-    // Tên hiển thị của loại hình (giá trị lưu trong dữ liệu → tên). Phải khớp với TYPE_OPTIONS trong admin.html
     const TYPE_LABELS = {
       'Cuộc thi': 'Cuộc thi học thuật / Giải Case',
       'Tuyển CLB': 'Tuyển thành viên / CTV CLB',
@@ -1170,15 +1043,12 @@
     };
     const typeLabel = t => TYPE_LABELS[t] || t;
 
-    // Chỉ nhận link bắt đầu bằng http:// hoặc https:// (chặn link lạ/ trống)
     function safeUrl(u) {
       const s = String(u || '').trim();
       return /^https?:\/\//i.test(s) ? s.replace(/"/g, '%22') : '';
     }
 
-    // Còn hạn đăng ký không? Hạn tính hết ngày deadline (23:59:59). Không có/ sai định dạng deadline thì coi như đang mở.
     function isRegistrationOpen(ev) {
-      // Admin chỉnh tay: 'closed' = đóng đơn, 'open' = mở đơn (bỏ qua deadline). Còn lại: tự động theo deadline.
       if (ev.regStatus === 'closed') return false;
       if (ev.regStatus === 'open') return true;
       const m = String(ev.deadline || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
@@ -1186,21 +1056,18 @@
       return new Date() <= new Date(+m[3], +m[2] - 1, +m[1], 23, 59, 59);
     }
 
-    // Ô trạng thái: xanh "Đang mở đơn" / đỏ "Đã đóng đơn"
     function statusBadge(ev) {
       return isRegistrationOpen(ev)
         ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-[11px] whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>Đang mở đơn</span>'
         : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-600 text-white font-bold text-[11px] whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>Đã đóng đơn</span>';
     }
 
-    // Link "Fanpage chính thức" của CLB (chỉ hiện khi có nhập)
     function clubLink(ev, cls) {
       const club = clubsLibrary.find(c => c.code === ev.clubCode);
       const u = safeUrl(club && club.fanpageUrl) || safeUrl(ev.clubUrl);
       return u ? `<a href="${u}" target="_blank" rel="noopener" class="${cls}"><i data-lucide="external-link" class="w-3 h-3"></i><span>Fanpage chính thức của CLB</span></a>` : '';
     }
 
-    // Lấy giờ bắt đầu: "18:00 - 20:00 (Hội trường B)" → "18:00". Nếu không bắt đầu bằng giờ (VD "Sẽ cập nhật sau") thì giữ nguyên cả câu.
     function shortTime(t) {
       const s = String(t || '').trim();
       const m = s.match(/^\d{1,2}[:h]\d{2}/);
@@ -1218,7 +1085,6 @@
           ${clubLink(ev, 'inline-flex items-center gap-1 mt-1.5 text-xs font-bold text-slate-500 hover:text-ftu-red')}
         </div>
 
-        <!-- Key Metadata Grid -->
         <div class="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
           <div>
             <span class="text-slate-400 block">Deadline đăng ký</span>
@@ -1233,7 +1099,6 @@
           </div>
         </div>
 
-        <!-- Timeline -->
         <div class="space-y-2.5">
           <h4 class="font-bold text-sm text-slate-900 flex items-center gap-2">
             <i data-lucide="git-commit-horizontal" class="w-4 h-4 text-ftu-red"></i>
@@ -1250,7 +1115,6 @@
         </div>
 
         ${ev.bookletPages && ev.bookletPages.length ? `
-        <!-- Interactive Online Booklet Reader -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <h4 class="font-bold text-sm text-slate-900 flex items-center gap-2">
@@ -1273,7 +1137,6 @@
         </div>
         ` : ''}
 
-        <!-- Nội dung chính (nhập từ trang quản trị) -->
         ${ev.mainContent ? `
         <div class="space-y-2">
           <h4 class="font-bold text-sm text-slate-900 flex items-center gap-2">
@@ -1283,7 +1146,6 @@
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 leading-relaxed whitespace-pre-line">${String(ev.mainContent).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</div>
         </div>` : ''}
 
-        <!-- Action Footer -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
           ${safeUrl(ev.fanpageUrl) ? `<a href="${safeUrl(ev.fanpageUrl)}" target="_blank" rel="noopener" class="text-xs font-bold text-slate-600 hover:text-ftu-red flex items-center gap-1.5">
             <i data-lucide="external-link" class="w-4 h-4"></i>
@@ -1340,11 +1202,7 @@
       document.getElementById('club-library-modal').classList.add('hidden');
     }
 
-    // =========================================================================
-    // 6. RENDER TRANG HỒ SƠ CÁ NHÂN (PERSONAL PROFILE)
-    // =========================================================================
     function renderProfileUI() {
-      // Render Strengths
       document.getElementById('strength-tags').innerHTML = allSkills.map(skill => {
         const active = userProfile.strengths.includes(skill);
         return `
@@ -1358,7 +1216,6 @@
         `;
       }).join('');
 
-      // Render Weaknesses
       document.getElementById('weakness-tags').innerHTML = allSkills.map(skill => {
         const active = userProfile.weaknesses.includes(skill);
         return `
@@ -1372,7 +1229,6 @@
         `;
       }).join('');
 
-      // Render Domains
       document.getElementById('domain-tags').innerHTML = allDomains.map(dom => {
         const active = userProfile.domains.includes(dom);
         return `
@@ -1386,7 +1242,6 @@
         `;
       }).join('');
 
-      // Render Goals
       document.getElementById('goal-tags').innerHTML = allGoals.map(g => {
         const active = userProfile.goals.includes(g.id);
         return `
@@ -1403,7 +1258,6 @@
         `;
       }).join('');
 
-      // Render Exams
       renderExamChips();
       lucide.createIcons();
     }
@@ -1510,9 +1364,6 @@
       switchTab('hub');
     }
 
-    // =========================================================================
-    // 7. RENDER GIỎ HÀNG HOẠT ĐỘNG & SO SÁNH (ACTIVITY CART & COMPARISON)
-    // =========================================================================
     function renderCartAndComparison() {
       const wishlistEvents = eventsData
         .filter(ev => wishlistIds.includes(ev.id))
@@ -1520,7 +1371,6 @@
 
       document.getElementById('wishlist-count').innerText = wishlistEvents.length;
 
-      // Render Wishlist
       const wishlistEl = document.getElementById('wishlist-container');
       if (wishlistEvents.length === 0) {
         wishlistEl.innerHTML = `
@@ -1558,7 +1408,6 @@
         }).join('');
       }
 
-      // Render Side-by-Side Comparison Table
       const selectedEvents = wishlistEvents.filter(ev => compareSelectedIds.includes(ev.id));
       const compContainer = document.getElementById('comparison-container');
       const recBox = document.getElementById('comparison-recommendation');
@@ -1597,7 +1446,6 @@
           </table>
         `;
 
-        // Find best option automatically
         const bestEvent = [...selectedEvents].sort((a, b) => b.matchScore - a.matchScore)[0];
         recBox.innerHTML = `
           <div class="flex items-start gap-2.5">
@@ -1612,7 +1460,6 @@
         `;
       }
 
-      // Render Activity History Table
       const totalDrl = activityHistory.reduce((sum, item) => sum + item.drl, 0);
       document.getElementById('total-drl').innerText = totalDrl;
       document.getElementById('history-table-body').innerHTML = activityHistory.length === 0 ? '<tr><td colspan="6" class="py-8 px-4 text-center text-slate-400 text-sm">Nhật ký đang trống. Hãy thêm hoạt động bạn đã tham gia ở form bên dưới.</td></tr>' : activityHistory.map((h, idx) => `
@@ -1690,21 +1537,16 @@
       showToast('Đã sao chép bản tóm tắt hoạt động chuẩn CV vào bộ nhớ tạm!');
     }
 
-    // =========================================================================
-    // 8. LỊCH TRÌNH CÁ NHÂN THÔNG MINH & HỆ THỐNG CẢNH BÁO (SMART SCHEDULE)
-    // =========================================================================
     function confirmEventToSchedule(eventId) {
       const ev = eventsData.find(e => e.id === eventId);
       if (!ev) return;
 
-      // Check if already confirmed
       if (confirmedSchedule.some(c => c.title === ev.title)) {
         showToast('Hoạt động này đã có trong Lịch trình cá nhân của bạn!');
         switchTab('schedule');
         return;
       }
 
-      // Check 1: Conflict with Exam Day or Existing Activity on same Day
       const weekIdx = weekIndexOf(ev.date);
       if (weekIdx < 0 || weekIdx > MAX_WEEK) {
         showToast('Hoạt động này diễn ra ngoài khung lịch 1 năm tới của bạn.');
@@ -1713,7 +1555,6 @@
       const examConflict = userProfile.exams.find(ex => ex.date === ev.date);
       const actConflict = confirmedSchedule.find(c => c.date === ev.date);
 
-      // Check 2: Overload Pace Meter
       const currentHours = hoursInWeek(weekIdx);
       const projectedHours = currentHours + ev.hoursPerWeek;
       const isOverload = projectedHours > userProfile.maxHoursPerWeek;
@@ -1818,7 +1659,6 @@
 
       renderSmartReminders();
 
-      // Render 7-Day Weekly Calendar (tuần đang xem)
       const wkEnd = addDays(weekStartDate, 6);
       const fmtDM = d => `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}`;
       document.getElementById('week-title').innerText = `Thời gian biểu tích hợp (Tuần ${fmtDM(weekStartDate)} – ${fmtDM(wkEnd)}/${wkEnd.getFullYear()})`;
@@ -1840,7 +1680,6 @@
                 <span class="text-[10px] font-semibold text-slate-400">${day.split(' ')[2]}</span>
               </div>
 
-              <!-- Exams -->
               ${dayExams.map(ex => `
                 <div class="p-2 rounded-lg bg-red-600 text-white text-[11px] font-bold shadow-xs">
                   <span class="block text-[9px] uppercase tracking-wider text-red-200">Lịch thi FTU</span>
@@ -1848,7 +1687,6 @@
                 </div>
               `).join('')}
 
-              <!-- Activities -->
               ${dayActs.map(act => `
                 <div class="p-2 rounded-lg bg-slate-800 text-white text-[11px] space-y-1 relative group">
                   <div class="flex justify-between items-center text-[10px] text-slate-300">
@@ -1859,7 +1697,6 @@
                 </div>
               `).join('')}
 
-              <!-- Free Slot Indicator -->
               ${isFree ? `
                 <div class="p-2.5 rounded-lg bg-emerald-50 border border-dashed border-emerald-300 text-emerald-700 text-[11px] text-center mt-4">
                   Trống lịch • Có thể thư giãn hoặc tham gia 1 Workshop nhẹ
@@ -1870,7 +1707,6 @@
         `;
       }).join('');
 
-      // Render Gap-Based Short Event Suggestions (events on days without exams or confirmed activities)
       const busyDays = new Set([...userProfile.exams.map(e => e.date), ...confirmedSchedule.map(a => a.date)]);
       const gapSuggestions = eventsData.filter(ev => weekDates.includes(ev.date) && !busyDays.has(ev.date) && ev.hoursPerWeek <= 2 && !confirmedSchedule.some(c => c.title === ev.title));
 
@@ -1903,7 +1739,6 @@
       renderSmartSchedule();
     }
 
-    // Nhắc hẹn thông minh: chỉ lấy từ dữ liệu của chính bạn, trong 48 giờ tới
     function renderSmartReminders() {
       const now = new Date();
       const horizon = new Date(now.getTime() + 48 * 3600000);
@@ -1956,9 +1791,6 @@
       showToast('Đã hủy hoạt động khỏi lịch trình tuần.');
     }
 
-    // =========================================================================
-    // 9. TOAST NOTIFICATION & INIT
-    // =========================================================================
     let toastTimeout;
     function showToast(msg) {
       const toast = document.getElementById('toast-notification');
@@ -1985,9 +1817,6 @@
     };
   </script>
   <script>
-    // =========================================================================
-    // ĐĂNG NHẬP & LƯU DỮ LIỆU THEO TÀI KHOẢN (dữ liệu nằm trong db.js / PYP_DB)
-    // =========================================================================
     let authMode = 'login';
 
     function setAuthMode(mode) {
@@ -2058,7 +1887,6 @@
           if (r) r.checked = true;
         });
       } else {
-        // Tài khoản mới (hoặc dữ liệu mẫu của bản cũ): bắt đầu sạch, chỉ giữ thông tin cá nhân cơ bản
         const old = (d && d.profile) || {};
         wishlistIds = []; compareSelectedIds = []; confirmedSchedule = []; activityHistory = [];
         Object.assign(userProfile, { strengths: [], weaknesses: [], domains: [], goals: [], exams: [] });
@@ -2077,7 +1905,6 @@
       if (fresh) persistAccount();
     }
 
-    // Mỗi thao tác làm đổi dữ liệu sẽ tự lưu lại vào tài khoản đang đăng nhập
     function setupAutosave() {
       ['toggleWishlist', 'toggleProfileTag', 'addExamItem', 'removeExamItem', 'saveProfileAndRecalculate',
        'toggleCompareItem', 'removeFromWishlist', 'finalizeAddSchedule', 'removeConfirmedActivity', 'evaluatePersonality',

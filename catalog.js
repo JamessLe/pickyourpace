@@ -1,6 +1,4 @@
-/* catalog.js – đọc / ghi danh mục hoạt động & CLB
-   Nguồn mặc định: data.js (PYP_DEFAULT_DATA). Bản chỉnh sửa từ admin.html được lưu
-   ở localStorage, khóa: pyp_catalog, và chỉ được dùng khi mới hơn data.js (so updatedAt). */
+/* siuuuuuuuuu */
 const PYP_CATALOG = (() => {
   const KEY = 'pyp_catalog';
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -15,10 +13,8 @@ const PYP_CATALOG = (() => {
   const load = () => {
     const d = read();
     const data = clone(newer(d) ? d : PYP_DEFAULT_DATA);
-    // Kỹ năng & lĩnh vực không sửa trong admin nữa → luôn lấy từ data.js để bản nháp cũ không che mất mục mới
     data.skills = clone(PYP_DEFAULT_DATA.skills || []);
     data.domains = clone(PYP_DEFAULT_DATA.domains || []);
-    // Bản nháp cũ còn tên lĩnh vực cũ → đổi sang tên mới
     data.events.forEach(ev => { if (ev.domain === 'Tài chính - Chứng khoán') ev.domain = 'Tài chính & Chứng khoán'; });
     return data;
   };
@@ -26,7 +22,7 @@ const PYP_CATALOG = (() => {
     data.updatedAt = new Date().toISOString();
     try { localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch (e) { return false; }
   };
-  const reset = () => { try { localStorage.removeItem(KEY); } catch (e) { /* bỏ qua */ } };
+  const reset = () => { try { localStorage.removeItem(KEY); } catch (e) {  } };
   const toSource = data => '/* data.js – xuất từ admin.html lúc ' + new Date().toLocaleString('vi-VN') + ' */\nconst PYP_DEFAULT_DATA = ' + JSON.stringify(data, null, 2) + ';\n';
   const fromSource = text => {
     const i = text.indexOf('{'), j = text.lastIndexOf('}');
