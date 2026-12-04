@@ -36,30 +36,16 @@
       background-color: #F8FAFC;
       color: #1E293B;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #9E1B1E;
-    }
-    .tab-fade {
-      animation: fadeIn 0.25s ease-out;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9E1B1E; }
+    .tab-fade { animation: fadeIn 0.25s ease-out; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    input[type=range] {
-      accent-color: #9E1B1E;
-    }
+    input[type=range] { accent-color: #9E1B1E; }
   </style>
 </head>
 <body class="min-h-screen text-slate-800">
@@ -71,6 +57,10 @@
         <span class="text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-ftu-light text-ftu-red border border-red-200 whitespace-nowrap">Quản trị</span>
       </div>
       <div class="flex items-center gap-2">
+        <span id="cloud-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Đồng bộ trực tiếp Supabase</span>
+        </span>
         <button data-act="logout" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 whitespace-nowrap">Đăng xuất</button>
         <a href="index.html" class="px-3.5 py-2 rounded-xl border border-red-200 bg-ftu-light text-ftu-red text-xs font-bold hover:bg-red-100 whitespace-nowrap">← Về trang web</a>
       </div>
@@ -78,17 +68,23 @@
   </header>
 
   <main id="app" class="max-w-6xl mx-auto px-4 py-6 space-y-5 hidden">
-    <p id="status" class="hidden p-3.5 rounded-xl text-xs font-semibold border bg-amber-50 border-amber-200 text-amber-900"></p>
     <nav id="tabs" class="flex flex-wrap gap-1 bg-slate-100 p-1 rounded-xl w-fit text-sm font-semibold">
       <button data-tab="events">Hoạt động</button>
       <button data-tab="clubs">CLB</button>
-      <button data-tab="data">Dữ liệu</button>
+      <button data-tab="submissions" class="inline-flex items-center gap-1.5">
+        <span>Chờ duyệt</span>
+        <span id="pending-badge" class="px-1.5 py-0.2 text-[11px] font-extrabold rounded-full bg-ftu-red text-white">0</span>
+      </button>
+      <button data-tab="data">Sao lưu & Dữ liệu</button>
       <button data-tab="password">Mật khẩu</button>
     </nav>
 
     <section id="tab-events" class="tab space-y-4">
       <div class="flex items-center justify-between gap-3">
-        <h2 class="text-xl font-extrabold">Danh sách hoạt động</h2>
+        <div>
+          <h2 class="text-xl font-extrabold">Danh sách hoạt động</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Mọi thao tác thêm, sửa, xóa hoặc đóng/mở đơn đều tự động lưu lên Supabase và hiển thị ngay ngoài trang chủ.</p>
+        </div>
         <button data-act="new" data-kind="events" class="px-4 py-2.5 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-sm shadow-md shadow-red-900/20">+ Thêm hoạt động</button>
       </div>
       <div id="form-events"></div>
@@ -97,41 +93,49 @@
 
     <section id="tab-clubs" class="tab space-y-4 hidden">
       <div class="flex items-center justify-between gap-3">
-        <h2 class="text-xl font-extrabold">Thư viện CLB</h2>
+        <div>
+          <h2 class="text-xl font-extrabold">Thư viện CLB</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Dùng nút ↑ ↓ để sắp xếp thứ tự hiển thị của các CLB ngoài trang chủ (tự động lưu lên Supabase).</p>
+        </div>
         <button data-act="new" data-kind="clubs" class="px-4 py-2.5 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-sm shadow-md shadow-red-900/20">+ Thêm CLB</button>
       </div>
       <div id="form-clubs"></div>
       <div id="list-clubs" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto"></div>
     </section>
 
+    <section id="tab-submissions" class="tab space-y-4 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">Bài đề xuất chờ duyệt</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Duyệt hoặc từ chối các hoạt động và CLB do người dùng gửi từ trang chủ.</p>
+        </div>
+        <button data-act="refresh-subs" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs">Tải lại danh sách</button>
+      </div>
+      <div id="list-submissions" class="space-y-3"></div>
+    </section>
+
     <section id="tab-data" class="tab hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-      <h2 class="text-xl font-extrabold">Dữ liệu</h2>
-      <div class="text-sm text-slate-600 space-y-3 leading-relaxed">
-        <p>Bấm <strong>Lưu</strong> trong mấy tab như hoạt động hay là CLB đồ thì chỉ lưu trong <strong>trình duyệt của người dùng</strong> thôi. Muốn <strong>ai</strong> cũng xem được, thì làm mấy cái này:</p>
-        <ol class="list-decimal pl-5 space-y-1.5">
-          <li>Bấm nút <strong>Tải data.js</strong> bên dưới. Trình duyệt sẽ tải về một file tên <code>data.js</code>.</li>
-          <li>Copy file đó vào thư mục dự án và <strong>ghi đè</strong> lên file <code>data.js</code> cũ.</li>
-          <li>Nếu web đã đưa lên mạng, tải lại (upload lại) file <code>data.js</code> mới lên nơi lưu web.</li>
-        </ol>
+      <h2 class="text-xl font-extrabold">Sao lưu & Đồng bộ Dữ liệu</h2>
+      <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 leading-relaxed">
+        <strong>Tự động đồng bộ:</strong> Hệ thống đã kết nối trực tiếp với Supabase. Bạn <strong>không cần tải hay upload file <code>data.js</code></strong> mỗi khi thêm/sửa/xóa nữa — mọi thay đổi sẽ tự động cập nhật cho tất cả người dùng khi tải lại trang chủ. Các nút bên dưới chỉ dùng để sao lưu dự phòng khi cần.
       </div>
       <div class="grid sm:grid-cols-3 gap-3">
         <div class="p-4 rounded-xl border border-slate-200 space-y-2">
-          <div class="text-sm font-bold">Tải data.js</div>
-          <p class="text-xs text-slate-500">Xuất toàn bộ hoạt động và CLB hiện có thành file để đưa lên web. Dùng sau mỗi lần thêm, sửa hoặc xóa.</p>
-          <button data-act="export" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">Tải data.js</button>
+          <div class="text-sm font-bold">Đồng bộ lại toàn bộ lên Cloud</div>
+          <p class="text-xs text-slate-500">Đẩy toàn bộ danh sách hoạt động và CLB hiện tại lên Supabase (dùng nếu bạn mới nhập file từ máy khác).</p>
+          <button data-act="sync-cloud" class="px-4 py-2.5 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-sm">Đồng bộ lên Supabase</button>
         </div>
         <div class="p-4 rounded-xl border border-slate-200 space-y-2">
-          <div class="text-sm font-bold">Nhập từ file</div>
-          <p class="text-xs text-slate-500">Nạp lại dữ liệu từ một file <code>data.js</code> đã xuất trước đó (dùng khi đổi máy nha ní).</p>
-          <label class="inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm cursor-pointer">Nhập từ file<input id="import-file" type="file" accept=".js,.json" class="hidden"></label>
+          <div class="text-sm font-bold">Tải file sao lưu (data.js)</div>
+          <p class="text-xs text-slate-500">Tải bản sao lưu toàn bộ hoạt động và CLB về máy tính cá nhân.</p>
+          <button data-act="export" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">Tải bản sao lưu</button>
         </div>
         <div class="p-4 rounded-xl border border-slate-200 space-y-2">
-          <div class="text-sm font-bold">Xóa bản chỉnh sửa</div>
-          <p class="text-xs text-slate-500"> xóa hết thay đổi, giữ lại dữ liệu gốc trong file <code>data.js</code> đang có. Không xóa được file data.js.</p>
-          <button data-act="reset" class="px-4 py-2.5 rounded-xl border border-red-200 bg-ftu-light text-ftu-red hover:bg-red-100 font-bold text-sm">Xóa bản chỉnh sửa</button>
+          <div class="text-sm font-bold">Khôi phục từ file</div>
+          <p class="text-xs text-slate-500">Nạp lại dữ liệu từ một file <code>data.js</code> / <code>.json</code> đã sao lưu và tự động đẩy lên Supabase.</p>
+          <label class="inline-block px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm cursor-pointer">Chọn file khôi phục<input id="import-file" type="file" accept=".js,.json" class="hidden"></label>
         </div>
       </div>
-      <p class="text-xs text-slate-500">Mỗi lần thay đổi thì nhớ tải data.js rồi update để mọi người cùng xem được nha thanh.</p>
     </section>
 
     <section id="tab-password" class="tab hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 max-w-md">
@@ -164,6 +168,9 @@
 
   <script src="data.js"></script>
   <script src="catalog.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="db.js"></script>
   <script>
     const TYPE_OPTIONS = {
       'Cuộc thi': 'Cuộc thi học thuật / Giải Case',
@@ -195,6 +202,7 @@
 
     let data = PYP_CATALOG.load();
     let editing = null;
+    let pendingSubmissions = [];
     const $ = id => document.getElementById(id);
     const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const dmyToISO = v => { const m = String(v || '').match(/^(\d\d)\/(\d\d)\/(\d{4})$/); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; };
@@ -202,7 +210,7 @@
 
     // siuuuuuuuuu
     const KINDS = {
-      events: { key: 'id', noun: 'hoạt động', fields: [
+      events: { key: 'id', dbKind: 'event', noun: 'hoạt động', fields: [
         { k: 'title', label: 'Tên hoạt động', type: 'text', wide: true, req: true },
         { k: 'org', label: 'Đơn vị tổ chức', type: 'text', req: true },
         { k: 'type', label: 'Loại hình', type: 'select', options: () => Object.keys(TYPE_OPTIONS), text: v => TYPE_OPTIONS[v] || v },
@@ -224,7 +232,7 @@
         { k: 'timeline', label: 'Timeline (mỗi dòng một mốc)', type: 'lines', wide: true },
         { k: 'mainContent', label: 'Nội dung chính', type: 'area', rows: 8, wide: true }
       ] },
-      clubs: { key: 'code', noun: 'CLB', fields: [
+      clubs: { key: 'code', dbKind: 'club', noun: 'CLB', fields: [
         { k: 'code', label: 'Mã CLB (VD: BEC)', type: 'text', req: true },
         { k: 'name', label: 'Tên CLB', type: 'text', req: true },
         { k: 'category', label: 'Nhóm (VD: Học thuật • Kinh doanh)', type: 'text' },
@@ -241,6 +249,29 @@
       t.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-semibold text-white shadow-lg ' + (bad ? 'bg-red-600' : 'bg-slate-900');
       clearTimeout(toast.timer);
       toast.timer = setTimeout(() => t.classList.add('hidden'), 3500);
+    }
+
+  async function initCloudCatalog() {
+      if (typeof PYP_DB === 'undefined') return;
+      try {
+        const rows = await PYP_DB.loadApprovedCatalog();
+        const evs = rows.filter(r => r.kind === 'event' && r.payload).map(r => r.payload);
+        const cls = rows
+          .filter(r => r.kind === 'club' && r.payload)
+          .map(r => r.payload)
+          .sort((a, b) => (a._order ?? 9999) - (b._order ?? 9999));
+
+        if (evs.length === 0 && cls.length === 0) {
+          await PYP_DB.syncFullCatalog(data);
+        } else {
+          if (evs.length > 0) data.events = evs;
+          if (cls.length > 0) data.clubs = cls;
+          PYP_CATALOG.save(data);
+        }
+        render();
+      } catch (err) {
+        console.warn('Loi dong bo catalog tu Supabase:', err);
+      }
     }
 
     function fieldHTML(f, item) {
@@ -275,7 +306,7 @@
           <h3 class="font-extrabold text-base">${item ? 'Sửa' : 'Thêm'} ${K.noun}</h3>
           <div class="grid sm:grid-cols-2 gap-3">${K.fields.map(f => fieldHTML(f, item)).join('')}</div>
           <div class="flex gap-2">
-            <button data-act="save" class="px-4 py-2.5 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-sm">Lưu ${K.noun}</button>
+            <button data-act="save" class="px-4 py-2.5 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-sm">Lưu & Đăng ngay</button>
             <button data-act="cancel" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm">Hủy</button>
           </div>
         </div>`;
@@ -300,34 +331,72 @@
 
     const nextId = () => 'ev' + (Math.max(0, ...data.events.map(e => Number(String(e.id).replace(/\D/g, '')) || 0)) + 1);
 
-    function saveForm() {
+    async function saveForm() {
       const { kind, key } = editing, K = KINDS[kind], list = data[kind];
       const base = key == null ? (kind === 'events' ? { id: nextId() } : {}) : list.find(x => x[K.key] === key);
       const item = collect(kind, base);
       const miss = K.fields.find(f => f.req && (item[f.k] === '' || item[f.k] === 0 || item[f.k] === undefined));
       if (miss) return toast('Vui lòng điền: ' + miss.label, true);
       if (kind === 'clubs' && list.some(x => x.code === item.code && x !== base)) return toast('Mã CLB này đã tồn tại.', true);
-      if (key == null) list.push(item); else list[list.indexOf(base)] = item;
-      editing = null;
-      persist(`Đã lưu ${K.noun}. Tải lại trang chủ để thấy thay đổi.`);
+
+      try {
+        if (kind === 'clubs' && key != null && key !== item.code) {
+          await PYP_DB.deleteCatalogItem('club', key);
+        }
+        if (kind === 'clubs') {
+          const idx = key == null ? list.length : list.indexOf(base);
+          await PYP_DB.upsertCatalogItem('club', { ...item, _order: idx });
+        } else {
+          await PYP_DB.upsertCatalogItem('event', item);
+        }
+
+        if (key == null) list.push(item); else list[list.indexOf(base)] = item;
+        editing = null;
+        $('form-' + kind).innerHTML = '';
+        PYP_CATALOG.save(data);
+        render();
+        toast(`Đã lưu ${K.noun} lên hệ thống! Mọi người đều thấy ngay.`);
+      } catch (err) {
+        toast('Lỗi lưu lên Supabase: ' + (err.message || err), true);
+      }
     }
 
-    function removeItem(kind, key) {
+    async function removeItem(kind, key) {
       const K = KINDS[kind], item = data[kind].find(x => x[K.key] === key);
-      if (!item || !confirm(`Xóa ${K.noun} "${item.title || item.name}"?`)) return;
-      data[kind] = data[kind].filter(x => x !== item);
-      persist(`Đã xóa ${K.noun}.`);
+      if (!item || !confirm(`Xóa ${K.noun} "${item.title || item.name}" khỏi hệ thống?`)) return;
+      try {
+        await PYP_DB.deleteCatalogItem(K.dbKind, key);
+        data[kind] = data[kind].filter(x => x !== item);
+        PYP_CATALOG.save(data);
+        render();
+        toast(`Đã xóa ${K.noun} khỏi hệ thống.`);
+      } catch (err) {
+        toast('Lỗi khi xóa trên Supabase: ' + (err.message || err), true);
+      }
     }
 
-    function persist(msg) {
-      if (!PYP_CATALOG.save(data)) return toast('Không ghi được vào trình duyệt (localStorage bị chặn?).', true);
+    async function moveItem(kind, key, delta) {
+      const K = KINDS[kind], list = data[kind];
+      const idx = list.findIndex(x => x[K.key] === key);
+      const next = idx + delta;
+      if (idx < 0 || next < 0 || next >= list.length) return;
+      [list[idx], list[next]] = [list[next], list[idx]];
+      PYP_CATALOG.save(data);
       render();
-      toast(msg);
+      try {
+        await Promise.all([
+          PYP_DB.upsertCatalogItem('club', { ...list[idx], _order: idx }),
+          PYP_DB.upsertCatalogItem('club', { ...list[next], _order: next })
+        ]);
+        toast('Đã lưu thứ tự hiển thị lên hệ thống.');
+      } catch (err) {
+        toast('Lỗi lưu thứ tự: ' + (err.message || err), true);
+      }
     }
 
-    function table(heads, rows, kind) {
+    function table(heads, rows, kind, reorderable) {
       if (!rows.length) return '<p class="p-8 text-center text-sm text-slate-400">Chưa có mục nào. Bấm nút "Thêm" ở trên.</p>';
-      return `<table class="w-full text-left text-sm min-w-[560px]"><thead><tr class="bg-slate-50 text-xs text-slate-500 uppercase">${heads.map(h => `<th class="py-3 px-4">${h}</th>`).join('')}<th></th></tr></thead><tbody class="divide-y divide-slate-100">${rows.map(r => `<tr class="hover:bg-slate-50 align-top">${r.cells.map(c => `<td class="py-3 px-4">${c}</td>`).join('')}<td class="py-3 px-4 text-right whitespace-nowrap"><button data-act="edit" data-kind="${kind}" data-key="${esc(r.key)}" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold hover:border-ftu-red hover:text-ftu-red">Sửa</button> <button data-act="del" data-kind="${kind}" data-key="${esc(r.key)}" class="px-3 py-1.5 rounded-lg border border-red-200 bg-ftu-light text-ftu-red text-xs font-bold hover:bg-red-100">Xóa</button></td></tr>`).join('')}</tbody></table>`;
+      return `<table class="w-full text-left text-sm min-w-[560px]"><thead><tr class="bg-slate-50 text-xs text-slate-500 uppercase">${heads.map(h => `<th class="py-3 px-4">${h}</th>`).join('')}<th></th></tr></thead><tbody class="divide-y divide-slate-100">${rows.map((r, idx) => `<tr class="hover:bg-slate-50 align-top">${r.cells.map(c => `<td class="py-3 px-4">${c}</td>`).join('')}<td class="py-3 px-4 text-right whitespace-nowrap">${reorderable ? `<button data-act="move" data-kind="${kind}" data-key="${esc(r.key)}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} title="Đưa lên trên" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold hover:border-ftu-red hover:text-ftu-red disabled:opacity-30 disabled:pointer-events-none">↑</button> <button data-act="move" data-kind="${kind}" data-key="${esc(r.key)}" data-dir="1" ${idx === rows.length - 1 ? 'disabled' : ''} title="Đưa xuống dưới" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold hover:border-ftu-red hover:text-ftu-red disabled:opacity-30 disabled:pointer-events-none">↓</button> ` : ''}<button data-act="edit" data-kind="${kind}" data-key="${esc(r.key)}" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold hover:border-ftu-red hover:text-ftu-red">Sửa</button> <button data-act="del" data-kind="${kind}" data-key="${esc(r.key)}" class="px-3 py-1.5 rounded-lg border border-red-200 bg-ftu-light text-ftu-red text-xs font-bold hover:bg-red-100">Xóa</button></td></tr>`).join('')}</tbody></table>`;
     }
 
     function regCell(e) {
@@ -342,20 +411,118 @@
       return badge + note + '<div>' + toggle + auto + '</div>';
     }
 
-    function setReg(id, val) {
+    async function setReg(id, val) {
       const ev = data.events.find(x => x.id === id);
       if (!ev || !REG_OPTIONS[val]) return;
       ev.regStatus = val;
-      persist(val === 'closed' ? 'Đã đóng đơn hoạt động này.' : val === 'open' ? 'Đã mở đơn hoạt động này.' : 'Đã chuyển về tự động theo deadline.');
+      try {
+        await PYP_DB.upsertCatalogItem('event', ev);
+        PYP_CATALOG.save(data);
+        render();
+        toast(val === 'closed' ? 'Đã đóng đơn hoạt động này.' : val === 'open' ? 'Đã mở đơn hoạt động này.' : 'Đã chuyển về tự động theo deadline.');
+      } catch (err) {
+        toast('Lỗi cập nhật trạng thái đơn: ' + (err.message || err), true);
+      }
+    }
+
+    function renderSubmissions() {
+      $('pending-badge').innerText = pendingSubmissions.length;
+      const box = $('list-submissions');
+      if (!box) return;
+      if (!pendingSubmissions.length) {
+        box.innerHTML = '<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-400">Hiện không có bài đề xuất nào đang chờ duyệt.</div>';
+        return;
+      }
+      box.innerHTML = pendingSubmissions.map(sub => {
+        const p = sub.payload || {};
+        const isClub = sub.kind === 'club';
+        const title = isClub ? `${p.code || ''} — ${p.name || ''}` : (p.title || 'Hoạt động mới');
+        const meta = isClub
+          ? `Nhóm: ${p.category || 'Chưa rõ'} • Cơ cấu: ${p.departments || 'Chưa rõ'}`
+          : `Đơn vị: ${p.org || ''} • Loại: ${TYPE_OPTIONS[p.type] || p.type || ''} • Ngày: ${isoToDmy(p.date) || p.date || ''} • Hạn: ${p.deadline || ''}`;
+        const desc = isClub ? (p.desc || '') : (p.mainContent || p.benefits || '');
+        const sender = [sub.submitted_by, sub.submitter_email].filter(Boolean).join(' • ') || 'Người dùng';
+        return `
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isClub ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-ftu-light text-ftu-red border border-red-200'}">${isClub ? 'Đề xuất CLB' : 'Đề xuất Hoạt động'}</span>
+                <span class="text-xs text-slate-400">Gửi bởi: <strong class="text-slate-600">${esc(sender)}</strong></span>
+              </div>
+              <h3 class="font-extrabold text-base text-slate-900">${esc(title)}</h3>
+              <p class="text-xs font-medium text-slate-600">${esc(meta)}</p>
+              ${desc ? `<p class="text-xs text-slate-500 whitespace-pre-line pt-1">${esc(desc)}</p>` : ''}
+            </div>
+            <div class="flex sm:flex-col gap-2 shrink-0">
+              <button data-act="approve-sub" data-id="${esc(sub.id)}" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Duyệt bài</button>
+              <button data-act="reject-sub" data-id="${esc(sub.id)}" class="px-4 py-2 rounded-xl border border-red-200 bg-ftu-light hover:bg-red-100 text-ftu-red font-bold text-xs">Từ chối</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function loadSubmissions() {
+      try {
+        if (typeof PYP_DB !== 'undefined' && typeof PYP_DB.listSubmissions === 'function') {
+          pendingSubmissions = await PYP_DB.listSubmissions('pending');
+        } else if (window.supabaseClient) {
+          const { data: rows, error } = await window.supabaseClient
+            .from('submissions')
+            .select('*')
+            .eq('status', 'pending');
+          if (error) throw error;
+          pendingSubmissions = rows || [];
+        }
+        renderSubmissions();
+      } catch (err) {
+        console.error('Khong tai duoc danh sach cho duyet:', err);
+        toast('Lỗi tải danh sách: ' + (err.message || err), true);
+        renderSubmissions();
+      }
+    }
+
+    async function approveSub(subId) {
+      const sub = pendingSubmissions.find(x => String(x.id) === String(subId));
+      if (!sub) return;
+      try {
+        const item = await PYP_DB.approveSubmission(sub);
+        if (sub.kind === 'club') {
+          const idx = data.clubs.findIndex(c => c.code === item.code);
+          if (idx > -1) data.clubs[idx] = item;
+          else data.clubs.push(item);
+        } else {
+          const idx = data.events.findIndex(e => e.id === item.id);
+          if (idx > -1) data.events[idx] = item;
+          else data.events.push(item);
+        }
+        PYP_CATALOG.save(data);
+        pendingSubmissions = pendingSubmissions.filter(x => String(x.id) !== String(subId));
+        render();
+        renderSubmissions();
+        toast('Đã duyệt bài và đăng ngay lên trang chủ!');
+      } catch (err) {
+        toast('Lỗi khi duyệt bài: ' + (err.message || err), true);
+      }
+    }
+
+    async function rejectSub(subId) {
+      if (!confirm('Từ chối và ẩn bài đề xuất này?')) return;
+      try {
+        await PYP_DB.rejectSubmission(subId);
+        pendingSubmissions = pendingSubmissions.filter(x => String(x.id) !== String(subId));
+        renderSubmissions();
+        toast('Đã từ chối bài đề xuất.');
+      } catch (err) {
+        toast('Lỗi khi từ chối bài: ' + (err.message || err), true);
+      }
     }
 
     function render() {
       $('list-events').innerHTML = table(['Hoạt động', 'Loại hình', 'Ngày diễn ra', 'Deadline', 'Nhận đơn'],
-        [...data.events].sort((a, b) => String(a.date).localeCompare(String(b.date))).map(e => ({ key: e.id, cells: [`<b>${esc(e.title)}</b><br><span class="text-xs text-slate-500">${esc(e.org)}</span>`, esc(TYPE_OPTIONS[e.type] || e.type), esc(isoToDmy(e.date)), esc(e.deadline), regCell(e)] })), 'events');
-      $('list-clubs').innerHTML = table(['Mã', 'CLB', 'Nhóm'], data.clubs.map(c => ({ key: c.code, cells: [`<b>${esc(c.code)}</b>`, esc(c.name), esc(c.category)] })), 'clubs');
-      const draft = PYP_CATALOG.hasDraft();
-      $('status').classList.toggle('hidden', !draft);
-      $('status').innerText = 'Bạn có thay đổi mới lưu trên trình duyệt này, chưa nằm trong file data.js. Vào tab Dữ liệu → Tải data.js rồi thay file trong thư mục dự án để mọi người cùng thấy.';
+        [...data.events].sort((a, b) => String(a.date).localeCompare(String(b.date))).map(e => ({ key: e.id, cells: [`<b>${esc(e.title)}</b><br><span class="text-xs text-slate-500">${esc(e.org)}</span>`, esc(TYPE_OPTIONS[e.type] || e.type), esc(isoToDmy(e.date)), esc(e.deadline), regCell(e)] })), 'events', false);
+      $('list-clubs').innerHTML = table(['#', 'Mã', 'CLB', 'Nhóm'],
+        data.clubs.map((c, idx) => ({ key: c.code, cells: [`<span class="text-xs font-bold text-slate-400">${idx + 1}</span>`, `<b>${esc(c.code)}</b>`, esc(c.name), esc(c.category)] })), 'clubs', true);
+      renderSubmissions();
     }
 
     function exportData() {
@@ -363,15 +530,22 @@
       a.href = URL.createObjectURL(new Blob([PYP_CATALOG.toSource(data)], { type: 'text/javascript' }));
       a.download = 'data.js';
       a.click();
-      toast('Đã tải data.js. Hãy thay file này trong thư mục dự án.');
+      toast('Đã tải bản sao lưu data.js về máy.');
     }
 
     function importData(file) {
       const r = new FileReader();
-      r.onload = () => {
-        try { data = PYP_CATALOG.fromSource(String(r.result)); } catch (e) { return toast('File không đọc được: dùng file data.js hoặc .json do trang quản trị xuất ra.', true); }
+      r.onload = async () => {
+        try { data = PYP_CATALOG.fromSource(String(r.result)); } catch (e) { return toast('File không đọc được: dùng file data.js hoặc .json hợp lệ.', true); }
         data.skills = data.skills || []; data.domains = data.domains || [];
-        persist('Đã nhập dữ liệu từ file.');
+        try {
+          await PYP_DB.syncFullCatalog(data);
+          PYP_CATALOG.save(data);
+          render();
+          toast('Đã khôi phục và đồng bộ toàn bộ lên Supabase!');
+        } catch (err) {
+          toast('Lỗi đẩy lên Supabase: ' + (err.message || err), true);
+        }
       };
       r.readAsText(file);
     }
@@ -379,11 +553,12 @@
     function showTab(name) {
       document.querySelectorAll('.tab').forEach(el => el.classList.toggle('hidden', el.id !== 'tab-' + name));
       document.querySelectorAll('#tabs button').forEach(b => {
-        b.className = 'px-4 py-2 rounded-lg transition-all ' + (b.dataset.tab === name ? 'bg-white text-ftu-red shadow-sm' : 'text-slate-600 hover:text-slate-900');
+        b.className = 'px-4 py-2 rounded-lg transition-all ' + (b.dataset.tab === name ? 'bg-white text-ftu-red shadow-sm' : 'text-slate-600 hover:text-slate-900') + (b.dataset.tab === 'submissions' ? ' inline-flex items-center gap-1.5' : '');
       });
+      if (name === 'submissions') loadSubmissions();
     }
 
-    document.addEventListener('click', e => {
+    document.addEventListener('click', async e => {
       const b = e.target.closest('[data-act],[data-tab]');
       if (!b) return;
       if (b.dataset.tab) return showTab(b.dataset.tab);
@@ -391,19 +566,24 @@
       if (act === 'new') startEdit(kind);
       else if (act === 'edit') startEdit(kind, key);
       else if (act === 'del') removeItem(kind, key);
+      else if (act === 'move') moveItem(kind, key, Number(b.dataset.dir));
       else if (act === 'setreg') setReg(key, b.dataset.val);
+      else if (act === 'refresh-subs') loadSubmissions();
+      else if (act === 'approve-sub') approveSub(b.dataset.id);
+      else if (act === 'reject-sub') rejectSub(b.dataset.id);
       else if (act === 'save') saveForm();
       else if (act === 'cancel') { $('form-' + editing.kind).innerHTML = ''; editing = null; }
       else if (act === 'login') tryLogin();
       else if (act === 'logout') logout();
       else if (act === 'changepw') changePassword();
       else if (act === 'export') exportData();
-      else if (act === 'reset') {
-        if (!confirm('Xóa bản chỉnh sửa trên trình duyệt và quay về dữ liệu trong file data.js?')) return;
-        PYP_CATALOG.reset();
-        data = PYP_CATALOG.load();
-        render();
-        toast('Đã quay về dữ liệu của file data.js.');
+      else if (act === 'sync-cloud') {
+        try {
+          await PYP_DB.syncFullCatalog(data);
+          toast('Đã đồng bộ toàn bộ danh mục lên Supabase!');
+        } catch (err) {
+          toast('Lỗi đồng bộ: ' + (err.message || err), true);
+        }
       }
     });
     $('import-file').addEventListener('change', e => { if (e.target.files[0]) importData(e.target.files[0]); e.target.value = ''; });
@@ -430,6 +610,8 @@
       try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {  }
       $('login').classList.add('hidden');
       $('app').classList.remove('hidden');
+      initCloudCatalog();
+      loadSubmissions();
     }
     function logout() {
       try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {  }

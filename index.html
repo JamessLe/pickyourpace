@@ -4,12 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pick your pace — FTU HCMC</title>
-  <!-- siuuuuuuuuu -->
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- siuuuuuuuuu -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -38,31 +36,16 @@
       background-color: #F8FAFC;
       color: #1E293B;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #9E1B1E;
-    }
-    .tab-fade {
-      animation: fadeIn 0.25s ease-out;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9E1B1E; }
+    .tab-fade { animation: fadeIn 0.25s ease-out; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* siuuuuuuuuu */
-    input[type=range] {
-      accent-color: #9E1B1E;
-    }
+    input[type=range] { accent-color: #9E1B1E; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -81,22 +64,22 @@
           <button type="button" id="auth-tab-register" onclick="setAuthMode('register')">Đăng ký</button>
         </div>
         <form id="auth-form" onsubmit="submitAuth(event)" class="space-y-3" novalidate>
-        <label id="auth-name-wrap" class="hidden block space-y-1">
-          <span class="block text-xs font-semibold text-slate-600">Họ và tên</span>
-          <input id="auth-name" type="text" placeholder="Nguyễn Văn A" autocomplete="name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-ftu-red focus:ring-2 focus:ring-red-100">
-        </label>
-        <label class="block space-y-1">
-          <span class="block text-xs font-semibold text-slate-600">Email</span>
-          <input id="auth-email" type="email" placeholder="a@st.ftu.edu.vn" autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-ftu-red focus:ring-2 focus:ring-red-100">
-        </label>
-        <label class="block space-y-1">
-          <span class="block text-xs font-semibold text-slate-600">Mật khẩu</span>
-          <input id="auth-pass" type="password" placeholder="Ít nhất 6 ký tự" autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-ftu-red focus:ring-2 focus:ring-red-100">
-        </label>
-        <label id="auth-pass2-wrap" class="hidden block space-y-1">
-          <span class="block text-xs font-semibold text-slate-600">Nhập lại mật khẩu</span>
-          <input id="auth-pass2" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-ftu-red focus:ring-2 focus:ring-red-100">
-        </label>
+          <label id="auth-name-wrap" class="hidden block space-y-1">
+            <span class="block text-xs font-semibold text-slate-600">Họ và tên</span>
+            <input id="auth-name" type="text" placeholder="Nguyễn Văn A" autocomplete="name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-ftu-red focus:ring-2 focus:ring-red-100">
+          </label>
+          <label class="block space-y-1">
+            <span class="block text-xs font-semibold text-slate-600">Email</span>
+            <input id="auth-email" type="email" placeholder="a@st.ftu.edu.vn" autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-ftu-red focus:ring-2 focus:ring-red-100">
+          </label>
+          <label class="block space-y-1">
+            <span class="block text-xs font-semibold text-slate-600">Mật khẩu</span>
+            <input id="auth-pass" type="password" placeholder="Ít nhất 6 ký tự" autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-ftu-red focus:ring-2 focus:ring-red-100">
+          </label>
+          <label id="auth-pass2-wrap" class="hidden block space-y-1">
+            <span class="block text-xs font-semibold text-slate-600">Nhập lại mật khẩu</span>
+            <input id="auth-pass2" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-ftu-red focus:ring-2 focus:ring-red-100">
+          </label>
           <p id="auth-error" role="alert" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
           <button id="auth-submit" class="w-full py-3 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-sm shadow-md shadow-red-900/20 transition-all">Đăng nhập</button>
         </form>
@@ -118,7 +101,6 @@
           </div>
         </div>
 
-        <!-- siuuuuuuuuu -->
         <nav class="hidden xl:flex items-center space-x-1 bg-slate-100 p-1 rounded-xl shrink-0">
           <button onclick="switchTab('hub')" id="nav-hub" class="nav-btn whitespace-nowrap flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-ftu-red shadow-sm">
             <i data-lucide="compass" class="w-4 h-4"></i>
@@ -131,20 +113,24 @@
           <button onclick="switchTab('cart')" id="nav-cart" class="nav-btn whitespace-nowrap relative flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
             <i data-lucide="shopping-bag" class="w-4 h-4"></i>
             <span>Hoạt động đã lưu</span>
-            <span id="cart-badge" class="ml-0.5 px-1.5 py-0.2 text-xs font-bold bg-ftu-red text-white rounded-full">2</span>
+            <span id="cart-badge" class="ml-0.5 px-1.5 py-0.2 text-xs font-bold bg-ftu-red text-white rounded-full">0</span>
           </button>
           <button onclick="switchTab('schedule')" id="nav-schedule" class="nav-btn whitespace-nowrap relative flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
             <i data-lucide="calendar-clock" class="w-4 h-4"></i>
             <span>Lịch trình của tôi</span>
-            <span id="schedule-alert-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+            <span id="schedule-alert-dot" class="hidden w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
           </button>
         </nav>
 
         <div class="flex items-center gap-2 min-w-0">
-          <div class="hidden md:flex flex-col items-end max-w-[130px]">
+          <div class="hidden md:flex flex-col items-end max-w-[140px]">
             <span class="text-xs font-bold text-slate-800 truncate max-w-full" id="header-user-name">Sinh viên FTU HCMC</span>
-            <span class="text-[11px] text-ftu-red font-medium whitespace-nowrap" id="header-pace-summary">Nhịp độ: 5/6 giờ tuần này</span>
+            <span class="text-[11px] text-ftu-red font-medium whitespace-nowrap" id="header-pace-summary">Nhịp độ: 0/6 giờ tuần này</span>
           </div>
+          <button onclick="openProposeModal('event')" title="Đề xuất thêm hoạt động / CLB" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white text-xs font-bold transition-colors shadow-xs">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Đề xuất bài</span>
+          </button>
           <button onclick="openClubLibraryModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-red-200 bg-ftu-light text-ftu-red hover:bg-red-100 text-xs font-bold transition-colors">
             <i data-lucide="book-open" class="w-4 h-4"></i>
             <span class="hidden sm:inline xl:hidden">Thư viện CLB</span>
@@ -167,7 +153,7 @@
       </button>
       <button onclick="switchTab('cart')" id="m-nav-cart" class="m-nav-btn relative flex flex-col items-center py-1 px-2 text-slate-500 font-medium text-[11px]">
         <i data-lucide="shopping-bag" class="w-4 h-4 mb-0.5"></i>
-        <span>Hoạt động quan tâm (<span id="m-cart-badge">2</span>)</span>
+        <span>Quan tâm (<span id="m-cart-badge">0</span>)</span>
       </button>
       <button onclick="switchTab('schedule')" id="m-nav-schedule" class="m-nav-btn flex flex-col items-center py-1 px-2 text-slate-500 font-medium text-[11px]">
         <i data-lucide="calendar-clock" class="w-4 h-4 mb-0.5"></i>
@@ -179,7 +165,6 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <section id="tab-hub" class="tab-content tab-fade space-y-6">
-      <!-- siuuuuuuuuu -->
       <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-ftu-dark via-ftu-red to-red-700 text-white p-6 sm:p-8 shadow-lg">
         <div class="relative z-10 max-w-3xl space-y-3">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
@@ -199,11 +184,14 @@
             </button>
             <button onclick="openClubLibraryModal()" class="px-4 py-2.5 rounded-xl bg-red-900/50 hover:bg-red-900/70 border border-white/25 text-white font-semibold text-sm transition-all flex items-center gap-2">
               <i data-lucide="building-2" class="w-4 h-4"></i>
-              <span>Khám phá 15+ CLB FTU HCMC</span>
+              <span>Khám phá CLB FTU HCMC</span>
+            </button>
+            <button onclick="openProposeModal('event')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm transition-all shadow-sm flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>+ Gửi đề xuất Hoạt động / CLB</span>
             </button>
           </div>
         </div>
-        <!-- siuuuuuuuuu -->
         <div class="absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-white/10 pointer-events-none"></div>
         <div class="absolute right-24 -top-12 w-40 h-40 rounded-full bg-white/5 pointer-events-none"></div>
       </div>
@@ -241,7 +229,6 @@
           </div>
         </div>
 
-        <!-- siuuuuuuuuu -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-slate-500 font-medium">Đang cá nhân hóa theo hồ sơ:</span>
@@ -251,8 +238,7 @@
         </div>
       </div>
 
-      <div id="hub-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      </div>
+      <div id="hub-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
     <section id="tab-profile" class="tab-content tab-fade hidden space-y-6">
@@ -404,12 +390,9 @@
               <div class="flex flex-col sm:flex-row gap-2">
                 <input type="text" id="exam-name-input" placeholder="VD: Thi Kinh tế vĩ mô" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-ftu-red">
                 <input type="date" id="exam-day-input" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:border-ftu-red">
-                <button onclick="addExamItem()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs whitespace-nowrap">
-                  + Thêm lịch thi
-                </button>
+                <button onclick="addExamItem()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs whitespace-nowrap">+ Thêm lịch thi</button>
               </div>
-              <div id="profile-exam-list" class="flex flex-wrap gap-2 pt-2">
-              </div>
+              <div id="profile-exam-list" class="flex flex-wrap gap-2 pt-2"></div>
             </div>
           </div>
         </div>
@@ -495,8 +478,7 @@
             <h3 class="font-bold text-base text-slate-900">Danh sách đang cân nhắc (<span id="wishlist-count">0</span>)</h3>
             <span class="text-[11px] text-slate-500">Tick 2–3 mục để so sánh</span>
           </div>
-          <div id="wishlist-container" class="space-y-3">
-          </div>
+          <div id="wishlist-container" class="space-y-3"></div>
         </div>
 
         <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
@@ -507,12 +489,8 @@
             </h3>
             <span class="text-xs font-medium text-ftu-red bg-ftu-light px-2.5 py-1 rounded-full">So sánh 4 tiêu chí cốt lõi</span>
           </div>
-
-          <div id="comparison-container" class="overflow-x-auto">
-          </div>
-
-          <div id="comparison-recommendation" class="p-4 rounded-xl bg-ftu-light border border-red-200 space-y-1.5">
-          </div>
+          <div id="comparison-container" class="overflow-x-auto"></div>
+          <div id="comparison-recommendation" class="hidden p-4 rounded-xl bg-ftu-light border border-red-200 space-y-1.5"></div>
         </div>
       </div>
 
@@ -527,7 +505,7 @@
           </div>
           <div class="flex items-center gap-3">
             <div class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-              Tích lũy ĐRL dự kiến: <span class="text-sm font-extrabold" id="total-drl">18</span> điểm
+              Tích lũy ĐRL dự kiến: <span class="text-sm font-extrabold" id="total-drl">0</span> điểm
             </div>
             <button onclick="exportCVSummary()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors">
               <i data-lucide="file-text" class="w-4 h-4"></i>
@@ -548,8 +526,7 @@
                 <th class="py-3 px-2 rounded-tr-xl"></th>
               </tr>
             </thead>
-            <tbody id="history-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
-            </tbody>
+            <tbody id="history-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
           </table>
         </div>
 
@@ -575,26 +552,24 @@
               <i data-lucide="gauge" class="w-5 h-5 text-ftu-red"></i>
               <span>Thanh đo "Ngưỡng chịu tải" (Pace Meter)</span>
             </h2>
-            <span id="pace-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
-              Cảnh báo cận ngưỡng (83%)
-            </span>
+            <span id="pace-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Cân bằng</span>
           </div>
 
           <div class="space-y-2">
             <div class="flex justify-between text-xs font-semibold">
-              <span class="text-slate-600">Thời gian đã cam kết trong tuần: <strong class="text-slate-900" id="pace-used-hours">5 giờ</strong></span>
+              <span class="text-slate-600">Thời gian đã cam kết trong tuần: <strong class="text-slate-900" id="pace-used-hours">0 giờ</strong></span>
               <span class="text-slate-600">Quỹ thời gian cho phép: <strong class="text-ftu-red" id="pace-max-hours">6 giờ</strong></span>
             </div>
             <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
-              <div id="pace-progress-bar" class="h-full rounded-full bg-amber-500 transition-all duration-500" style="width: 83%;"></div>
+              <div id="pace-progress-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-500" style="width: 0%;"></div>
             </div>
           </div>
 
-          <div id="pace-warning-box" class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
-            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
-            <div class="text-xs text-amber-900 space-y-1">
-              <p class="font-bold text-sm" id="pace-warning-title">Lịch tuần này của bạn đã đạt 83% công suất và có lịch thi giữa kỳ!</p>
-              <p id="pace-warning-desc">Bạn nên giữ nhịp độ hiện tại, tránh đăng ký thêm các hoạt động dài hơi gây áp lực trước ngày thi.</p>
+          <div id="pace-warning-box" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+            <div class="text-xs text-emerald-900 space-y-1">
+              <p class="font-bold text-sm" id="pace-warning-title">Bạn đang kiểm soát nhịp độ rất tốt!</p>
+              <p id="pace-warning-desc">Hãy chọn thêm các hoạt động phù hợp với quỹ thời gian của bạn.</p>
             </div>
           </div>
         </div>
@@ -602,10 +577,9 @@
         <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
           <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
             <i data-lucide="bell-ring" class="w-5 h-5 text-ftu-red"></i>
-            <span>Nhắc hẹn thông minh (48h tới)</span>
+            <span>Nhắc hẹn thông minh</span>
           </h3>
-          <div id="smart-reminders-list" class="space-y-2.5">
-          </div>
+          <div id="smart-reminders-list" class="space-y-2.5"></div>
         </div>
       </div>
 
@@ -627,15 +601,14 @@
 
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <button id="week-prev" onclick="changeWeek(-1)" aria-label="Tuần trước" class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:border-red-300 hover:text-ftu-red hover:bg-ftu-light transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-slate-600 disabled:hover:border-slate-200"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-            <button id="week-next" onclick="changeWeek(1)" aria-label="Tuần sau" class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:border-red-300 hover:text-ftu-red hover:bg-ftu-light transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-slate-600 disabled:hover:border-slate-200"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            <button id="week-prev" onclick="changeWeek(-1)" aria-label="Tuần trước" class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:border-red-300 hover:text-ftu-red hover:bg-ftu-light transition-all disabled:opacity-40"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <button id="week-next" onclick="changeWeek(1)" aria-label="Tuần sau" class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:border-red-300 hover:text-ftu-red hover:bg-ftu-light transition-all disabled:opacity-40"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
             <button onclick="goThisWeek()" class="px-3 h-9 rounded-xl border border-red-200 bg-ftu-light text-ftu-red text-xs font-bold hover:bg-red-100 transition-all">Tuần này</button>
           </div>
           <span id="week-counter" class="text-xs font-semibold text-slate-500"></span>
         </div>
 
-        <div id="weekly-calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 pt-2">
-        </div>
+        <div id="weekly-calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 pt-2"></div>
       </div>
 
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
@@ -645,11 +618,10 @@
               <i data-lucide="sparkles" class="w-5 h-5 text-ftu-red"></i>
               <span>Gợi ý hoạt động ngắn hạn khớp "Khoảng trống thời gian"</span>
             </h3>
-            <p class="text-xs text-slate-500 mt-0.5">Các Workshop/Talkshow 1 buổi diễn ra vào khung giờ bạn đang rảnh hoàn toàn (không trùng lịch thi hay sự kiện khác).</p>
+            <p class="text-xs text-slate-500 mt-0.5">Các hoạt động diễn ra vào khung giờ bạn đang rảnh.</p>
           </div>
         </div>
-        <div id="gap-suggestions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        </div>
+        <div id="gap-suggestions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
     </section>
 
@@ -668,8 +640,9 @@
     </div>
   </footer>
 
+  <!-- Modal Chi tiết hoạt động -->
   <div id="event-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
       <div class="sticky top-0 bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between z-10">
         <div class="flex items-center gap-2">
           <span id="modal-event-type" class="px-2.5 py-1 rounded-lg bg-ftu-light text-ftu-red font-bold text-xs">Cuộc thi</span>
@@ -679,12 +652,11 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-
-      <div class="p-6 space-y-5" id="modal-event-body">
-      </div>
+      <div class="p-6 space-y-5" id="modal-event-body"></div>
     </div>
   </div>
 
+  <!-- Modal Thư viện CLB -->
   <div id="club-library-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
       <div class="sticky top-0 bg-ftu-red text-white px-6 py-4 flex items-center justify-between z-10">
@@ -699,11 +671,38 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4" id="club-library-grid">
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4" id="club-library-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modal Đề xuất thêm Hoạt động / CLB -->
+  <div id="propose-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-ftu-red text-white px-6 py-4 flex items-center justify-between z-10">
+        <div>
+          <h3 class="font-extrabold text-base flex items-center gap-2">
+            <i data-lucide="send" class="w-5 h-5"></i>
+            <span>Gửi đề xuất thêm Hoạt động / CLB mới</span>
+          </h3>
+          <p class="text-xs text-red-100">Thông tin của bạn sẽ được gửi tới Admin kiểm duyệt trước khi hiển thị công khai.</p>
+        </div>
+        <button onclick="closeProposeModal()" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl text-xs font-bold">
+          <button type="button" id="prop-tab-event" onclick="setProposeKind('event')" class="py-2 rounded-lg bg-white text-ftu-red shadow-xs">Đề xuất Hoạt động / Sự kiện</button>
+          <button type="button" id="prop-tab-club" onclick="setProposeKind('club')" class="py-2 rounded-lg text-slate-600">Đề xuất Câu lạc bộ (CLB)</button>
+        </div>
+
+        <form id="propose-form" onsubmit="handleProposeSubmit(event)" class="space-y-3 text-xs"></form>
       </div>
     </div>
   </div>
 
+  <!-- Modal Cảnh báo xung đột -->
   <div id="conflict-alert-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-red-500">
       <div class="bg-red-600 text-white px-6 py-4 flex items-center gap-3">
@@ -716,18 +715,13 @@
         </div>
       </div>
       <div class="p-6 space-y-4">
-        <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 space-y-1.5" id="conflict-modal-message">
-        </div>
+        <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 space-y-1.5" id="conflict-modal-message"></div>
         <p class="text-xs text-slate-600 leading-relaxed">
           Việc đăng ký chồng chéo dễ dẫn đến tình trạng bỏ dở giữa chừng hoặc kiệt sức mùa thi. Bạn vẫn muốn chốt thêm hoạt động này chứ?
         </p>
         <div class="flex justify-end gap-2.5 pt-2">
-          <button onclick="closeConflictModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
-            Hủy, để mình cân nhắc lại
-          </button>
-          <button id="force-confirm-btn" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
-            Vẫn chốt đăng ký
-          </button>
+          <button onclick="closeConflictModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">Hủy, để mình cân nhắc lại</button>
+          <button id="force-confirm-btn" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">Vẫn chốt đăng ký</button>
         </div>
       </div>
     </div>
@@ -736,21 +730,19 @@
   <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-semibold border border-slate-700">
       <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-      <span id="toast-message">Đã lưu vào Giỏ hàng hoạt động!</span>
+      <span id="toast-message">Đã lưu!</span>
     </div>
   </div>
 
   <script src="data.js"></script>
   <script src="catalog.js"></script>
-  <!-- Supabase client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="db.js"></script>
   <script>
     const PYP_DATA = PYP_CATALOG.load();
-    const allSkills = PYP_DATA.skills;
-
-    const allDomains = PYP_DATA.domains;
+    const allSkills = PYP_DATA.skills || [];
+    const allDomains = PYP_DATA.domains || [];
 
     const allGoals = [
       { id: 'case', label: 'Thi giải Case lấy kinh nghiệm thực chiến' },
@@ -797,7 +789,7 @@
     const DAY_MS = 86400000;
     const pad2 = n => String(n).padStart(2, '0');
     const toISO = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-    const fromISO = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+    const fromISO = iso => { const [y, m, d] = String(iso || '').split('-').map(Number); return new Date(y || 2026, (m || 1) - 1, d || 1); };
     const dayLabel = iso => { const d = fromISO(iso); return `${DOW[d.getDay()]} (${pad2(d.getDate())}/${pad2(d.getMonth() + 1)})`; };
     const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
     const mondayOf = d => addDays(d, -((d.getDay() + 6) % 7));
@@ -805,56 +797,59 @@
     const FIRST_MONDAY = mondayOf(TODAY);
     const MAX_WEEK = Math.round((mondayOf(addDays(TODAY, 364)) - FIRST_MONDAY) / (7 * DAY_MS));
     const weekIndexOf = iso => Math.round((mondayOf(fromISO(iso)) - FIRST_MONDAY) / (7 * DAY_MS));
-    const hoursInWeek = idx => confirmedSchedule.filter(a => weekIndexOf(a.date) === idx).reduce((t, a) => t + a.hours, 0);
+    const hoursInWeek = idx => confirmedSchedule.filter(a => weekIndexOf(a.date) === idx).reduce((t, a) => t + (Number(a.hours) || 0), 0);
     let weekOffset = 0;
 
-    const eventsData = PYP_DATA.events;
+    const eventsData = [...(PYP_DATA.events || [])];
+    const clubsLibrary = [...(PYP_DATA.clubs || [])];
 
-    eventsData.forEach(ev => {
-      if (!ev.date && ev.scheduleDay) {
-        const m = ev.scheduleDay.match(/\((\d\d)\/(\d\d)\)/);
-        if (m) ev.date = `2026-${m[2]}-${m[1]}`;
+    function normalizeEventDates() {
+      eventsData.forEach(ev => {
+        if (!ev.date && ev.scheduleDay) {
+          const m = ev.scheduleDay.match(/\((\d\d)\/(\d\d)\)/);
+          if (m) ev.date = `${TODAY.getFullYear()}-${m[2]}-${m[1]}`;
+        }
+        if (ev.date) ev.scheduleDay = dayLabel(ev.date);
+      });
+    }
+    normalizeEventDates();
+
+    async function mergeApprovedFromSupabase() {
+      const rows = await PYP_DB.loadApprovedCatalog();
+      const cloudEvents = rows.filter(r => r.kind === 'event' && r.payload).map(r => r.payload);
+      const cloudClubs = rows
+        .filter(r => r.kind === 'club' && r.payload)
+        .map(r => r.payload)
+        .sort((a, b) => (a._order ?? 9999) - (b._order ?? 9999));
+
+      if (cloudEvents.length > 0) {
+        eventsData.splice(0, eventsData.length, ...cloudEvents);
       }
-      if (ev.date) ev.scheduleDay = dayLabel(ev.date);
-    });
-
-    const clubsLibrary = PYP_DATA.clubs;
+      if (cloudClubs.length > 0) {
+        clubsLibrary.splice(0, clubsLibrary.length, ...cloudClubs);
+      }
+      normalizeEventDates();
+    }
 
     let wishlistIds = [];
     let compareSelectedIds = [];
-
     let confirmedSchedule = [];
-
     let activityHistory = [];
+    let currentSessionUser = null;
 
     function calculateMatchScore(event) {
       let score = 55;
-
-      if (userProfile.domains.includes(event.domain)) {
-        score += 20;
-      }
-
-      if (eventGoals(event).some(g => userProfile.goals.includes(g))) {
-        score += 12;
-      }
-
-      event.skills.forEach(skill => {
-        if (userProfile.weaknesses.includes(skill)) {
-          score += 7;
-        } else if (userProfile.strengths.includes(skill)) {
-          score += 4;
-        }
+      if (userProfile.domains.includes(event.domain)) score += 20;
+      if (eventGoals(event).some(g => userProfile.goals.includes(g))) score += 12;
+      (event.skills || []).forEach(skill => {
+        if (userProfile.weaknesses.includes(skill)) score += 7;
+        else if (userProfile.strengths.includes(skill)) score += 4;
       });
-
-      if (event.hoursPerWeek > userProfile.maxHoursPerWeek) {
-        score -= 15;
-      }
-
+      if ((event.hoursPerWeek || 0) > userProfile.maxHoursPerWeek) score -= 15;
       return Math.min(98, Math.max(48, score));
     }
 
     function switchTab(tabName) {
-      // siuuuuuuuuu
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
 
@@ -903,9 +898,9 @@
         ...ev,
         matchScore: calculateMatchScore(ev)
       })).filter(ev => {
-        const matchSearch = ev.title.toLowerCase().includes(searchQuery) ||
-                            ev.org.toLowerCase().includes(searchQuery) ||
-                            ev.skills.some(s => s.toLowerCase().includes(searchQuery));
+        const matchSearch = (ev.title || '').toLowerCase().includes(searchQuery) ||
+                            (ev.org || '').toLowerCase().includes(searchQuery) ||
+                            (ev.skills || []).some(s => s.toLowerCase().includes(searchQuery));
         const matchType = typeFilter === 'ALL' || ev.type === typeFilter;
         const matchMin = ev.matchScore >= matchFilter;
         return matchSearch && matchType && matchMin;
@@ -914,7 +909,7 @@
       if (sortBy === 'match') {
         filtered.sort((a, b) => b.matchScore - a.matchScore);
       } else if (sortBy === 'deadline') {
-        filtered.sort((a, b) => a.deadline.localeCompare(b.deadline));
+        filtered.sort((a, b) => String(a.deadline || '').localeCompare(String(b.deadline || '')));
       }
 
       document.getElementById('hub-count').innerText = filtered.length;
@@ -961,10 +956,10 @@
               </div>
 
               <div class="space-y-2 pt-2 border-t border-slate-100 text-xs text-slate-600">
-                <p><strong class="text-slate-800">Đối tượng:</strong> ${ev.targetAudience}</p>
-                <p><strong class="text-slate-800">Quyền lợi:</strong> ${ev.benefits}</p>
+                <p><strong class="text-slate-800">Đối tượng:</strong> ${ev.targetAudience || 'Sinh viên FTU HCMC'}</p>
+                <p><strong class="text-slate-800">Quyền lợi:</strong> ${ev.benefits || 'Đang cập nhật'}</p>
                 <div class="flex flex-wrap gap-1 pt-1">
-                  ${ev.skills.map(s => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">${s}</span>`).join('')}
+                  ${(ev.skills || []).map(s => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">${s}</span>`).join('')}
                 </div>
               </div>
             </div>
@@ -1005,12 +1000,11 @@
         showToast('Đã xóa hoạt động khỏi Hoạt động quan tâm.');
       } else {
         wishlistIds.push(eventId);
-        if (compareSelectedIds.length < 3) {
-          compareSelectedIds.push(eventId);
-        }
+        if (compareSelectedIds.length < 3) compareSelectedIds.push(eventId);
         showToast('Đã thêm vào Hoạt động đã lưu để so sánh!');
       }
       updateBadges();
+      persistUserState();
       renderHubEvents();
     }
 
@@ -1019,14 +1013,12 @@
       document.getElementById('m-cart-badge').innerText = wishlistIds.length;
     }
 
-    let currentBookletPage = 0;
     let currentModalEvent = null;
 
     function openEventModal(eventId) {
       const ev = eventsData.find(e => e.id === eventId);
       if (!ev) return;
       currentModalEvent = ev;
-      currentBookletPage = 0;
 
       const matchScore = calculateMatchScore(ev);
       document.getElementById('modal-event-type').innerText = typeLabel(ev.type);
@@ -1071,12 +1063,6 @@
       return u ? `<a href="${u}" target="_blank" rel="noopener" class="${cls}"><i data-lucide="external-link" class="w-3 h-3"></i><span>Fanpage chính thức của CLB</span></a>` : '';
     }
 
-    function shortTime(t) {
-      const s = String(t || '').trim();
-      const m = s.match(/^\d{1,2}[:h]\d{2}/);
-      return m ? m[0] : s;
-    }
-
     function renderEventModalContent() {
       const ev = currentModalEvent;
       const isSaved = wishlistIds.includes(ev.id);
@@ -1098,10 +1084,11 @@
           </div>
           <div>
             <span class="text-slate-400 block">Khung giờ dự kiến</span>
-            <strong class="text-slate-800 text-sm">${ev.scheduleDay}${String(ev.scheduleTime || '').trim() ? ' • ' + String(ev.scheduleTime).trim() : ''}</strong>
+            <strong class="text-slate-800 text-sm">${ev.scheduleDay || ''}${String(ev.scheduleTime || '').trim() ? ' • ' + String(ev.scheduleTime).trim() : ''}</strong>
           </div>
         </div>
 
+        ${(ev.timeline && ev.timeline.length) ? `
         <div class="space-y-2.5">
           <h4 class="font-bold text-sm text-slate-900 flex items-center gap-2">
             <i data-lucide="git-commit-horizontal" class="w-4 h-4 text-ftu-red"></i>
@@ -1115,30 +1102,7 @@
               </div>
             `).join('')}
           </div>
-        </div>
-
-        ${ev.bookletPages && ev.bookletPages.length ? `
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-sm text-slate-900 flex items-center gap-2">
-              <i data-lucide="book-open-check" class="w-4 h-4 text-ftu-red"></i>
-              <span>Đọc nhanh Booklet trực tuyến</span>
-            </h4>
-            <span class="text-xs font-semibold text-slate-500">Trang ${currentBookletPage + 1} / ${ev.bookletPages.length}</span>
-          </div>
-          <div class="p-4 rounded-xl bg-ftu-light border border-red-200 text-xs text-slate-800 leading-relaxed min-h-[90px] flex flex-col justify-between">
-            <p>${ev.bookletPages[currentBookletPage]}</p>
-            <div class="flex justify-end gap-2 pt-3">
-              <button onclick="changeBookletPage(-1)" ${currentBookletPage === 0 ? 'disabled' : ''} class="px-2.5 py-1 rounded bg-white border border-red-200 text-ftu-red font-bold disabled:opacity-40">
-                ← Trang trước
-              </button>
-              <button onclick="changeBookletPage(1)" ${currentBookletPage === ev.bookletPages.length - 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded bg-ftu-red text-white font-bold disabled:opacity-40">
-                Trang sau →
-              </button>
-            </div>
-          </div>
-        </div>
-        ` : ''}
+        </div>` : ''}
 
         ${ev.mainContent ? `
         <div class="space-y-2">
@@ -1167,15 +1131,6 @@
       lucide.createIcons();
     }
 
-    function changeBookletPage(delta) {
-      if (!currentModalEvent) return;
-      const next = currentBookletPage + delta;
-      if (next >= 0 && next < (currentModalEvent.bookletPages || []).length) {
-        currentBookletPage = next;
-        renderEventModalContent();
-      }
-    }
-
     function closeEventModal() {
       document.getElementById('event-detail-modal').classList.add('hidden');
     }
@@ -1186,13 +1141,13 @@
         <div class="p-4 rounded-xl border border-slate-200 hover:border-red-300 bg-slate-50/70 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-1 rounded-lg bg-ftu-red text-white font-extrabold text-xs">${club.code}</span>
-            <span class="text-[11px] font-semibold text-slate-500">${club.category}</span>
+            <span class="text-[11px] font-semibold text-slate-500">${club.category || ''}</span>
           </div>
           <h4 class="font-bold text-sm text-slate-900">${club.name}</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">${club.desc}</p>
+          <p class="text-xs text-slate-600 leading-relaxed">${club.desc || ''}</p>
           <div class="text-[11px] space-y-1 pt-2 border-t border-slate-200/70">
-            <p><strong class="text-slate-800">Cơ cấu ban:</strong> ${club.departments}</p>
-            <p><strong class="text-ftu-red">Sự kiện nổi bật:</strong> ${club.signatureEvents}</p>
+            <p><strong class="text-slate-800">Cơ cấu ban:</strong> ${club.departments || 'Đang cập nhật'}</p>
+            <p><strong class="text-ftu-red">Sự kiện nổi bật:</strong> ${club.signatureEvents || 'Đang cập nhật'}</p>
           </div>
           ${safeUrl(club.fanpageUrl) ? `<a href="${safeUrl(club.fanpageUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-ftu-red"><i data-lucide="external-link" class="w-3 h-3"></i><span>Fanpage chính thức</span></a>` : ''}
         </div>
@@ -1205,60 +1160,229 @@
       document.getElementById('club-library-modal').classList.add('hidden');
     }
 
+    // --- ĐỀ XUẤT HOẠT ĐỘNG / CLB ---
+    let proposeKind = 'event';
+
+    function openProposeModal(kind = 'event') {
+      document.getElementById('propose-modal').classList.remove('hidden');
+      setProposeKind(kind);
+    }
+
+    function closeProposeModal() {
+      document.getElementById('propose-modal').classList.add('hidden');
+    }
+
+    function setProposeKind(kind) {
+      proposeKind = kind;
+      document.getElementById('prop-tab-event').className = 'py-2 rounded-lg transition-all ' + (kind === 'event' ? 'bg-white text-ftu-red shadow-xs' : 'text-slate-600');
+      document.getElementById('prop-tab-club').className = 'py-2 rounded-lg transition-all ' + (kind === 'club' ? 'bg-white text-ftu-red shadow-xs' : 'text-slate-600');
+
+      const form = document.getElementById('propose-form');
+      const inpCls = 'w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-ftu-red bg-white';
+
+      if (kind === 'event') {
+        form.innerHTML = `
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="sm:col-span-2 space-y-1">
+              <span class="font-semibold text-slate-700">Tên hoạt động / sự kiện *</span>
+              <input id="pr-title" required placeholder="VD: Cuộc thi Marketing Arena 2026" class="${inpCls}">
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-700">Đơn vị tổ chức *</span>
+              <input id="pr-org" required placeholder="VD: CLB Marketing Creatio" class="${inpCls}">
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-700">Loại hình</span>
+              <select id="pr-type" class="${inpCls}">
+                <option value="Cuộc thi">Cuộc thi học thuật / Giải Case</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Talkshow">Talkshow</option>
+                <option value="Tuyển CLB">Tuyển thành viên / CTV CLB</option>
+                <option value="Tình nguyện">Hoạt động tình nguyện & dự án cộng đồng</option>
+                <option value="Văn hóa - Thể thao">Sự kiện Văn hóa - Nghệ thuật - Thể thao</option>
+                <option value="Xét học bổng">Xét học bổng / Khen thưởng</option>
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-700">Lĩnh vực</span>
+              <select id="pr-domain" class="${inpCls}">
+                ${allDomains.map(d => `<option value="${d}">${d}</option>`).join('')}
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-700">CLB tổ chức (nếu có)</span>
+              <select id="pr-clubCode" class="${inpCls}">
+                <option value="">(Không chọn)</option>
+                ${clubsLibrary.map(c => `<option value="${c.code}">${c.code} — ${c.name}</option>`).join('')}
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-700">Ngày diễn ra *</span>
+              <input id="pr-date" type="date" required class="${inpCls}">
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-700">Deadline đăng ký *</span>
+              <input id="pr-deadline" type="date" required class="${inpCls}">
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-700">Giờ & địa điểm diễn ra</span>
+              <input id="pr-scheduleTime" placeholder="VD: 18:00 - 20:30 (Hội trường B001)" class="${inpCls}">
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-700">Số giờ cam kết / tuần</span>
+              <input id="pr-hours" type="number" min="0" max="40" value="2" class="${inpCls}">
+            </label>
+            <div class="sm:col-span-2 space-y-1">
+              <span class="font-semibold text-slate-700 block">Kỹ năng rèn luyện</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${allSkills.map(s => `<label class="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer"><input type="checkbox" name="pr-skills" value="${s}" class="accent-ftu-red"><span>${s}</span></label>`).join('')}
+              </div>
+            </div>
+            <label class="sm:col-span-2 space-y-1">
+              <span class="font-semibold text-slate-700">Đối tượng tham gia</span>
+              <input id="pr-audience" placeholder="VD: Sinh viên K62-K65 FTU HCMC" class="${inpCls}">
+            </label>
+            <label class="sm:col-span-2 space-y-1">
+              <span class="font-semibold text-slate-700">Quyền lợi / Điểm rèn luyện</span>
+              <textarea id="pr-benefits" rows="2" placeholder="VD: Cộng ĐRL mục 1.1, giao lưu trực tiếp với diễn giả..." class="${inpCls}"></textarea>
+            </label>
+            <label class="sm:col-span-2 space-y-1">
+              <span class="font-semibold text-slate-700">Link bài đăng gốc trên Fanpage</span>
+              <input id="pr-fanpage" placeholder="https://www.facebook.com/..." class="${inpCls}">
+            </label>
+            <label class="sm:col-span-2 space-y-1">
+              <span class="font-semibold text-slate-700">Nội dung chi tiết</span>
+              <textarea id="pr-content" rows="3" placeholder="Mô tả nội dung chương trình, thể lệ, lệ phí (nếu có)..." class="${inpCls}"></textarea>
+            </label>
+          </div>
+          <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" onclick="closeProposeModal()" class="px-4 py-2 rounded-xl border border-slate-200 font-bold text-slate-600">Hủy</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold">Gửi yêu cầu duyệt</button>
+          </div>
+        `;
+      } else {
+        form.innerHTML = `
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-700">Mã / Tên viết tắt CLB *</span>
+              <input id="pr-code" required placeholder="VD: FTU Zone" class="${inpCls}">
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-700">Tên đầy đủ CLB *</span>
+              <input id="pr-name" required placeholder="VD: CLB Truyền thông & Sự kiện FTU Zone" class="${inpCls}">
+            </label>
+            <label class="sm:col-span-2 space-y-1">
+              <span class="font-semibold text-slate-700">Nhóm lĩnh vực</span>
+              <input id="pr-category" placeholder="VD: Truyền thông • Sự kiện" class="${inpCls}">
+            </label>
+            <label class="sm:col-span-2 space-y-1">
+              <span class="font-semibold text-slate-700">Link Fanpage chính thức</span>
+              <input id="pr-club-fanpage" placeholder="https://www.facebook.com/..." class="${inpCls}">
+            </label>
+            <label class="sm:col-span-2 space-y-1">
+              <span class="font-semibold text-slate-700">Giới thiệu chức năng & sứ mệnh *</span>
+              <textarea id="pr-desc" rows="3" required placeholder="Giới thiệu ngắn gọn về CLB..." class="${inpCls}"></textarea>
+            </label>
+            <label class="sm:col-span-2 space-y-1">
+              <span class="font-semibold text-slate-700">Cơ cấu các ban</span>
+              <input id="pr-depts" placeholder="VD: Đối ngoại - Truyền thông - Sự kiện - Nhân sự" class="${inpCls}">
+            </label>
+            <label class="sm:col-span-2 space-y-1">
+              <span class="font-semibold text-slate-700">Sự kiện nổi bật</span>
+              <input id="pr-sig" placeholder="VD: Chương trình Giải trí đa format..." class="${inpCls}">
+            </label>
+          </div>
+          <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" onclick="closeProposeModal()" class="px-4 py-2 rounded-xl border border-slate-200 font-bold text-slate-600">Hủy</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold">Gửi yêu cầu duyệt</button>
+          </div>
+        `;
+      }
+    }
+
+    async function handleProposeSubmit(e) {
+      e.preventDefault();
+      const isoToDmy = v => { const m = String(v || '').match(/^(\d{4})-(\d\d)-(\d\d)$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+      try {
+        if (proposeKind === 'event') {
+          const title = document.getElementById('pr-title').value.trim();
+          const org = document.getElementById('pr-org').value.trim();
+          const date = document.getElementById('pr-date').value;
+          const deadline = isoToDmy(document.getElementById('pr-deadline').value);
+          if (!title || !org || !date || !deadline) return showToast('Vui lòng điền đủ các mục có dấu *');
+
+          const skills = [...document.querySelectorAll('input[name="pr-skills"]:checked')].map(c => c.value);
+          const payload = {
+            title,
+            org,
+            type: document.getElementById('pr-type').value,
+            domain: document.getElementById('pr-domain').value,
+            clubCode: document.getElementById('pr-clubCode').value,
+            date,
+            deadline,
+            scheduleTime: document.getElementById('pr-scheduleTime').value.trim(),
+            hoursPerWeek: Number(document.getElementById('pr-hours').value) || 0,
+            skills,
+            targetAudience: document.getElementById('pr-audience').value.trim(),
+            benefits: document.getElementById('pr-benefits').value.trim(),
+            fanpageUrl: document.getElementById('pr-fanpage').value.trim(),
+            mainContent: document.getElementById('pr-content').value.trim(),
+            goalTags: ['skills', 'network'],
+            timeline: [],
+            regStatus: 'auto'
+          };
+          await PYP_DB.submitProposal('event', payload);
+        } else {
+          const code = document.getElementById('pr-code').value.trim();
+          const name = document.getElementById('pr-name').value.trim();
+          const desc = document.getElementById('pr-desc').value.trim();
+          if (!code || !name || !desc) return showToast('Vui lòng điền đủ các mục có dấu *');
+
+          const payload = {
+            code,
+            name,
+            category: document.getElementById('pr-category').value.trim(),
+            fanpageUrl: document.getElementById('pr-club-fanpage').value.trim(),
+            desc,
+            departments: document.getElementById('pr-depts').value.trim(),
+            signatureEvents: document.getElementById('pr-sig').value.trim()
+          };
+          await PYP_DB.submitProposal('club', payload);
+        }
+        closeProposeModal();
+        showToast('Đã gửi đề xuất! Bài sẽ hiển thị ngay sau khi Admin duyệt.');
+      } catch (err) {
+        console.error(err);
+        showToast('Không gửi được đề xuất: ' + (err.message || 'Lỗi kết nối'));
+      }
+    }
+
     function renderProfileUI() {
+      document.getElementById('p-name').value = userProfile.fullName || '';
+      document.getElementById('p-cohort').value = userProfile.cohort || '';
+      document.getElementById('p-major').value = userProfile.major || '';
+      document.getElementById('max-hours-slider').value = userProfile.maxHoursPerWeek || 6;
+      document.getElementById('max-hours-display').innerText = `${userProfile.maxHoursPerWeek || 6} giờ / tuần`;
+      document.getElementById('summary-hours-text').innerText = `${userProfile.maxHoursPerWeek || 6} giờ/tuần`;
+
       document.getElementById('strength-tags').innerHTML = allSkills.map(skill => {
         const active = userProfile.strengths.includes(skill);
-        return `
-          <button onclick="toggleProfileTag('strengths', '${skill}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
-            active
-              ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-              : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400'
-          }">
-            ${active ? '✓ ' : '+ '}${skill}
-          </button>
-        `;
+        return `<button onclick="toggleProfileTag('strengths', '${skill}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${active ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400'}">${active ? '✓ ' : '+ '}${skill}</button>`;
       }).join('');
 
       document.getElementById('weakness-tags').innerHTML = allSkills.map(skill => {
         const active = userProfile.weaknesses.includes(skill);
-        return `
-          <button onclick="toggleProfileTag('weaknesses', '${skill}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
-            active
-              ? 'bg-amber-500 text-white border-amber-500 shadow-xs'
-              : 'bg-white text-slate-600 border-slate-200 hover:border-amber-400'
-          }">
-            ${active ? '★ ' : '+ '}${skill}
-          </button>
-        `;
+        return `<button onclick="toggleProfileTag('weaknesses', '${skill}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${active ? 'bg-amber-500 text-white border-amber-500 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-amber-400'}">${active ? '★ ' : '+ '}${skill}</button>`;
       }).join('');
 
       document.getElementById('domain-tags').innerHTML = allDomains.map(dom => {
         const active = userProfile.domains.includes(dom);
-        return `
-          <button onclick="toggleProfileTag('domains', '${dom}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
-            active
-              ? 'bg-ftu-red text-white border-ftu-red shadow-xs'
-              : 'bg-white text-slate-600 border-slate-200 hover:border-ftu-red'
-          }">
-            ${active ? '✓ ' : ''}${dom}
-          </button>
-        `;
+        return `<button onclick="toggleProfileTag('domains', '${dom}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${active ? 'bg-ftu-red text-white border-ftu-red shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-ftu-red'}">${active ? '✓ ' : ''}${dom}</button>`;
       }).join('');
 
       document.getElementById('goal-tags').innerHTML = allGoals.map(g => {
         const active = userProfile.goals.includes(g.id);
-        return `
-          <div onclick="toggleProfileTag('goals', '${g.id}')" class="cursor-pointer p-3 rounded-xl border text-xs font-semibold flex items-center gap-2.5 transition-all ${
-            active
-              ? 'bg-ftu-light border-ftu-red text-ftu-red'
-              : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
-          }">
-            <div class="w-4 h-4 rounded flex items-center justify-center border ${active ? 'bg-ftu-red border-ftu-red text-white' : 'border-slate-300'}">
-              ${active ? '✓' : ''}
-            </div>
-            <span>${g.label}</span>
-          </div>
-        `;
+        return `<div onclick="toggleProfileTag('goals', '${g.id}')" class="cursor-pointer p-3 rounded-xl border text-xs font-semibold flex items-center gap-2.5 transition-all ${active ? 'bg-ftu-light border-ftu-red text-ftu-red' : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'}"><div class="w-4 h-4 rounded flex items-center justify-center border ${active ? 'bg-ftu-red border-ftu-red text-white' : 'border-slate-300'}">${active ? '✓' : ''}</div><span>${g.label}</span></div>`;
       }).join('');
 
       renderExamChips();
@@ -1268,11 +1392,8 @@
     function toggleProfileTag(category, value) {
       const list = userProfile[category];
       const idx = list.indexOf(value);
-      if (idx > -1) {
-        list.splice(idx, 1);
-      } else {
-        list.push(value);
-      }
+      if (idx > -1) list.splice(idx, 1);
+      else list.push(value);
       renderProfileUI();
     }
 
@@ -1305,22 +1426,21 @@
       const nameInput = document.getElementById('exam-name-input');
       const dayInput = document.getElementById('exam-day-input');
       const name = nameInput.value.trim();
-      if (!name) {
-        showToast('Vui lòng nhập tên môn thi trước khi thêm!');
-        return;
-      }
-      if (!dayInput.value) { showToast('Vui lòng chọn ngày thi!'); return; }
-      if (dayInput.value < dayInput.min || dayInput.value > dayInput.max) { showToast('Ngày thi cần nằm trong khung lịch 1 năm tới.'); return; }
-      userProfile.exams.push({ id: Date.now(), name: name, date: dayInput.value });
+      if (!name) return showToast('Vui lòng nhập tên môn thi trước khi thêm!');
+      if (!dayInput.value) return showToast('Vui lòng chọn ngày thi!');
+      if (dayInput.value < dayInput.min || dayInput.value > dayInput.max) return showToast('Ngày thi cần nằm trong khung lịch 1 năm tới.');
+      userProfile.exams.push({ id: Date.now(), name, date: dayInput.value });
       dayInput.value = '';
       nameInput.value = '';
       renderExamChips();
+      persistUserState();
       showToast('Đã cập nhật lịch thi vào hệ thống cảnh báo!');
     }
 
     function removeExamItem(id) {
       userProfile.exams = userProfile.exams.filter(e => e.id !== id);
       renderExamChips();
+      persistUserState();
     }
 
     function renderExamChips() {
@@ -1333,6 +1453,13 @@
         </span>
       `).join('');
       lucide.createIcons();
+    }
+
+    function currentSemester() {
+      const m = TODAY.getMonth() + 1;
+      const y = TODAY.getFullYear();
+      if (m >= 9 || m <= 1) return `HK1 ${y}-${y + 1}`;
+      return `HK2 ${y - 1}-${y}`;
     }
 
     function initBasicInfo() {
@@ -1354,7 +1481,12 @@
       document.getElementById('header-user-name').innerText = (userProfile.fullName || 'Sinh viên FTU HCMC') + (info ? ' • ' + info : '');
     }
 
-    function saveProfileAndRecalculate() {
+    function updateHeaderPaceSummary() {
+      const used = hoursInWeek(weekOffset);
+      document.getElementById('header-pace-summary').innerText = `Nhịp độ: ${used}/${userProfile.maxHoursPerWeek} giờ tuần này`;
+    }
+
+    async function saveProfileAndRecalculate() {
       userProfile.fullName = document.getElementById('p-name').value.trim();
       userProfile.cohort = document.getElementById('p-cohort').value;
       userProfile.major = document.getElementById('p-major').value;
@@ -1363,8 +1495,26 @@
       userProfile.maxHoursPerWeek = sliderVal;
       document.getElementById('summary-hours-text').innerText = `${sliderVal} giờ/tuần`;
       updateHeaderPaceSummary();
+      await persistUserState();
       showToast('Đã lưu Hồ sơ & Tính lại % Phù hợp cho toàn bộ hoạt động!');
       switchTab('hub');
+    }
+
+    function toggleCompareItem(eventId) {
+      const idx = compareSelectedIds.indexOf(eventId);
+      if (idx > -1) compareSelectedIds.splice(idx, 1);
+      else if (compareSelectedIds.length < 3) compareSelectedIds.push(eventId);
+      else return showToast('Chỉ nên so sánh tối đa 3 hoạt động cùng lúc để dễ nhìn!');
+      persistUserState();
+      renderCartAndComparison();
+    }
+
+    function removeFromWishlist(eventId) {
+      wishlistIds = wishlistIds.filter(id => id !== eventId);
+      compareSelectedIds = compareSelectedIds.filter(id => id !== eventId);
+      updateBadges();
+      persistUserState();
+      renderCartAndComparison();
     }
 
     function renderCartAndComparison() {
@@ -1376,12 +1526,7 @@
 
       const wishlistEl = document.getElementById('wishlist-container');
       if (wishlistEvents.length === 0) {
-        wishlistEl.innerHTML = `
-          <div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
-            <p class="text-xs font-semibold text-slate-600">Chưa quan tâm hoạt động nào</p>
-            <button onclick="switchTab('hub')" class="px-3 py-1.5 rounded-lg bg-ftu-red text-white text-xs font-bold">Quay lại Kênh thông tin để lưu</button>
-          </div>
-        `;
+        wishlistEl.innerHTML = `<div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2"><p class="text-xs font-semibold text-slate-600">Chưa quan tâm hoạt động nào</p><button onclick="switchTab('hub')" class="px-3 py-1.5 rounded-lg bg-ftu-red text-white text-xs font-bold">Quay lại Kênh thông tin để lưu</button></div>`;
       } else {
         wishlistEl.innerHTML = wishlistEvents.map(ev => {
           const isChecked = compareSelectedIds.includes(ev.id);
@@ -1396,15 +1541,11 @@
                     <p class="text-[11px] text-slate-500 mt-0.5">${ev.org}</p>
                   </div>
                 </label>
-                <button onclick="removeFromWishlist('${ev.id}')" class="text-slate-400 hover:text-red-600 p-1" title="Xóa khỏi giỏ">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
+                <button onclick="removeFromWishlist('${ev.id}')" class="text-slate-400 hover:text-red-600 p-1" title="Xóa khỏi giỏ"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px]">
                 <span class="text-slate-600">${ev.hoursPerWeek ? `Cam kết: <strong>${ev.hoursPerWeek}h/tuần</strong>` : ''}</span>
-                <button onclick="confirmEventToSchedule('${ev.id}')" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-ftu-red text-white font-bold transition-colors">
-                  Chốt vào lịch trình →
-                </button>
+                <button onclick="confirmEventToSchedule('${ev.id}')" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-ftu-red text-white font-bold transition-colors">Chốt vào lịch trình →</button>
               </div>
             </div>
           `;
@@ -1416,11 +1557,7 @@
       const recBox = document.getElementById('comparison-recommendation');
 
       if (selectedEvents.length < 2) {
-        compContainer.innerHTML = `
-          <div class="p-8 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">
-            Hãy tick chọn <strong>ít nhất 2 hoạt động</strong> ở danh sách bên trái để đặt lên bàn cân so sánh trực quan!
-          </div>
-        `;
+        compContainer.innerHTML = `<div class="p-8 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">Hãy tick chọn <strong>ít nhất 2 hoạt động</strong> ở danh sách bên trái để đặt lên bàn cân so sánh trực quan!</div>`;
         recBox.classList.add('hidden');
       } else {
         recBox.classList.remove('hidden');
@@ -1435,305 +1572,161 @@
             <tbody class="divide-y divide-slate-200">
               <tr>
                 <td class="p-3 font-bold text-slate-700 bg-slate-50">Thời gian & Deadline</td>
-                ${selectedEvents.map(ev => `<td class="p-3 text-slate-700">Hạn: <strong>${ev.deadline}</strong><br><span class="text-[11px] text-slate-500">${ev.scheduleDay}${String(ev.scheduleTime || '').trim() ? ' (' + String(ev.scheduleTime).trim() + ')' : ''}</span></td>`).join('')}
+                ${selectedEvents.map(ev => `<td class="p-3 text-slate-700">Hạn: <strong>${ev.deadline}</strong><br><span class="text-[11px] text-slate-500">${ev.scheduleDay || ''}${String(ev.scheduleTime || '').trim() ? ' (' + String(ev.scheduleTime).trim() + ')' : ''}</span></td>`).join('')}
               </tr>
               <tr>
                 <td class="p-3 font-bold text-slate-700 bg-slate-50">Kỹ năng rèn luyện</td>
-                ${selectedEvents.map(ev => `<td class="p-3 text-slate-700">${ev.skills.join(', ')}</td>`).join('')}
+                ${selectedEvents.map(ev => `<td class="p-3 text-slate-700">${(ev.skills || []).join(', ')}</td>`).join('')}
               </tr>
               <tr>
                 <td class="p-3 font-bold text-slate-700 bg-slate-50">Độ khớp Hồ sơ</td>
-                ${selectedEvents.map(ev => `<td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold">${ev.matchScore}% Match</span></td>`).join('')}
+                ${selectedEvents.map(ev => `<td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold">${ev.matchScore}%</span></td>`).join('')}
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-slate-700 bg-slate-50">Quyền lợi</td>
+                ${selectedEvents.map(ev => `<td class="p-3 text-slate-700">${ev.benefits || 'Đang cập nhật'}</td>`).join('')}
               </tr>
             </tbody>
           </table>
         `;
-
-        const bestEvent = [...selectedEvents].sort((a, b) => b.matchScore - a.matchScore)[0];
+        const best = [...selectedEvents].sort((a, b) => b.matchScore - a.matchScore)[0];
         recBox.innerHTML = `
-          <div class="flex items-start gap-2.5">
-            <i data-lucide="lightbulb" class="w-5 h-5 text-ftu-red shrink-0 mt-0.5"></i>
-            <div class="text-xs space-y-1">
-              <p class="font-extrabold text-ftu-red text-sm">Gợi ý từ Pick Your Pace: Nên ưu tiên "${bestEvent.title}"</p>
-              <p class="text-slate-700 leading-relaxed">
-                Hoạt động này đạt chỉ số <strong>${bestEvent.matchScore}% phù hợp</strong> với chuyên ngành & mục tiêu của bạn, đồng thời giúp rèn luyện kỹ năng <strong>${bestEvent.skills.slice(0, 2).join(' & ')}</strong>. Bạn nên chốt lựa chọn này và cân nhắc bỏ bớt các hoạt động còn lại để tránh quá tải!
-              </p>
-            </div>
-          </div>
+          <p class="text-xs font-extrabold text-ftu-red">Gợi ý ưu tiên từ Pick Your Pace:</p>
+          <p class="text-xs text-slate-700"><strong>${best.title}</strong> đang có mức độ phù hợp cao nhất (${best.matchScore}%) với hồ sơ và quỹ thời gian hiện tại của bạn.</p>
         `;
       }
 
-      const totalDrl = activityHistory.reduce((sum, item) => sum + item.drl, 0);
-      document.getElementById('total-drl').innerText = totalDrl;
-      document.getElementById('history-table-body').innerHTML = activityHistory.length === 0 ? '<tr><td colspan="6" class="py-8 px-4 text-center text-slate-400 text-sm">Nhật ký đang trống. Hãy thêm hoạt động bạn đã tham gia ở form bên dưới.</td></tr>' : activityHistory.map((h, idx) => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-3 px-4 font-semibold text-slate-600">${h.semester}</td>
-          <td class="py-3 px-4 font-bold text-slate-900">${h.name}</td>
-          <td class="py-3 px-4 text-slate-700">${h.role}</td>
-          <td class="py-3 px-4 text-slate-600">${h.skills}</td>
-          <td class="py-3 px-4 text-right font-extrabold text-emerald-700">+${h.drl} ĐRL</td>
-          <td class="py-3 px-2 text-right"><button onclick="removeHistoryItem(${idx})" class="text-slate-300 hover:text-red-600 font-bold" title="Xóa khỏi nhật ký" aria-label="Xóa khỏi nhật ký">×</button></td>
-        </tr>
-      `).join('');
-
+      renderHistoryTable();
       lucide.createIcons();
     }
 
-    function toggleCompareItem(eventId) {
-      const idx = compareSelectedIds.indexOf(eventId);
-      if (idx > -1) {
-        compareSelectedIds.splice(idx, 1);
-      } else {
-        if (compareSelectedIds.length >= 3) {
-          showToast('Chỉ nên so sánh tối đa 3 hoạt động cùng lúc để dễ nhìn nhất!');
-          renderCartAndComparison();
-          return;
-        }
-        compareSelectedIds.push(eventId);
+    function renderHistoryTable() {
+      const tbody = document.getElementById('history-table-body');
+      const totalDrl = activityHistory.reduce((sum, h) => sum + (Number(h.drl) || 0), 0);
+      document.getElementById('total-drl').innerText = totalDrl;
+
+      if (!activityHistory.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 px-4 text-center text-xs text-slate-400">Chưa có hoạt động nào trong nhật ký. Thêm mới bên dưới để lưu lại hành trình của bạn.</td></tr>`;
+        return;
       }
-      renderCartAndComparison();
-    }
 
-    function removeFromWishlist(eventId) {
-      wishlistIds = wishlistIds.filter(id => id !== eventId);
-      compareSelectedIds = compareSelectedIds.filter(id => id !== eventId);
-      updateBadges();
-      renderCartAndComparison();
-      showToast('Đã xóa khỏi danh sách cân nhắc.');
-    }
-
-    function currentSemester() {
-      const m = TODAY.getMonth() + 1, y = TODAY.getFullYear();
-      return m >= 8 ? `HK1 • ${y}-${y + 1}` : m === 1 ? `HK1 • ${y - 1}-${y}` : `HK2 • ${y - 1}-${y}`;
+      tbody.innerHTML = activityHistory.map((item, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-semibold text-slate-700">${item.semester}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${item.name}</td>
+          <td class="py-3 px-4 text-slate-600">${item.role}</td>
+          <td class="py-3 px-4 text-slate-600">${item.skills}</td>
+          <td class="py-3 px-4 text-right font-extrabold text-emerald-700">+${item.drl || 0}</td>
+          <td class="py-3 px-2 text-right"><button onclick="deleteHistoryItem(${i})" class="text-slate-400 hover:text-red-600 font-bold">×</button></td>
+        </tr>
+      `).join('');
     }
 
     function addHistoryItem() {
-      const v = id => document.getElementById(id).value.trim();
-      const name = v('hist-name');
-      if (!name) { showToast('Vui lòng nhập tên hoạt động trước khi thêm!'); return; }
-      activityHistory.push({
-        semester: v('hist-semester') || currentSemester(),
-        name,
-        role: v('hist-role') || 'Người tham gia',
-        skills: v('hist-skills') || '—',
-        drl: Math.max(0, parseInt(v('hist-drl'), 10) || 0)
-      });
-      ['hist-name', 'hist-role', 'hist-skills', 'hist-drl'].forEach(id => { document.getElementById(id).value = ''; });
-      renderCartAndComparison();
-      showToast('Đã thêm vào Nhật ký hoạt động!');
+      const semester = document.getElementById('hist-semester').value.trim();
+      const name = document.getElementById('hist-name').value.trim();
+      const role = document.getElementById('hist-role').value.trim();
+      const skills = document.getElementById('hist-skills').value.trim();
+      const drl = Number(document.getElementById('hist-drl').value) || 0;
+      if (!semester || !name) return showToast('Vui lòng nhập Học kỳ và Tên hoạt động!');
+      activityHistory.push({ semester, name, role: role || 'Thành viên', skills: skills || 'Kỹ năng mềm', drl });
+      document.getElementById('hist-name').value = '';
+      document.getElementById('hist-role').value = '';
+      document.getElementById('hist-skills').value = '';
+      document.getElementById('hist-drl').value = '';
+      renderHistoryTable();
+      persistUserState();
+      showToast('Đã thêm hoạt động vào nhật ký!');
     }
 
-    function removeHistoryItem(i) {
-      activityHistory.splice(i, 1);
-      renderCartAndComparison();
+    function deleteHistoryItem(idx) {
+      activityHistory.splice(idx, 1);
+      renderHistoryTable();
+      persistUserState();
     }
 
     function exportCVSummary() {
-      if (activityHistory.length === 0) { showToast('Nhật ký đang trống, hãy thêm hoạt động trước khi xuất tóm tắt CV.'); return; }
-      const summaryText = activityHistory.map(h => `- ${h.name} (${h.role} - ${h.semester}): ${h.skills}`).join('\n');
-      const tempInput = document.createElement('textarea');
-      tempInput.value = `TÓM TẮT HOẠT ĐỘNG NGOẠI KHÓA FTU HCMC:\n${summaryText}`;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast('Đã sao chép bản tóm tắt hoạt động chuẩn CV vào bộ nhớ tạm!');
+      const lines = [
+        `TÓM TẮT HOẠT ĐỘNG NGOẠI KHÓA — ${userProfile.fullName || 'Sinh viên FTU HCMC'}`,
+        `Khóa / Ngành: ${[userProfile.cohort, userProfile.major].filter(Boolean).join(' - ') || 'Chưa cập nhật'}`,
+        `Phong cách: ${userProfile.personality}`,
+        `Tổng ĐRL dự kiến: ${activityHistory.reduce((s, x) => s + (Number(x.drl) || 0), 0)} điểm`,
+        '---',
+        ...activityHistory.map(h => `[${h.semester}] ${h.name} | Vai trò: ${h.role} | Kỹ năng: ${h.skills} | ĐRL: +${h.drl || 0}`)
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tom-tat-cv-ngoai-khoa.txt';
+      a.click();
+      showToast('Đã xuất file tóm tắt CV!');
     }
 
-    function confirmEventToSchedule(eventId) {
+    let pendingConflictAction = null;
+
+    function confirmEventToSchedule(eventId, force = false) {
       const ev = eventsData.find(e => e.id === eventId);
       if (!ev) return;
 
-      if (confirmedSchedule.some(c => c.title === ev.title)) {
-        showToast('Hoạt động này đã có trong Lịch trình cá nhân của bạn!');
-        switchTab('schedule');
-        return;
+      const evDate = ev.date || toISO(addDays(TODAY, 2));
+      const evHours = Number(ev.hoursPerWeek) || 2;
+      const wIdx = weekIndexOf(evDate);
+      const currentHours = hoursInWeek(wIdx);
+      const examConflict = (userProfile.exams || []).find(ex => ex.date === evDate);
+      const sameDayEvents = confirmedSchedule.filter(a => a.date === evDate);
+
+      const warnings = [];
+      if (examConflict) warnings.push(`Trùng ngày thi môn <strong>${examConflict.name}</strong> (${dayLabel(evDate)}).`);
+      if (sameDayEvents.length > 0) warnings.push(`Đã có <strong>${sameDayEvents.length}</strong> hoạt động vào ngày ${dayLabel(evDate)}.`);
+      if (currentHours + evHours > userProfile.maxHoursPerWeek) {
+        warnings.push(`Vượt giới hạn ngoại khóa tuần này: <strong>${currentHours + evHours}/${userProfile.maxHoursPerWeek} giờ</strong>.`);
       }
 
-      const weekIdx = weekIndexOf(ev.date);
-      if (weekIdx < 0 || weekIdx > MAX_WEEK) {
-        showToast('Hoạt động này diễn ra ngoài khung lịch 1 năm tới của bạn.');
-        return;
-      }
-      const examConflict = userProfile.exams.find(ex => ex.date === ev.date);
-      const actConflict = confirmedSchedule.find(c => c.date === ev.date);
-
-      const currentHours = hoursInWeek(weekIdx);
-      const projectedHours = currentHours + ev.hoursPerWeek;
-      const isOverload = projectedHours > userProfile.maxHoursPerWeek;
-
-      if (examConflict || actConflict || isOverload) {
-        let warningReasons = [];
-        if (examConflict) {
-          warningReasons.push(`• <strong>Trùng ngày thi trên trường:</strong> Hoạt động diễn ra vào <strong>${ev.scheduleDay}</strong> — trùng ngày bạn có lịch <strong>${examConflict.name}</strong>.`);
-        }
-        if (actConflict) {
-          warningReasons.push(`• <strong>Trùng khung giờ hoạt động:</strong> Bạn đã chốt lịch <strong>"${actConflict.title}"</strong> vào tối <strong>${ev.scheduleDay}</strong>.`);
-        }
-        if (isOverload) {
-          const pct = Math.round((projectedHours / userProfile.maxHoursPerWeek) * 100);
-          warningReasons.push(`• <strong>Vượt ngưỡng chịu tải (${pct}% công suất):</strong> Tổng thời gian sẽ tăng lên <strong>${projectedHours}h/tuần</strong> (vượt mức tối đa ${userProfile.maxHoursPerWeek}h/tuần bạn đã đặt ở Hồ sơ).`);
-        }
-
-        document.getElementById('conflict-modal-message').innerHTML = warningReasons.join('<br>');
+      if (warnings.length > 0 && !force) {
+        document.getElementById('conflict-modal-message').innerHTML = warnings.map(w => `<p>• ${w}</p>`).join('');
+        pendingConflictAction = () => confirmEventToSchedule(eventId, true);
         document.getElementById('force-confirm-btn').onclick = () => {
+          const fn = pendingConflictAction;
           closeConflictModal();
-          finalizeAddSchedule(ev);
+          if (fn) fn();
         };
         document.getElementById('conflict-alert-modal').classList.remove('hidden');
         lucide.createIcons();
-      } else {
-        finalizeAddSchedule(ev);
+        return;
       }
-    }
 
-    function finalizeAddSchedule(ev) {
       confirmedSchedule.push({
-        id: 'conf-' + Date.now(),
+        uid: 'sch_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        eventId: ev.id,
         title: ev.title,
-        date: ev.date,
-        time: shortTime(ev.scheduleTime) || 'Chưa có giờ',
-        hours: ev.hoursPerWeek,
-        type: 'activity'
+        org: ev.org,
+        date: evDate,
+        dayText: dayLabel(evDate),
+        timeText: ev.scheduleTime || 'Linh hoạt',
+        hours: evHours
       });
-      weekOffset = weekIndexOf(ev.date);
+
       updateHeaderPaceSummary();
-      showToast(`Đã chốt "${ev.title}" vào Lịch trình cá nhân!`);
+      persistUserState();
+      showToast(`Đã chốt "${ev.title}" vào Lịch trình!`);
       switchTab('schedule');
     }
 
     function closeConflictModal() {
+      pendingConflictAction = null;
       document.getElementById('conflict-alert-modal').classList.add('hidden');
     }
 
-    function updateHeaderPaceSummary() {
-      const used = hoursInWeek(0);
-      document.getElementById('header-pace-summary').innerText = `Nhịp độ: ${used}/${userProfile.maxHoursPerWeek}h/tuần`;
-    }
-
-    function renderSmartSchedule() {
-      const usedHours = hoursInWeek(weekOffset);
-      const maxHours = userProfile.maxHoursPerWeek;
-      const weekStartDate = addDays(FIRST_MONDAY, weekOffset * 7);
-      const weekDates = Array.from({ length: 7 }, (_, k) => toISO(addDays(weekStartDate, k)));
-      const hasExam = userProfile.exams.some(e => weekDates.includes(e.date));
-      const wk = weekOffset === 0 ? 'tuần này' : 'tuần đang xem';
-      const percentage = Math.round((usedHours / maxHours) * 100);
-
-      document.getElementById('pace-used-hours').innerText = `${usedHours} giờ`;
-      document.getElementById('pace-max-hours').innerText = `${maxHours} giờ`;
-
-      const bar = document.getElementById('pace-progress-bar');
-      const badge = document.getElementById('pace-status-badge');
-      const warnBox = document.getElementById('pace-warning-box');
-      const warnTitle = document.getElementById('pace-warning-title');
-      const warnDesc = document.getElementById('pace-warning-desc');
-
-      bar.style.width = `${Math.min(100, percentage)}%`;
-
-      if (percentage >= 95) {
-        bar.className = 'h-full rounded-full bg-red-600 transition-all duration-500';
-        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800';
-        badge.innerText = `Quá tải (${percentage}%)`;
-        warnBox.className = 'p-4 rounded-xl bg-red-50 border border-red-200 flex items-start gap-3';
-        warnTitle.className = 'font-bold text-sm text-red-900';
-        warnTitle.innerText = `Cảnh báo: Lịch ${wk} của bạn đã đạt ${percentage}% công suất!`;
-        warnDesc.className = 'text-xs text-red-800';
-        warnDesc.innerText = 'Bạn đang vượt ngưỡng thời gian an toàn' + (hasExam ? ' và trùng tuần có lịch thi' : '') + '. Cân nhắc kỹ hoặc hủy bớt hoạt động không thiết yếu nhé!';
-      } else if (percentage >= 75) {
-        bar.className = 'h-full rounded-full bg-amber-500 transition-all duration-500';
-        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
-        badge.innerText = `Cận ngưỡng (${percentage}%)`;
-        warnBox.className = 'p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3';
-        warnTitle.className = 'font-bold text-sm text-amber-900';
-        warnTitle.innerText = `Lịch ${wk} của bạn đã đạt ${percentage}% công suất${hasExam ? ' và có lịch thi!' : '!'}`;
-        warnDesc.className = 'text-xs text-amber-800';
-        warnDesc.innerText = (hasExam ? 'Hãy ưu tiên ôn thi và tránh nhận thêm các đầu việc dài hạn trong tuần này.' : 'Nhịp độ đang cận ngưỡng, hãy cân nhắc kỹ trước khi nhận thêm hoạt động mới nhé!');
-      } else {
-        bar.className = 'h-full rounded-full bg-emerald-500 transition-all duration-500';
-        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
-        badge.innerText = `Nhịp độ an toàn (${percentage}%)`;
-        warnBox.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3';
-        warnTitle.className = 'font-bold text-sm text-emerald-900';
-        warnTitle.innerText = `Tuyệt vời! Bạn đang kiểm soát nhịp độ rất tốt (${percentage}% công suất).`;
-        warnDesc.className = 'text-xs text-emerald-800';
-        warnDesc.innerText = 'Bạn vẫn còn khoảng trống thời gian an toàn để tham gia 1 Workshop ngắn hạn nếu muốn.';
-      }
-
-      renderSmartReminders();
-
-      const wkEnd = addDays(weekStartDate, 6);
-      const fmtDM = d => `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}`;
-      document.getElementById('week-title').innerText = `Thời gian biểu tích hợp (Tuần ${fmtDM(weekStartDate)} – ${fmtDM(wkEnd)}/${wkEnd.getFullYear()})`;
-      document.getElementById('week-counter').innerText = `Tuần ${weekOffset + 1}/${MAX_WEEK + 1}`;
-      document.getElementById('week-prev').disabled = weekOffset === 0;
-      document.getElementById('week-next').disabled = weekOffset === MAX_WEEK;
-
-      document.getElementById('weekly-calendar-grid').innerHTML = weekDates.map(iso => {
-        const day = dayLabel(iso);
-        const dayExams = userProfile.exams.filter(e => e.date === iso);
-        const dayActs = confirmedSchedule.filter(a => a.date === iso);
-        const isFree = dayExams.length === 0 && dayActs.length === 0;
-
-        return `
-          <div class="rounded-xl border ${dayExams.length > 0 ? 'border-red-300 bg-red-50/30' : 'border-slate-200 bg-slate-50/50'} p-3 flex flex-col justify-between min-h-[175px]">
-            <div class="space-y-2">
-              <div class="text-xs font-extrabold text-slate-800 pb-1.5 border-b border-slate-200 flex justify-between items-center">
-                <span>${day.split(' ')[0]} ${day.split(' ')[1]}</span>
-                <span class="text-[10px] font-semibold text-slate-400">${day.split(' ')[2]}</span>
-              </div>
-
-              ${dayExams.map(ex => `
-                <div class="p-2 rounded-lg bg-red-600 text-white text-[11px] font-bold shadow-xs">
-                  <span class="block text-[9px] uppercase tracking-wider text-red-200">Lịch thi FTU</span>
-                  ${ex.name}
-                </div>
-              `).join('')}
-
-              ${dayActs.map(act => `
-                <div class="p-2 rounded-lg bg-slate-800 text-white text-[11px] space-y-1 relative group">
-                  <div class="flex justify-between items-center text-[10px] text-slate-300">
-                    <span>${act.time}${act.hours ? ` (${act.hours}h)` : ''}</span>
-                    <button onclick="removeConfirmedActivity('${act.id}')" class="text-red-300 hover:text-white font-bold" title="Hủy lịch">×</button>
-                  </div>
-                  <p class="font-bold leading-snug">${act.title}</p>
-                </div>
-              `).join('')}
-
-              ${isFree ? `
-                <div class="p-2.5 rounded-lg bg-emerald-50 border border-dashed border-emerald-300 text-emerald-700 text-[11px] text-center mt-4">
-                  Trống lịch • Có thể thư giãn hoặc tham gia 1 Workshop nhẹ
-                </div>
-              ` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const busyDays = new Set([...userProfile.exams.map(e => e.date), ...confirmedSchedule.map(a => a.date)]);
-      const gapSuggestions = eventsData.filter(ev => weekDates.includes(ev.date) && !busyDays.has(ev.date) && ev.hoursPerWeek <= 2 && !confirmedSchedule.some(c => c.title === ev.title));
-
-      document.getElementById('gap-suggestions-grid').innerHTML = gapSuggestions.length === 0 ? '<p class="md:col-span-3 p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-xs text-slate-500 text-center">Tuần này chưa có Workshop/Talkshow 1 buổi nào khớp khung giờ trống của bạn.</p>' : gapSuggestions.map(ev => `
-        <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex flex-col justify-between gap-3">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Khớp lịch trống: ${ev.scheduleDay}</span>
-              <span class="font-bold text-slate-600">${ev.hoursPerWeek ? ev.hoursPerWeek + 'h' : ''}</span>
-            </div>
-            <h4 class="font-bold text-xs text-slate-900">${ev.title}</h4>
-            <p class="text-[11px] text-slate-500">${ev.org}</p>
-          </div>
-          <button onclick="confirmEventToSchedule('${ev.id}')" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors">
-            + Thêm nhanh vào ngày trống
-          </button>
-        </div>
-      `).join('');
-
-      lucide.createIcons();
+    function removeScheduledEvent(uid) {
+      confirmedSchedule = confirmedSchedule.filter(a => a.uid !== uid);
+      updateHeaderPaceSummary();
+      persistUserState();
+      renderSmartSchedule();
+      showToast('Đã gỡ hoạt động khỏi lịch trình.');
     }
 
     function changeWeek(delta) {
-      weekOffset = Math.min(MAX_WEEK, Math.max(0, weekOffset + delta));
+      weekOffset = Math.max(0, Math.min(MAX_WEEK, weekOffset + delta));
       renderSmartSchedule();
     }
 
@@ -1742,101 +1735,141 @@
       renderSmartSchedule();
     }
 
-    function renderSmartReminders() {
-      const now = new Date();
-      const horizon = new Date(now.getTime() + 48 * 3600000);
+    function renderSmartSchedule() {
+      const used = hoursInWeek(weekOffset);
+      const maxH = userProfile.maxHoursPerWeek || 6;
+      const pct = Math.min(100, Math.round((used / maxH) * 100));
+
+      document.getElementById('pace-used-hours').innerText = `${used} giờ`;
+      document.getElementById('pace-max-hours').innerText = `${maxH} giờ`;
+      const bar = document.getElementById('pace-progress-bar');
+      bar.style.width = `${pct}%`;
+
+      const badge = document.getElementById('pace-status-badge');
+      const warnBox = document.getElementById('pace-warning-box');
+      const warnTitle = document.getElementById('pace-warning-title');
+      const warnDesc = document.getElementById('pace-warning-desc');
+
+      if (used > maxH) {
+        bar.className = 'h-full rounded-full bg-red-600 transition-all duration-500';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800';
+        badge.innerText = 'Quá tải nhịp độ';
+        warnBox.className = 'p-4 rounded-xl bg-red-50 border border-red-200 flex items-start gap-3';
+        warnTitle.className = 'font-bold text-sm text-red-900';
+        warnTitle.innerText = 'Bạn đang vượt ngưỡng thời gian ngoại khóa!';
+        warnDesc.className = 'text-xs text-red-800';
+        warnDesc.innerText = 'Hãy cân nhắc bớt hoạt động hoặc tăng giới hạn ở Hồ sơ cá nhân để giữ sức học trên lớp.';
+      } else if (pct >= 80) {
+        bar.className = 'h-full rounded-full bg-amber-500 transition-all duration-500';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+        badge.innerText = 'Cảnh báo cận ngưỡng';
+        warnBox.className = 'p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3';
+        warnTitle.className = 'font-bold text-sm text-amber-900';
+        warnTitle.innerText = 'Quỹ thời gian tuần này đã gần chạm trần!';
+        warnDesc.className = 'text-xs text-amber-800';
+        warnDesc.innerText = 'Chỉ nên nhận thêm các buổi ngắn hạn nếu thật sự phù hợp.';
+      } else {
+        bar.className = 'h-full rounded-full bg-emerald-500 transition-all duration-500';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        badge.innerText = 'Nhịp độ cân bằng';
+        warnBox.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3';
+        warnTitle.className = 'font-bold text-sm text-emerald-900';
+        warnTitle.innerText = 'Bạn đang kiểm soát nhịp độ rất tốt!';
+        warnDesc.className = 'text-xs text-emerald-800';
+        warnDesc.innerText = 'Hãy chọn thêm các hoạt động phù hợp với quỹ thời gian của bạn.';
+      }
+
+      const remindersEl = document.getElementById('smart-reminders-list');
       const items = [];
-      wishlistIds.forEach(id => {
-        const ev = eventsData.find(e => e.id === id);
-        if (!ev || confirmedSchedule.some(c => c.title === ev.title)) return;
-        const [d, m, y] = ev.deadline.split('/').map(Number);
-        const end = new Date(y, m - 1, d, 23, 59, 59);
-        if (end >= now && end <= horizon) {
-          items.push({ at: end, tag: 'GẤP', tone: 'red', title: `Hạn chót đăng ký ${ev.title}`, text: `Còn khoảng ${Math.max(1, Math.round((end - now) / 3600000))} giờ nữa đóng form • Đừng quên kiểm tra lại email xác nhận.` });
-        }
-      });
-      confirmedSchedule.forEach(a => {
-        const [h, mi] = String(a.time || '00:00').slice(0, 5).split(':').map(Number);
-        const at = fromISO(a.date);
-        at.setHours(h || 0, mi || 0);
-        if (at >= now && at <= horizon) {
-          items.push({ at, tag: 'SẮP DIỄN RA', tone: 'slate', title: a.title, text: `${dayLabel(a.date)}${/^\d/.test(String(a.time)) ? ' lúc ' + String(a.time).slice(0, 5) : ''} • Chuẩn bị trước để không bị trễ nhé.` });
-        }
-      });
-      userProfile.exams.forEach(ex => {
-        const at = fromISO(ex.date);
-        if (at < horizon && addDays(at, 1) > now) {
-          items.push({ at, tag: 'THI CỬ', tone: 'amber', title: ex.name, text: `Diễn ra vào ${dayLabel(ex.date)} • Hãy ưu tiên ôn thi và tránh nhận thêm hoạt động.` });
-        }
-      });
-      items.sort((a, b) => a.at - b.at);
-      const tones = {
-        red: ['bg-red-50 border-red-200', 'bg-red-600'],
-        amber: ['bg-amber-50 border-amber-200', 'bg-amber-500'],
-        slate: ['bg-slate-50 border-slate-200', 'bg-slate-800']
-      };
-      document.getElementById('smart-reminders-list').innerHTML = items.length === 0
-        ? '<div class="p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-xs text-slate-500 text-center">Chưa có nhắc hẹn nào trong 48h tới. Khi bạn lưu hoạt động, chốt lịch hoặc thêm lịch thi, nhắc hẹn sẽ hiện ở đây.</div>'
-        : items.map(i => `
-        <div class="p-3 rounded-xl ${tones[i.tone][0]} border flex items-start gap-2.5 text-xs">
-          <span class="px-2 py-0.5 rounded ${tones[i.tone][1]} text-white font-bold text-[10px] shrink-0 mt-0.5 whitespace-nowrap">${i.tag}</span>
-          <div>
-            <p class="font-bold text-slate-900">${i.title}</p>
-            <p class="text-slate-600">${i.text}</p>
+      (userProfile.exams || []).forEach(ex => items.push({ text: `Lịch thi: ${ex.name} — ${dayLabel(ex.date)}`, cls: 'bg-red-50 border-red-200 text-red-900' }));
+      confirmedSchedule.slice(0, 4).forEach(sc => items.push({ text: `${sc.title} (${sc.dayText} • ${sc.hours}h)`, cls: 'bg-slate-50 border-slate-200 text-slate-800' }));
+      remindersEl.innerHTML = items.length
+        ? items.map(it => `<div class="p-3 rounded-xl border text-xs font-semibold ${it.cls}">${it.text}</div>`).join('')
+        : `<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500">Chưa có nhắc hẹn nào. Chốt hoạt động hoặc thêm lịch thi để theo dõi.</div>`;
+
+      const weekStart = addDays(FIRST_MONDAY, weekOffset * 7);
+      const weekEnd = addDays(weekStart, 6);
+      document.getElementById('week-title').innerText = `Thời gian biểu tích hợp (${pad2(weekStart.getDate())}/${pad2(weekStart.getMonth() + 1)} – ${pad2(weekEnd.getDate())}/${pad2(weekEnd.getMonth() + 1)})`;
+      document.getElementById('week-counter').innerText = weekOffset === 0 ? 'Tuần hiện tại' : `Tuần +${weekOffset}`;
+      document.getElementById('week-prev').disabled = weekOffset <= 0;
+      document.getElementById('week-next').disabled = weekOffset >= MAX_WEEK;
+
+      const calGrid = document.getElementById('weekly-calendar-grid');
+      const dayCards = [];
+      for (let i = 0; i < 7; i++) {
+        const d = addDays(weekStart, i);
+        const iso = toISO(d);
+        const dayExams = (userProfile.exams || []).filter(ex => ex.date === iso);
+        const dayActs = confirmedSchedule.filter(a => a.date === iso);
+
+        dayCards.push(`
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 min-h-[160px] flex flex-col justify-between space-y-2">
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold text-slate-800 border-b border-slate-200 pb-1.5">${dayLabel(iso)}</div>
+              ${dayExams.map(ex => `<div class="p-2 rounded-lg bg-red-600 text-white text-[11px] font-bold">Thi: ${ex.name}</div>`).join('')}
+              ${dayActs.map(act => `
+                <div class="p-2 rounded-lg bg-slate-800 text-white text-[11px] space-y-1">
+                  <div class="font-bold leading-snug">${act.title}</div>
+                  <div class="flex items-center justify-between text-[10px] text-slate-300">
+                    <span>${act.hours}h</span>
+                    <button onclick="removeScheduledEvent('${act.uid}')" class="text-red-300 hover:text-white font-bold">Gỡ</button>
+                  </div>
+                </div>
+              `).join('')}
+              ${(!dayExams.length && !dayActs.length) ? `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-medium">Khung giờ trống</div>` : ''}
+            </div>
           </div>
-        </div>`).join('');
-    }
+        `);
+      }
+      calGrid.innerHTML = dayCards.join('');
 
-    function removeConfirmedActivity(id) {
-      confirmedSchedule = confirmedSchedule.filter(a => a.id !== id);
+      const gapGrid = document.getElementById('gap-suggestions-grid');
+      const suggestions = [...eventsData]
+        .map(ev => ({ ...ev, matchScore: calculateMatchScore(ev) }))
+        .filter(ev => (ev.hoursPerWeek || 0) <= Math.max(2, maxH - used))
+        .sort((a, b) => b.matchScore - a.matchScore)
+        .slice(0, 3);
+
+      gapGrid.innerHTML = suggestions.map(ev => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between space-y-3">
+          <div class="space-y-1">
+            <span class="text-[11px] font-bold text-ftu-red">${typeLabel(ev.type)} • ${ev.matchScore}% Phù hợp</span>
+            <h4 class="font-bold text-sm text-slate-900">${ev.title}</h4>
+            <p class="text-xs text-slate-500">${ev.scheduleDay || ev.deadline} • ${ev.hoursPerWeek || 2}h/tuần</p>
+          </div>
+          <button onclick="confirmEventToSchedule('${ev.id}')" class="w-full py-2 rounded-xl bg-white border border-slate-300 hover:border-ftu-red hover:text-ftu-red font-bold text-xs text-slate-800 transition-colors">
+            + Thêm vào lịch trống
+          </button>
+        </div>
+      `).join('');
+
       updateHeaderPaceSummary();
-      renderSmartSchedule();
-      showToast('Đã hủy hoạt động khỏi lịch trình tuần.');
+      lucide.createIcons();
     }
 
-    let toastTimeout;
     function showToast(msg) {
       const toast = document.getElementById('toast-notification');
       document.getElementById('toast-message').innerText = msg;
       toast.classList.remove('translate-y-20', 'opacity-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
         toast.classList.add('translate-y-20', 'opacity-0');
       }, 3000);
     }
 
-    window.onload = async function() {
-      try {
-      const account = await PYP_DB.currentUser();
-      if (!account) { showAuth(); lucide.createIcons(); return; }
-      await loadAccountState(account);
-      setupAutosave();
-      initBasicInfo();
-      updateBadges();
-      updateHeaderUser();
-      updateHeaderPaceSummary();
-      renderHubEvents();
-      renderProfileUI();
-      lucide.createIcons();
-      } catch (err) {
-        console.error(err);
-        showAuthError('Không tải được dữ liệu. Vui lòng tải lại trang và kiểm tra kết nối Supabase.');
-        showAuth();
-      }
-    };
-  </script>
-  <script>
+    // --- ĐĂNG NHẬP / ĐĂNG KÝ & ĐỒNG BỘ SUPABASE ---
     let authMode = 'login';
 
     function setAuthMode(mode) {
       authMode = mode;
-      const reg = mode === 'register';
-      ['auth-name-wrap', 'auth-pass2-wrap'].forEach(id => document.getElementById(id).classList.toggle('hidden', !reg));
-      document.getElementById('auth-submit').innerText = reg ? 'Tạo tài khoản' : 'Đăng nhập';
-      document.getElementById('auth-pass').autocomplete = reg ? 'new-password' : 'current-password';
-      [['login', 'auth-tab-login'], ['register', 'auth-tab-register']].forEach(([m, id]) => {
-        document.getElementById(id).className = 'py-2 rounded-lg transition-all ' + (m === mode ? 'bg-white text-ftu-red shadow-sm' : 'text-slate-500 hover:text-slate-800');
-      });
+      const isReg = mode === 'register';
+      document.getElementById('auth-tab-login').className = 'py-2 rounded-lg transition-all ' + (!isReg ? 'bg-white text-ftu-red shadow-xs' : 'text-slate-600');
+      document.getElementById('auth-tab-register').className = 'py-2 rounded-lg transition-all ' + (isReg ? 'bg-white text-ftu-red shadow-xs' : 'text-slate-600');
+      document.getElementById('auth-name-wrap').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-pass2-wrap').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-submit').innerText = isReg ? 'Tạo tài khoản' : 'Đăng nhập';
       document.getElementById('auth-error').classList.add('hidden');
     }
 
@@ -1848,91 +1881,118 @@
 
     async function submitAuth(e) {
       e.preventDefault();
-      const email = document.getElementById('auth-email').value;
+      const name = document.getElementById('auth-name').value.trim();
+      const email = document.getElementById('auth-email').value.trim();
       const pass = document.getElementById('auth-pass').value;
-      let res;
-      if (authMode === 'register') {
-        if (pass !== document.getElementById('auth-pass2').value) return showAuthError('Hai mật khẩu chưa khớp.');
-        res = await PYP_DB.register(document.getElementById('auth-name').value, email, pass);
-      } else {
-        res = await PYP_DB.login(email, pass);
-      }
-      if (!res.ok) return showAuthError(res.error);
-      location.reload();
-    }
+      const pass2 = document.getElementById('auth-pass2').value;
+      const btn = document.getElementById('auth-submit');
 
-    function showAuth() {
-      document.getElementById('auth-overlay').classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-      setAuthMode('login');
+      if (authMode === 'register' && pass !== pass2) {
+        return showAuthError('Hai lần nhập mật khẩu chưa khớp nhau.');
+      }
+
+      btn.disabled = true;
+      btn.innerText = 'Đang xử lý...';
+      document.getElementById('auth-error').classList.add('hidden');
+
+      try {
+        const res = authMode === 'register'
+          ? await PYP_DB.register(name, email, pass)
+          : await PYP_DB.login(email, pass);
+
+        if (!res.ok) {
+          showAuthError(res.error || 'Thao tác không thành công.');
+          return;
+        }
+        await bootAuthenticatedApp();
+      } catch (err) {
+        showAuthError(err.message || 'Lỗi kết nối máy chủ.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = authMode === 'register' ? 'Tạo tài khoản' : 'Đăng nhập';
+      }
     }
 
     async function logoutAccount() {
       try {
-        await persistAccount();
-        await PYP_DB.logout();
-        location.reload();
-      } catch (err) {
-        console.error(err);
-        alert('Chưa lưu được dữ liệu. Vui lòng thử lại trước khi đăng xuất.');
-      }
+        await persistUserState();
+      } catch (_) {}
+      await PYP_DB.logout();
+      currentSessionUser = null;
+      document.getElementById('auth-overlay').classList.remove('hidden');
     }
 
-    async function persistAccount() {
-      const quiz = {};
-      ['q1', 'q2', 'q3'].forEach(q => { quiz[q] = document.querySelector(`input[name="${q}"]:checked`)?.value; });
-      return await PYP_DB.saveData({ v: DATA_VERSION, profile: userProfile, wishlistIds, compareSelectedIds, confirmedSchedule, activityHistory, quiz });
-    }
-
-    const DATA_VERSION = 2;
-
-    async function loadAccountState(account) {
-      const d = await PYP_DB.loadData();
-      const fresh = !d || d.v !== DATA_VERSION;
-      if (!fresh) {
-        Object.assign(userProfile, d.profile || {});
-        userProfile.domains = (userProfile.domains || []).map(x => x === 'Tài chính - Chứng khoán' ? 'Tài chính & Chứng khoán' : x);
-        wishlistIds = d.wishlistIds || [];
-        compareSelectedIds = d.compareSelectedIds || [];
-        confirmedSchedule = d.confirmedSchedule || [];
-        activityHistory = d.activityHistory || [];
-        Object.entries(d.quiz || {}).forEach(([q, v]) => {
-          const r = document.querySelector(`input[name="${q}"][value="${v}"]`);
-          if (r) r.checked = true;
-        });
-      } else {
-        const old = (d && d.profile) || {};
-        wishlistIds = []; compareSelectedIds = []; confirmedSchedule = []; activityHistory = [];
-        Object.assign(userProfile, { strengths: [], weaknesses: [], domains: [], goals: [], exams: [] });
-        userProfile.fullName = old.fullName || account.name;
-        userProfile.cohort = old.cohort || '';
-        userProfile.major = old.major || '';
-        userProfile.maxHoursPerWeek = old.maxHoursPerWeek || userProfile.maxHoursPerWeek;
-      }
-      userProfile.cohort = String(userProfile.cohort || '').replace('-', '');
-      evaluatePersonality();
-      const sl = document.getElementById('max-hours-slider');
-      sl.value = userProfile.maxHoursPerWeek;
-      sl.dispatchEvent(new Event('input'));
-      const sh = document.getElementById('summary-hours-text');
-      if (sh) sh.innerText = `${userProfile.maxHoursPerWeek} giờ/tuần`;
-      if (fresh) persistAccount();
-    }
-
-    function setupAutosave() {
-      ['toggleWishlist', 'toggleProfileTag', 'addExamItem', 'removeExamItem', 'saveProfileAndRecalculate',
-       'toggleCompareItem', 'removeFromWishlist', 'finalizeAddSchedule', 'removeConfirmedActivity', 'evaluatePersonality',
-       'addHistoryItem', 'removeHistoryItem'
-      ].forEach(name => {
-        const fn = window[name];
-        if (typeof fn !== 'function') return;
-        window[name] = function (...args) {
-          const r = fn.apply(this, args);
-          persistAccount().catch(err => console.error('Autosave error:', err));
-          return r;
+    function applyLoadedState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.userProfile) {
+        userProfile = {
+          fullName: saved.userProfile.fullName || '',
+          cohort: saved.userProfile.cohort || '',
+          major: saved.userProfile.major || '',
+          personality: saved.userProfile.personality || 'Người Chiến lược & Kết nối',
+          strengths: Array.isArray(saved.userProfile.strengths) ? saved.userProfile.strengths : [],
+          weaknesses: Array.isArray(saved.userProfile.weaknesses) ? saved.userProfile.weaknesses : [],
+          domains: Array.isArray(saved.userProfile.domains) ? saved.userProfile.domains : [],
+          goals: Array.isArray(saved.userProfile.goals) ? saved.userProfile.goals : [],
+          maxHoursPerWeek: Number(saved.userProfile.maxHoursPerWeek) || 6,
+          exams: Array.isArray(saved.userProfile.exams) ? saved.userProfile.exams : []
         };
-      });
+      }
+      if (Array.isArray(saved.wishlistIds)) wishlistIds = saved.wishlistIds;
+      if (Array.isArray(saved.compareSelectedIds)) compareSelectedIds = saved.compareSelectedIds;
+      if (Array.isArray(saved.confirmedSchedule)) confirmedSchedule = saved.confirmedSchedule;
+      if (Array.isArray(saved.activityHistory)) activityHistory = saved.activityHistory;
     }
+
+    async function persistUserState() {
+      if (!currentSessionUser) return;
+      try {
+        await PYP_DB.saveData({
+          userProfile,
+          wishlistIds,
+          compareSelectedIds,
+          confirmedSchedule,
+          activityHistory
+        });
+      } catch (err) {
+        console.warn('Chua luu duoc len Supabase:', err);
+      }
+    }
+
+    async function bootAuthenticatedApp() {
+      currentSessionUser = await PYP_DB.currentUser();
+      if (!currentSessionUser) {
+        setAuthMode('login');
+        document.getElementById('auth-overlay').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('auth-overlay').classList.add('hidden');
+      if (!userProfile.fullName && currentSessionUser.name) {
+        userProfile.fullName = currentSessionUser.name;
+      }
+
+      await mergeApprovedFromSupabase();
+      const remoteData = await PYP_DB.loadData();
+      applyLoadedState(remoteData);
+
+      initBasicInfo();
+      updateHeaderUser();
+      updateHeaderPaceSummary();
+      updateBadges();
+      switchTab('hub');
+    }
+
+    (async () => {
+      initBasicInfo();
+      lucide.createIcons();
+      try {
+        await bootAuthenticatedApp();
+      } catch (_) {
+        setAuthMode('login');
+        document.getElementById('auth-overlay').classList.remove('hidden');
+      }
+    })();
   </script>
 </body>
 </html>

@@ -9,8 +9,6 @@ const PYP_DB = (() => {
 
   const norm = email => String(email || '').trim().toLowerCase();
 
-  // Import du lieu cu tren may hien tai (neu co) vao tai khoan Supabase.
-  // Mat khau cu khong duoc sao chep; Supabase tu quan ly mat khau moi.
   async function migrateLegacyData(email, userId) {
     try {
       const raw = localStorage.getItem('pyp_database');
@@ -134,5 +132,119 @@ const PYP_DB = (() => {
     return true;
   }
 
-  return { register, login, logout, currentUser, loadData, saveData };
+  // --- ĐỀ XUẤT, DUYỆT BÀI & ĐỒNG BỘ DANH MỤC TRỰC TIẾP LÊN SUPABASE ---
+  async function submitProposal(kind, payload) {
+    const user = await currentUser();
+    if (!user) throw new Error('Bạn cần đăng nhập để gửi đề xuất.');
+    const { error } = await client().from('submissions').insert({
+      kind,
+      payload,
+      submitted_by: user.name,
+      submitter_email: user.email,
+      status: 'pending'
+    });
+    if (error) throw error;
+    return true;
+  }
+
+  async function listSubmissions(status = 'pending') {
+    let q = client().from('submissions').select('*');
+    if (status && status !== 'ALL') q = q.eq('status', status);
+    const { data, error } = await q;
+    if (error) throw error;
+    return (data || []).sort((a, b) =>
+      String(b.created_at || '').localeCompare(String(a.created_at || ''))
+    );
+  }
+
+  async function upsertCatalogItem(kind, item) {
+    const key = kind === 'event' ? item.id : item.code;
+    if (!key) throw new Error('Thiếu mã định danh mục dữ liệu.');
+    const { error } = await client().from('approved_catalog').upsert({
+      id: `${kind}:${key}`,
+      kind,
+      payload: item,
+      approved_at: new Date().toISOString()
+    });
+    if (error) throw error;
+    return item;
+  }
+
+  async function deleteCatalogItem(kind, key) {
+    const { error } = await client()
+      .from('approved_catalog')
+      .delete()
+      .eq('id', `${kind}:${key}`);
+    if (error) throw error;
+    return true;
+  }
+
+
+  // Đẩy toàn bộ hoạt động + CLB hiện có lên bảng approved_catalog (1 request duy nhất).
+  // Chỉ thêm/cập nhật (upsert), KHÔNG xóa mục nào đang có trên cloud.
+  async function syncFullCatalog(data) {
+    const events = (data && Array.isArray(data.events)) ? data.events : [];
+    const clubs = (data && Array.isArray(data.clubs)) ? data.clubs : [];
+    const now = new Date().toISOString();
+
+    const rows = [];
+    events.forEach(ev => {
+      if (!ev || !ev.id) return;
+      rows.push({ id: `event:${ev.id}`, kind: 'event', payload: ev, approved_at: now });
+    });
+    clubs.forEach((club, idx) => {
+      if (!club || !club.code) return;
+      rows.push({ id: `club:${club.code}`, kind: 'club', payload: { ...club, _order: idx }, approved_at: now });
+    });
+
+    if (rows.length === 0) return 0;
+
+    const { error } = await client().from('approved_catalog').upsert(rows);
+    if (error) throw error;
+    return rows.length;
+  }
+
+  async function approveSubmission(sub) {
+    const item = { ...sub.payload };
+    const id = sub.kind === 'event' ? (item.id || 'ev_sub_' + String(sub.id).slice(0, 8)) : item.code;
+    if (sub.kind === 'event') item.id = id;
+
+    await upsertCatalogItem(sub.kind, item);
+
+    const { error: subErr } = await client()
+      .from('submissions')
+      .update({ status: 'approved' })
+      .eq('id', sub.id);
+    if (subErr) throw subErr;
+    return item;
+  }
+
+  async function rejectSubmission(subId) {
+    const { error } = await client()
+      .from('submissions')
+      .update({ status: 'rejected' })
+      .eq('id', subId);
+    if (error) throw error;
+    return true;
+  }
+
+  async function loadApprovedCatalog() {
+    try {
+      const { data, error } = await client()
+        .from('approved_catalog')
+        .select('kind, payload')
+        .order('approved_at', { ascending: true });
+      if (error) throw error;
+      return data || [];
+    } catch (err) {
+      console.warn('Khong tai duoc approved_catalog:', err);
+      return [];
+    }
+  }
+
+  return {
+    register, login, logout, currentUser, loadData, saveData,
+    submitProposal, listSubmissions, approveSubmission, rejectSubmission,
+    loadApprovedCatalog, upsertCatalogItem, deleteCatalogItem, syncFullCatalog
+  };
 })();
