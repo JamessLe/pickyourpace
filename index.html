@@ -742,6 +742,9 @@
 
   <script src="data.js"></script>
   <script src="catalog.js"></script>
+  <!-- Supabase client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script src="db.js"></script>
   <script>
     const PYP_DATA = PYP_CATALOG.load();
@@ -1802,10 +1805,11 @@
       }, 3000);
     }
 
-    window.onload = function() {
-      const account = PYP_DB.currentUser();
+    window.onload = async function() {
+      try {
+      const account = await PYP_DB.currentUser();
       if (!account) { showAuth(); lucide.createIcons(); return; }
-      loadAccountState(account);
+      await loadAccountState(account);
       setupAutosave();
       initBasicInfo();
       updateBadges();
@@ -1814,6 +1818,11 @@
       renderHubEvents();
       renderProfileUI();
       lucide.createIcons();
+      } catch (err) {
+        console.error(err);
+        showAuthError('Không tải được dữ liệu. Vui lòng tải lại trang và kiểm tra kết nối Supabase.');
+        showAuth();
+      }
     };
   </script>
   <script>
@@ -1858,22 +1867,27 @@
       setAuthMode('login');
     }
 
-    function logoutAccount() {
-      persistAccount();
-      PYP_DB.logout();
-      location.reload();
+    async function logoutAccount() {
+      try {
+        await persistAccount();
+        await PYP_DB.logout();
+        location.reload();
+      } catch (err) {
+        console.error(err);
+        alert('Chưa lưu được dữ liệu. Vui lòng thử lại trước khi đăng xuất.');
+      }
     }
 
-    function persistAccount() {
+    async function persistAccount() {
       const quiz = {};
       ['q1', 'q2', 'q3'].forEach(q => { quiz[q] = document.querySelector(`input[name="${q}"]:checked`)?.value; });
-      PYP_DB.saveData({ v: DATA_VERSION, profile: userProfile, wishlistIds, compareSelectedIds, confirmedSchedule, activityHistory, quiz });
+      return await PYP_DB.saveData({ v: DATA_VERSION, profile: userProfile, wishlistIds, compareSelectedIds, confirmedSchedule, activityHistory, quiz });
     }
 
     const DATA_VERSION = 2;
 
-    function loadAccountState(account) {
-      const d = PYP_DB.loadData();
+    async function loadAccountState(account) {
+      const d = await PYP_DB.loadData();
       const fresh = !d || d.v !== DATA_VERSION;
       if (!fresh) {
         Object.assign(userProfile, d.profile || {});
@@ -1912,7 +1926,11 @@
       ].forEach(name => {
         const fn = window[name];
         if (typeof fn !== 'function') return;
-        window[name] = function (...args) { const r = fn.apply(this, args); persistAccount(); return r; };
+        window[name] = function (...args) {
+          const r = fn.apply(this, args);
+          persistAccount().catch(err => console.error('Autosave error:', err));
+          return r;
+        };
       });
     }
   </script>
