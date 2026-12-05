@@ -127,9 +127,8 @@
             <span class="text-xs font-bold text-slate-800 truncate max-w-full" id="header-user-name">Sinh viên FTU HCMC</span>
             <span class="text-[11px] text-ftu-red font-medium whitespace-nowrap" id="header-pace-summary">Nhịp độ: 0/6 giờ tuần này</span>
           </div>
-          <button onclick="openProposeModal('event')" title="Đề xuất thêm hoạt động / CLB" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white text-xs font-bold transition-colors shadow-xs">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Đề xuất bài</span>
+          <button type="button" onclick="switchTab('profile')" title="Hồ sơ cá nhân" aria-label="Hồ sơ cá nhân" class="flex items-center justify-center w-9 h-9 shrink-0 rounded-xl border border-slate-200 text-slate-600 hover:text-ftu-red hover:border-red-200 hover:bg-ftu-light transition-all">
+            <i data-lucide="user-round" class="w-4 h-4"></i>
           </button>
           <button onclick="openClubLibraryModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-red-200 bg-ftu-light text-ftu-red hover:bg-red-100 text-xs font-bold transition-colors">
             <i data-lucide="book-open" class="w-4 h-4"></i>
@@ -675,7 +674,7 @@
     </div>
   </div>
 
-  <!-- Modal Đề xuất thêm Hoạt động / CLB -->
+  <!-- Modal Đề xuất Hoạt động / CLB -->
   <div id="propose-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
       <div class="sticky top-0 bg-ftu-red text-white px-6 py-4 flex items-center justify-between z-10">
@@ -772,11 +771,14 @@
       { name: 'Đào tạo quốc tế', short: 'ĐTQT' }
     ];
 
+    const DEFAULT_QUIZ = { q1: 'team', q2: 'logic', q3: 'steady', q4: 'front', q5: 'deep' };
+
     let userProfile = {
       fullName: '',
       cohort: '',
       major: '',
       personality: 'Người Chiến lược & Kết nối',
+      quizAnswers: { ...DEFAULT_QUIZ },
       strengths: [],
       weaknesses: [],
       domains: [],
@@ -1160,7 +1162,6 @@
       document.getElementById('club-library-modal').classList.add('hidden');
     }
 
-    // --- ĐỀ XUẤT HOẠT ĐỘNG / CLB ---
     let proposeKind = 'event';
 
     function openProposeModal(kind = 'event') {
@@ -1365,6 +1366,13 @@
       document.getElementById('max-hours-display').innerText = `${userProfile.maxHoursPerWeek || 6} giờ / tuần`;
       document.getElementById('summary-hours-text').innerText = `${userProfile.maxHoursPerWeek || 6} giờ/tuần`;
 
+      const qa = { ...DEFAULT_QUIZ, ...(userProfile.quizAnswers || {}) };
+      ['q1', 'q2', 'q3', 'q4', 'q5'].forEach(q => {
+        const radio = document.querySelector(`input[name="${q}"][value="${qa[q]}"]`);
+        if (radio) radio.checked = true;
+      });
+      evaluatePersonality(false);
+
       document.getElementById('strength-tags').innerHTML = allSkills.map(skill => {
         const active = userProfile.strengths.includes(skill);
         return `<button onclick="toggleProfileTag('strengths', '${skill}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${active ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400'}">${active ? '✓ ' : '+ '}${skill}</button>`;
@@ -1397,10 +1405,14 @@
       renderProfileUI();
     }
 
-    function evaluatePersonality() {
-      const q1 = document.querySelector('input[name="q1"]:checked')?.value;
-      const q2 = document.querySelector('input[name="q2"]:checked')?.value;
-      const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+    function evaluatePersonality(shouldSave = true) {
+      const q1 = document.querySelector('input[name="q1"]:checked')?.value || 'team';
+      const q2 = document.querySelector('input[name="q2"]:checked')?.value || 'logic';
+      const q3 = document.querySelector('input[name="q3"]:checked')?.value || 'steady';
+      const q4 = document.querySelector('input[name="q4"]:checked')?.value || 'front';
+      const q5 = document.querySelector('input[name="q5"]:checked')?.value || 'deep';
+
+      userProfile.quizAnswers = { q1, q2, q3, q4, q5 };
 
       let title = 'Người Chiến lược & Kết nối (Strategic Connector)';
       let desc = 'Bạn có tư duy phân tích tốt kết hợp khả năng giao tiếp nhóm. Rất phù hợp với các cuộc thi giải Business Case, CLB học thuật hoặc các Workshop chuyên sâu theo lộ trình rõ ràng.';
@@ -1420,6 +1432,8 @@
       document.getElementById('personality-badge').innerText = title.split('(')[0].trim();
       document.getElementById('personality-title').innerText = `Kết quả: ${title}`;
       document.getElementById('personality-desc').innerText = desc;
+
+      if (shouldSave) persistUserState();
     }
 
     function addExamItem() {
@@ -1490,6 +1504,7 @@
       userProfile.fullName = document.getElementById('p-name').value.trim();
       userProfile.cohort = document.getElementById('p-cohort').value;
       userProfile.major = document.getElementById('p-major').value;
+      evaluatePersonality(false);
       updateHeaderUser();
       const sliderVal = parseInt(document.getElementById('max-hours-slider').value, 10);
       userProfile.maxHoursPerWeek = sliderVal;
@@ -1859,7 +1874,6 @@
       }, 3000);
     }
 
-    // --- ĐĂNG NHẬP / ĐĂNG KÝ & ĐỒNG BỘ SUPABASE ---
     let authMode = 'login';
 
     function setAuthMode(mode) {
@@ -1930,6 +1944,7 @@
           cohort: saved.userProfile.cohort || '',
           major: saved.userProfile.major || '',
           personality: saved.userProfile.personality || 'Người Chiến lược & Kết nối',
+          quizAnswers: { ...DEFAULT_QUIZ, ...(saved.userProfile.quizAnswers || {}) },
           strengths: Array.isArray(saved.userProfile.strengths) ? saved.userProfile.strengths : [],
           weaknesses: Array.isArray(saved.userProfile.weaknesses) ? saved.userProfile.weaknesses : [],
           domains: Array.isArray(saved.userProfile.domains) ? saved.userProfile.domains : [],
@@ -1996,3 +2011,4 @@
   </script>
 </body>
 </html>
+```[cite: 19, 20]
